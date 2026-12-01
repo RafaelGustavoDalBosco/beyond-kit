@@ -439,21 +439,12 @@
   .mc-deslize-setas svg { animation: none; }
 }
 
-/* com a arte (MolduraDoCartao `arte`): o fundo claro, sem degradê nem arcos; a partir de 1024px a arte num painel à
-   esquerda e o formulário à direita, sem a marca no cartão. O painel tem a proporção da arte (--mc-arte-proporcao) na
-   altura da tela, até metade da largura; quando a metade não basta, a arte encosta embaixo e a cor dela
-   (--mc-arte-fundo, que o produto passa) completa o alto. */
-.mc-com-arte {
-  display: grid;
-  padding: 0;
-  background: var(--fundo);
-}
+/* com a arte (KIT-41): o fundo claro, sem degradê nem arcos; a partir de 1024px a arte vai colada à esquerda do
+   cartão, os dois num bloco só (.mc-bloco) no meio da tela, sem a marca no cartão. A arte tem a altura do bloco (560px,
+   ou a do cartão, se ele passar disso) e a largura pela proporção dela; quando o cartão passa, a arte encosta embaixo e
+   a cor dela completa o alto. O conteúdo do cartão fica no meio da altura do bloco. */
+.mc-com-arte { background: var(--fundo); }
 .mc-com-arte::before { display: none; }
-.mc-com-arte .mc-coluna {
-  box-sizing: border-box;
-  width: min(468px, 100%);
-  padding: 48px 24px;
-}
 .mc-com-arte .mc-cartao {
   box-shadow:
     0 2px 4px color-mix(in srgb, var(--texto) 6%, transparent),
@@ -461,13 +452,20 @@
 }
 .mc-arte { display: none; }
 @media (min-width: 1024px) {
-  .mc-com-arte { grid-template-columns: min(50vw, calc(100dvh * var(--mc-arte-proporcao))) minmax(0, 1fr); }
+  .mc-com-arte .mc-coluna { width: auto; }
+  .mc-com-arte .mc-bloco {
+    --mc-bloco-altura: 560px;
+    display: grid;
+    grid-template-columns: calc(var(--mc-bloco-altura) * var(--mc-arte-proporcao)) 420px;
+    min-height: var(--mc-bloco-altura);
+    overflow: hidden;
+    border-radius: var(--raio-g);
+    box-shadow:
+      0 2px 4px color-mix(in srgb, var(--texto) 6%, transparent),
+      0 24px 48px -20px color-mix(in srgb, var(--acao) 30%, transparent);
+  }
   .mc-arte {
     display: block;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100dvh;
     background: var(--mc-arte-fundo);
   }
   /* o painel (KIT-40) ocupa o lugar da arte e traz o próprio fundo */
@@ -479,11 +477,17 @@
     object-fit: contain;
     object-position: center bottom;
   }
+  /* a costura com a arte sem borda nem cantos: o bloco arredonda e faz a sombra */
+  .mc-com-arte .mc-cartao {
+    justify-content: center;
+    border-left-width: 0;
+    border-radius: 0 var(--raio-g) var(--raio-g) 0;
+    box-shadow: none;
+  }
   .mc-com-arte .mc-marca { display: none; }
 }
 
 @media (max-width: 640px) {
-  .mc-com-arte .mc-coluna { padding: 24px max(14px, env(safe-area-inset-right, 0px)) 24px max(14px, env(safe-area-inset-left, 0px)); }
   .mc { padding: 24px max(14px, env(safe-area-inset-right, 0px)) 24px max(14px, env(safe-area-inset-left, 0px)); }
   .mc::before { --arco: 150px; }
   .mc-cartao { padding: 28px 20px 24px; }

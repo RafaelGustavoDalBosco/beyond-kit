@@ -37,10 +37,11 @@ export function MolduraDoCartao({
 }: {
   marca: ReactNode;
   versao?: ReactNode;
-  /** A arte do produto no painel da esquerda, a partir de 1024px: com ela, o fundo é o claro (sem degradê nem arcos),
-   * o cartão vai à direita e a `marca` some dele, porque a arte já traz o nome. Abaixo de 1024px a arte some e a marca
-   * volta ao cartão. `proporcao` é a da imagem (largura ÷ altura): o painel tem essa proporção na altura da tela, até
-   * metade da largura, com a arte encostada embaixo e o `fundo` (a cor da própria arte) completando o alto. */
+  /** A arte do produto colada à esquerda do cartão, a partir de 1024px (KIT-41): com ela, o fundo é o claro (sem
+   * degradê nem arcos), a arte e o cartão formam um bloco só no meio da tela e a `marca` some do cartão, porque a arte
+   * já traz o nome. Abaixo de 1024px a arte some e a marca volta ao cartão. `proporcao` é a da imagem (largura ÷
+   * altura): a arte tem essa proporção na altura do bloco; se o cartão passar dela, a arte encosta embaixo e o `fundo`
+   * (a cor da própria arte) completa o alto. */
   arte?: { src: string; alt: string; proporcao: number; fundo?: string };
   /** O painel desenhado no lugar da `arte` (KIT-40): o mesmo lugar, a mesma largura pela `proporcao` e as mesmas regras
    * de quando aparece; o `conteudo` traz o próprio fundo. É o login da própria Dal Bosco Systems (o hub, com o brasão no
@@ -58,20 +59,22 @@ export function MolduraDoCartao({
           : undefined
       }
     >
-      {painel ? (
-        <div className="mc-arte mc-painel">{painel.conteudo}</div>
-      ) : (
-        arte && (
-          <div className="mc-arte">
-            <img src={arte.src} alt={arte.alt} />
-          </div>
-        )
-      )}
       <div className="mc-coluna">
-        <main className="mc-cartao">
-          <div className="mc-marca">{marca}</div>
-          {children}
-        </main>
+        <div className="mc-bloco">
+          {painel ? (
+            <div className="mc-arte mc-painel">{painel.conteudo}</div>
+          ) : (
+            arte && (
+              <div className="mc-arte">
+                <img src={arte.src} alt={arte.alt} />
+              </div>
+            )
+          )}
+          <main className="mc-cartao">
+            <div className="mc-marca">{marca}</div>
+            {children}
+          </main>
+        </div>
         {painel ? (
           versao && (
             <footer className="mc-assinatura">
