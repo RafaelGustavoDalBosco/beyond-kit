@@ -32,6 +32,7 @@ export function MolduraDoCartao({
   marca,
   versao,
   arte,
+  painel,
   children,
 }: {
   marca: ReactNode;
@@ -41,35 +42,52 @@ export function MolduraDoCartao({
    * volta ao cartão. `proporcao` é a da imagem (largura ÷ altura): o painel tem essa proporção na altura da tela, até
    * metade da largura, com a arte encostada embaixo e o `fundo` (a cor da própria arte) completando o alto. */
   arte?: { src: string; alt: string; proporcao: number; fundo?: string };
+  /** O painel desenhado no lugar da `arte` (KIT-40): o mesmo lugar, a mesma largura pela `proporcao` e as mesmas regras
+   * de quando aparece; o `conteudo` traz o próprio fundo. É o login da própria Dal Bosco Systems (o hub, com o brasão no
+   * painel): o painel leva o brasão e o nome, e embaixo do cartão fica só a `versao`. */
+  painel?: { conteudo: ReactNode; proporcao: number };
   children: ReactNode;
 }) {
+  const proporcao = painel?.proporcao ?? arte?.proporcao;
   return (
     <div
-      className={arte ? "mc mc-com-arte" : "mc"}
+      className={proporcao ? "mc mc-com-arte" : "mc"}
       style={
-        arte
-          ? ({ "--mc-arte-proporcao": arte.proporcao, "--mc-arte-fundo": arte.fundo ?? "var(--acao)" } as CSSProperties)
+        proporcao
+          ? ({ "--mc-arte-proporcao": proporcao, "--mc-arte-fundo": arte?.fundo ?? "var(--acao)" } as CSSProperties)
           : undefined
       }
     >
-      {arte && (
-        <div className="mc-arte">
-          <img src={arte.src} alt={arte.alt} />
-        </div>
+      {painel ? (
+        <div className="mc-arte mc-painel">{painel.conteudo}</div>
+      ) : (
+        arte && (
+          <div className="mc-arte">
+            <img src={arte.src} alt={arte.alt} />
+          </div>
+        )
       )}
       <div className="mc-coluna">
         <main className="mc-cartao">
           <div className="mc-marca">{marca}</div>
           {children}
         </main>
-        <footer className="mc-assinatura">
-          <Brasao className="h-[76px]" />
-          <span aria-hidden className="mc-fio" />
-          <small>
-            Um produto da <b>Dal Bosco Systems</b>
-            {versao && <> · {versao}</>}
-          </small>
-        </footer>
+        {painel ? (
+          versao && (
+            <footer className="mc-assinatura">
+              <small>{versao}</small>
+            </footer>
+          )
+        ) : (
+          <footer className="mc-assinatura">
+            <Brasao className="h-[76px]" />
+            <span aria-hidden className="mc-fio" />
+            <small>
+              Um produto da <b>Dal Bosco Systems</b>
+              {versao && <> · {versao}</>}
+            </small>
+          </footer>
+        )}
       </div>
     </div>
   );

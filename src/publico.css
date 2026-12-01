@@ -470,6 +470,8 @@
     height: 100dvh;
     background: var(--mc-arte-fundo);
   }
+  /* o painel (KIT-40) ocupa o lugar da arte e traz o próprio fundo */
+  .mc-painel { background: none; }
   .mc-arte img {
     display: block;
     width: 100%;
