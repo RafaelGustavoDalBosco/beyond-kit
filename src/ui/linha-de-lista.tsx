@@ -35,9 +35,13 @@ export function ListaDeLinhas({ className, children }: { className?: string; chi
 
 /** As props da `LinhaDeLista`. */
 export type PropsDaLinhaDeLista = {
-  /** O marcador pequeno e neutro à esquerda: o ícone da operação (saída, entrada) ou a `sigla` (ICMS, ST, PIS, NCM). */
+  /** O marcador pequeno e neutro à esquerda: o ícone da operação (saída, entrada), a `sigla` (ICMS, ST, PIS, NCM) ou a
+   * `imagem`. */
   icone?: LucideIcon;
   sigla?: ReactNode;
+  /** O endereço da imagem (o logo da loja, do cliente) no quadrado do marcador, no lugar do ícone e da sigla; inteira,
+   * sem cortar, sobre a superfície. Sem ela (o logo que não veio), vale o `icone` ou a `sigla`. */
+  imagem?: string;
   titulo: ReactNode;
   /** A linha de apoio, embaixo do título. */
   apoio?: ReactNode;
@@ -73,6 +77,7 @@ export type PropsDaLinhaDeLista = {
 export function LinhaDeLista({
   icone: Icone,
   sigla,
+  imagem,
   titulo,
   apoio,
   colunas = [],
@@ -90,7 +95,7 @@ export function LinhaDeLista({
   rotuloDaSelecao = "Selecionar",
   className,
 }: PropsDaLinhaDeLista) {
-  const comMarcador = !!Icone || sigla != null;
+  const comMarcador = !!imagem || !!Icone || sigla != null;
   const comValor = valor !== undefined;
   const comSelo = selo !== undefined;
   const empilha = comValor && comSelo;
@@ -125,11 +130,13 @@ export function LinhaDeLista({
         <span
           aria-hidden
           className={cn(
-            "inline-grid size-7 place-items-center rounded-p bg-mesa text-micro font-forte text-texto-apoio [&_svg]:size-3.5",
+            "inline-grid size-7 place-items-center rounded-p text-micro font-forte text-texto-apoio [&_svg]:size-3.5",
+            // o logo vai inteiro sobre a superfície, com o fio suave por cima marcando o quadrado
+            imagem ? "overflow-hidden bg-ficha outline -outline-offset-1 outline-borda-suave" : "bg-mesa",
             empilha && "celular:row-span-2",
           )}
         >
-          {Icone ? <Icone /> : sigla}
+          {imagem ? <img src={imagem} alt="" className="size-full object-contain" /> : Icone ? <Icone /> : sigla}
         </span>
       )}
       <span className={cn("min-w-0", empilha && "celular:row-span-2")}>

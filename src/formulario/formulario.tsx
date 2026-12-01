@@ -5,6 +5,7 @@
 // presa no pé, que salva os grupos que mudaram. O visual: o `.field`
 // nos campos, o `.seletor-mes` no mês e o selo ◔ "marcado" no que mudou.
 
+import { Pencil } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 
 import { cn } from "../lib/cn";
@@ -144,8 +145,9 @@ export function Mes({ className, disabled, min, max, ...props }: Omit<PropsDoCam
   );
 }
 
-/** A barra de vidro presa no pé: quantos grupos mudaram (◔, o "marcado"), Descartar e Salvar (com o girador dentro do
- * botão enquanto salva). */
+/** A faixa de salvar (KIT-12): sem alteração ela não existe; com alteração sobe, de ponta a ponta, colada no pé da área
+ * da tela, no azul de ação cheio com o texto claro: o lápis, quantos formulários mudaram, Descartar (fantasma claro) e
+ * Salvar (claro com o texto azul, com o girador dentro enquanto salva). Sem sombra nem desfoque. */
 export function BarraDeSalvar({
   grupos,
   salvando,
@@ -157,25 +159,17 @@ export function BarraDeSalvar({
   aoDescartar: () => void;
   aoSalvar: () => void;
 }) {
+  if (!grupos && !salvando) return null;
   return (
-    <div
-      className={cn(
-        "menu-flutuante sticky bottom-4 z-20 flex items-center gap-2 rounded-g py-2 pr-2 pl-5",
-      )}
-    >
-      <span className="min-w-0 flex-1">
-        {grupos > 0 ? (
-          <span className="font-medio text-acao-texto">
-            ◔ <span className="numero">{contagem(grupos)}</span> {grupos === 1 ? "formulário alterado" : "formulários alterados"}
-          </span>
-        ) : (
-          <span className="text-texto-apoio">Nenhuma alteração</span>
-        )}
+    <div role="region" aria-label="Alterações não salvas" className="barra-salvar">
+      <Pencil aria-hidden className="size-4 shrink-0" />
+      <span className="min-w-0 flex-1 font-medio">
+        <span className="numero">{contagem(grupos)}</span> {grupos === 1 ? "formulário alterado" : "formulários alterados"}
       </span>
-      <Botao tipo="neutro" disabled={!grupos || salvando} onClick={aoDescartar}>
+      <Botao tipo="fantasma" className="barra-salvar-descartar" disabled={salvando} onClick={aoDescartar}>
         Descartar
       </Botao>
-      <Botao tipo="primario" disabled={!grupos} carregando={salvando} textoCarregando="Salvando…" onClick={aoSalvar}>
+      <Botao className="barra-salvar-salvar" carregando={salvando} textoCarregando="Salvando…" onClick={aoSalvar}>
         Salvar
       </Botao>
     </div>

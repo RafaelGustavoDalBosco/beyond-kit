@@ -12,7 +12,8 @@ import { Vazio } from "./estados";
 import { Selo, type Tom } from "./selo";
 
 // A tela de um registro (a obra, o cliente): o cabeçalho na superfície com a faixa de
-// indicadores, o bloco de informações ao lado (rótulo de apoio, valor à direita) e o histórico das alterações.
+// indicadores, o bloco de informações ao lado (rótulo de apoio, valor à direita), o histórico das alterações e a linha
+// do tempo dos eventos.
 
 const VOLTAR = "btn btn-icon shrink-0 [&_svg]:size-[17px]";
 
@@ -176,12 +177,14 @@ export function Informacao({ rotulo, children }: { rotulo: ReactNode; children: 
 }
 
 /** Um evento do histórico: o que houve, quem, quando e o que mudou (o campo, o valor antigo e o novo). A `acao` é uma
- * das três ou livre, com o rótulo e o tom do selo (Aberta, Atribuída, Resolvida). */
+ * das três ou livre, com o rótulo e o tom do selo (Aberta, Atribuída, Resolvida). `frase` é o texto livre do evento
+ * ("Cliente pediu troca do tamanho"), embaixo do selo, com ou sem `mudancas`. */
 export type EventoDoHistorico = {
   id: string | number;
   acao: "criacao" | "alteracao" | "exclusao" | { rotulo: ReactNode; tom: Tom };
   autor?: ReactNode;
   quando: ReactNode;
+  frase?: ReactNode;
   mudancas?: { campo: ReactNode; de?: ReactNode; para?: ReactNode }[];
 };
 
@@ -194,40 +197,135 @@ const ACAO: Record<"criacao" | "alteracao" | "exclusao", [ReactNode, Tom]> = {
 
 const semValor = (v: ReactNode) => v == null || v === "";
 
-/** O histórico de um registro: uma caixa por evento, com o `DePara` de cada campo (o valor antigo riscado, o novo). */
-export function Historico({ eventos, vazio = "Nenhuma alteração registrada." }: { eventos: EventoDoHistorico[]; vazio?: ReactNode }) {
+/** O histórico de um registro: uma caixa por evento, com a frase do evento e o `DePara` de cada campo (o valor antigo
+ * riscado, o novo). `compacto` (a coluna estreita, a gaveta, a seção do detalhe) tira as caixas: os eventos ficam numa
+ * lista separada pelo fio suave, a frase em letra de apoio e o campo em cima do `DePara`. */
+export function Historico({
+  eventos,
+  vazio = "Nenhuma alteração registrada.",
+  compacto,
+}: {
+  eventos: EventoDoHistorico[];
+  vazio?: ReactNode;
+  compacto?: boolean;
+}) {
   if (eventos.length === 0) return <Vazio titulo={vazio} icone={History} />;
   return (
-    <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
+    <ol className={cn("m-0 flex list-none flex-col p-0", !compacto && "gap-2.5")}>
       {eventos.map((e) => {
         const [rotulo, tom] = typeof e.acao === "string" ? ACAO[e.acao] : [e.acao.rotulo, e.acao.tom];
+        const cabeca = (
+          <div className={cn("flex justify-between gap-3", compacto ? "items-start" : "items-center")}>
+            <div className={cn("flex min-w-0 flex-wrap items-center", compacto ? "gap-x-2 gap-y-1" : "gap-2")}>
+              <Selo tom={tom}>{rotulo}</Selo>
+              {e.autor && (
+                <span className={cn("text-texto-secundario", compacto ? "text-apoio" : "text-base")}>
+                  por <strong className="font-medio text-texto">{e.autor}</strong>
+                </span>
+              )}
+            </div>
+            <span className={cn("numero shrink-0 text-apoio text-texto-apoio", compacto && "pt-0.5")}>{e.quando}</span>
+          </div>
+        );
+        const frase = e.frase != null && e.frase !== "" && (
+          <p
+            className={cn(
+              "m-0 mt-1.5 [overflow-wrap:anywhere]",
+              compacto ? "text-apoio text-texto-secundario" : "text-base text-texto",
+            )}
+          >
+            {e.frase}
+          </p>
+        );
+        const mudancas = e.mudancas && e.mudancas.length > 0 && (
+          <dl
+            className={cn(
+              "m-0 flex flex-col",
+              compacto ? "mt-2 gap-1" : "mt-3 gap-1.5 border-t border-borda-suave pt-3",
+            )}
+          >
+            {e.mudancas.map((m, n) => (
+              <div key={n} className={cn("text-apoio", compacto ? "flex flex-col" : "flex items-start gap-2")}>
+                <dt className={cn("text-texto-apoio", !compacto && "w-32 shrink-0 pt-0.5")}>{m.campo}</dt>
+                <dd className="m-0 min-w-0">
+                  <DePara de={semValor(m.de) ? null : m.de} para={semValor(m.para) ? null : m.para} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        );
+        if (compacto)
+          return (
+            <li key={e.id} className="border-t border-borda-suave py-2.5 first:border-t-0 first:pt-0 last:pb-0">
+              {cabeca}
+              {frase}
+              {mudancas}
+            </li>
+          );
         return (
           <li key={e.id}>
             <Bloco className="px-[18px] py-3.5">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex min-w-0 flex-wrap items-center gap-2">
-                  <Selo tom={tom}>{rotulo}</Selo>
-                  {e.autor && (
-                    <span className="text-base text-texto-secundario">
-                      por <strong className="font-medio text-texto">{e.autor}</strong>
-                    </span>
-                  )}
-                </div>
-                <span className="numero shrink-0 text-apoio text-texto-apoio">{e.quando}</span>
-              </div>
-              {e.mudancas && e.mudancas.length > 0 && (
-                <dl className="m-0 mt-3 flex flex-col gap-1.5 border-t border-borda-suave pt-3">
-                  {e.mudancas.map((m, n) => (
-                    <div key={n} className="flex items-start gap-2 text-apoio">
-                      <dt className="w-32 shrink-0 pt-0.5 text-texto-apoio">{m.campo}</dt>
-                      <dd className="m-0 min-w-0">
-                        <DePara de={semValor(m.de) ? null : m.de} para={semValor(m.para) ? null : m.para} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+              {cabeca}
+              {frase}
+              {mudancas}
             </Bloco>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Um evento da `LinhaDoTempo`: o título (o que houve), a frase livre e a data/hora. `atual` marca o passo em que o
+ * registro está agora (o último, em geral). */
+export type EventoDaLinhaDoTempo = {
+  id?: string | number;
+  titulo: ReactNode;
+  frase?: ReactNode;
+  quando?: ReactNode;
+  atual?: boolean;
+};
+
+/** A linha do tempo de um registro (o acompanhamento do pedido, os passos de um chamado): um ponto por evento, ligados
+ * pelo fio vertical, com o título, a frase e a data/hora embaixo. O ponto é neutro; o do evento `atual` fica no azul
+ * vivo com o halo, como o passo atual das `Etapas`, e o título dele em peso forte. A ordem é a de `eventos`. */
+export function LinhaDoTempo({
+  eventos,
+  vazio,
+  className,
+}: {
+  eventos: EventoDaLinhaDoTempo[];
+  /** O que aparece sem evento nenhum; sem ele, nada. */
+  vazio?: ReactNode;
+  className?: string;
+}) {
+  if (eventos.length === 0) return vazio ? <Vazio titulo={vazio} icone={History} /> : null;
+  return (
+    <ol className={cn("m-0 flex list-none flex-col p-0", className)}>
+      {eventos.map((e, i) => {
+        const ultimo = i === eventos.length - 1;
+        return (
+          <li
+            key={e.id ?? i}
+            aria-current={e.atual ? "step" : undefined}
+            className="relative flex gap-3 pb-3.5 last:pb-0"
+          >
+            {/* o fio até o ponto seguinte */}
+            {!ultimo && <span aria-hidden className="absolute top-4 bottom-0 left-[5px] w-0.5 rounded-full bg-borda" />}
+            <span
+              aria-hidden
+              className={cn(
+                "relative mt-1 size-3 shrink-0 rounded-full",
+                e.atual ? "bg-acao-viva ring-3 ring-acao-100" : "bg-borda-forte",
+              )}
+            />
+            <div className="min-w-0">
+              <p className={cn("m-0 text-base text-texto", e.atual ? "font-forte" : "font-medio")}>{e.titulo}</p>
+              {e.frase != null && e.frase !== "" && (
+                <p className="m-0 mt-px text-apoio text-texto-secundario [overflow-wrap:anywhere]">{e.frase}</p>
+              )}
+              {e.quando != null && <span className="numero block text-apoio text-texto-apoio">{e.quando}</span>}
+            </div>
           </li>
         );
       })}

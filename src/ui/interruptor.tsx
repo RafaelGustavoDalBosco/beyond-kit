@@ -13,13 +13,15 @@ import { cn } from "../lib/cn";
 const ROTULO = { acao: "text-texto", positivo: "text-positivo" };
 
 /** O interruptor: azul ligado (ou verde, com `tom="positivo"`), cinza desligado; a bolinha branca corre de um lado ao
- * outro. */
+ * outro. Com `estados`, o estado escrito ao lado ("Ativo"/"Inativo"), para a célula da tabela e a linha da lista:
+ * forte quando ligado (verde, com `positivo`), apagado quando desligado; o clique no texto também alterna. */
 export function Interruptor({
   checked,
   onCheckedChange,
   disabled,
   id,
   tom = "acao",
+  estados,
   "aria-label": rotulo,
   className,
 }: {
@@ -29,20 +31,33 @@ export function Interruptor({
   id?: string;
   /** A cor do trilho ligado. */
   tom?: "acao" | "positivo";
+  /** O texto ao lado: o do ligado e o do desligado. Só se vê (o leitor de tela lê o `aria-label` e o estado do
+   * interruptor). */
+  estados?: readonly [ligado: ReactNode, desligado: ReactNode];
   "aria-label"?: string;
   className?: string;
 }) {
-  return (
+  const interruptor = (
     <Switch.Root
       id={id}
       checked={checked}
       onCheckedChange={onCheckedChange}
       disabled={disabled}
       aria-label={rotulo}
-      className={cn("interruptor", tom === "positivo" && "is-positivo", className)}
+      className={cn("interruptor", tom === "positivo" && "is-positivo", !estados && className)}
     >
       <Switch.Thumb className="interruptor-bolinha" />
     </Switch.Root>
+  );
+  if (!estados) return interruptor;
+  // Com o texto, o `className` vai no par (a posição na célula).
+  return (
+    <label className={cn("inline-flex cursor-pointer items-center gap-2.5 has-disabled:cursor-default", className)}>
+      {interruptor}
+      <span aria-hidden className={cn("text-base", checked ? cn("font-medio", ROTULO[tom]) : "text-texto-apoio")}>
+        {checked ? estados[0] : estados[1]}
+      </span>
+    </label>
   );
 }
 

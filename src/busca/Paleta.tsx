@@ -179,17 +179,14 @@ export function Paleta({
   );
 }
 
-const CAMPO_DE_TEXTO = new Set(["INPUT", "TEXTAREA", "SELECT"]);
-
-/** Ctrl K / Cmd K na janela abre a busca; dentro de um campo de texto a tecla é do campo. */
+/** Ctrl K / Cmd K abre a busca de qualquer lugar, campo de texto inclusive: nenhum campo usa a tecla, e sem o
+ * preventDefault o navegador a leva para a barra de endereço (KIT-22). */
 export function useAtalhoDaBusca(aoAbrir: () => void) {
   const fn = useRef(aoAbrir);
   fn.current = aoAbrir;
   useEffect(() => {
     const ouvir = (e: globalThis.KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k") return;
-      const alvo = e.target as HTMLElement | null;
-      if (alvo && (CAMPO_DE_TEXTO.has(alvo.tagName) || alvo.isContentEditable)) return;
       e.preventDefault();
       fn.current();
     };

@@ -26,8 +26,9 @@ import type { LinkDoMenu } from "./menu-lateral";
 /** A altura do cabeçalho, em px (o `--topo-altura`), igual no celular. */
 export const ALTURA_DO_CABECALHO = 68;
 
-/** O recuo do conteúdo sob o cabeçalho fixo (o `--topo-altura`): vai no `main` da casca, junto do `RECUO_DO_MENU`. */
-export const RECUO_DO_CABECALHO = "pt-[var(--topo-altura)]";
+/** O recuo do conteúdo sob o cabeçalho fixo (o `--topo-ocupa`: a altura dele mais a área segura de cima do iPhone):
+ * vai no `main` da casca, junto do `RECUO_DO_MENU`. */
+export const RECUO_DO_CABECALHO = "pt-[var(--topo-ocupa)]";
 
 // Diz ao `BotaoDeBusca` que está no cabeçalho.
 const NoCabecalho = createContext(false);

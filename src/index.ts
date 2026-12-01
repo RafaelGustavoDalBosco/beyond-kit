@@ -45,11 +45,17 @@ export * from "./ui/topo";
 
 export * from "./aviso/aviso";
 
+export * from "./ui/midia";
+export * from "./ui/escolhas";
+export * from "./ui/passos";
+
 export * from "./acesso/acesso";
+export * from "./acesso/cartao";
 
 export * from "./marca/marca";
 
 export * from "./home/home";
+export * from "./home/vitrine";
 
 export * from "./ficha/partes";
 export * from "./ficha/pilha";

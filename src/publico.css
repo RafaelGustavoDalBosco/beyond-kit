@@ -147,3 +147,343 @@
 @media (prefers-reduced-motion: reduce) {
   .pub-tela, .pub-palco:hover .pub-tela { transform: none; transition: none; }
 }
+
+/* ============================================================
+   O PRODUTO FUNCIONANDO (home/home.tsx, KIT-39): o selo "Novo" do recurso, a vitrine animada dentro da tela do
+   produto, o quadro de celular e o simulador com abas. O kit desenha a moldura; as cenas, as abas e as contas são do
+   projeto. A barra do tempo enche por animação de CSS e o fim dela troca a cena (o TSX); pausa no mouse.
+   ============================================================ */
+
+/* o título do recurso com o selo "Novo" ao lado (quebra para baixo quando não cabe) */
+.pub-recurso h3.pub-recurso-novo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+
+/* ---------- vitrine animada: as abas, a barra do tempo, a cena e a legenda ---------- */
+.pub-vitrine-corpo { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--fundo); }
+/* fora do celular as abas quebram em duas linhas: nenhuma cena fica escondida atrás da rolagem */
+.pub-vitrine .abas { flex-wrap: wrap; gap: 4px 20px; }
+.pub-vitrine-tempo { height: 3px; border-radius: var(--raio-pilula); overflow: hidden; background: var(--borda-suave); }
+.pub-vitrine-tempo i { display: block; height: 100%; background: var(--acao-viva); transform-origin: left center; animation: pub-vitrine-tempo var(--intervalo, 7s) linear forwards; }
+.pub-vitrine.is-pausada .pub-vitrine-tempo i { animation-play-state: paused; }
+@keyframes pub-vitrine-tempo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pub-vitrine-cena { height: var(--altura, 372px); overflow: hidden; border-radius: var(--raio-m); }
+.pub-vitrine-cena:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--acao-foco); }
+.pub-vitrine-legenda { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pub-vitrine-legenda p { font-size: 14px; color: var(--texto-apoio); }
+.pub-vitrine-legenda b { font-weight: var(--peso-forte); color: var(--texto); }
+.pub-vitrine-legenda > :not(p) { flex-shrink: 0; }
+
+/* ---------- quadro de celular: o aro na cor do texto, a tela clara dentro ---------- */
+.pub-celular { margin-inline: auto; display: flex; flex-direction: column; gap: 10px; width: 220px; max-width: 100%; height: 350px; overflow: hidden; padding: 12px; border: 6px solid var(--texto); border-radius: 28px; background: var(--superficie-ficha); box-shadow: var(--sombra-m); }
+
+/* ---------- simulador com abas: o bloco, os controles à esquerda e o resultado recuado à direita ---------- */
+.pub-simulador { display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: var(--raio-g); border: 1px solid var(--borda); background: var(--superficie-ficha); color: var(--texto); font-size: 15px; line-height: 1.55; }
+.pub-simulador-corpo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; }
+.pub-simulador-corpo:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--acao-foco); border-radius: var(--raio-m); }
+.pub-simulador-controles { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
+.pub-simulador-resultado { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 24px; border-radius: var(--raio-grupo); background: var(--superficie-mesa); }
+
+@media (max-width: 639px) {
+  .pub-vitrine .abas { flex-wrap: nowrap; }
+  .pub-vitrine-corpo { padding: 12px; }
+  .pub-simulador { padding: 20px; }
+  .pub-simulador-corpo { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pub-simulador-resultado { padding: 20px; }
+}
+
+/* ============================================================
+   MOLDURA DO CARTÃO (acesso/cartao.tsx, KIT-23): o login de todo produto. Um cartão só no meio da página, sobre o
+   degradê saturado do tom de ação e os arcos no canto de cima à direita, que crescem com a tela. Dentro do cartão: a
+   marca, o título, a frase, o formulário e os links; embaixo dele, o brasão, o fio dourado, a assinatura e a versão.
+   Só tokens e color-mix: o produto que troca a família --acao troca o fundo.
+   ============================================================ */
+
+.mc {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  padding: 48px max(24px, env(safe-area-inset-right, 0px)) 48px max(24px, env(safe-area-inset-left, 0px));
+  /* o clarão atrás do cartão por cima do degradê saturado do tom de ação */
+  background:
+    radial-gradient(820px 600px at 50% 42%, color-mix(in srgb, var(--superficie-ficha) 92%, transparent) 0%, transparent 58%),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--acao-viva) 26%, var(--superficie-ficha)) 0%,
+      color-mix(in srgb, var(--acao-viva) 55%, var(--superficie-ficha)) 100%
+    );
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* os arcos concêntricos do canto: um círculo claro e três anéis cada vez mais fracos, com o fio de cada um; o raio
+   (--arco) acompanha a largura da tela, para o desenho não sumir no canto da tela larga */
+.mc::before {
+  --arco: clamp(230px, 22vw, 420px);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--arco) * -1);
+  right: calc(var(--arco) * -1);
+  width: calc(var(--arco) * 2);
+  height: calc(var(--arco) * 2);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--superficie-ficha) 42%, transparent);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--superficie-ficha) 95%, transparent),
+    0 0 0 calc(var(--arco) * .35) color-mix(in srgb, var(--superficie-ficha) 26%, transparent),
+    0 0 0 calc(var(--arco) * .35 + 1.5px) color-mix(in srgb, var(--superficie-ficha) 80%, transparent),
+    0 0 0 calc(var(--arco) * .7) color-mix(in srgb, var(--superficie-ficha) 15%, transparent),
+    0 0 0 calc(var(--arco) * .7 + 1.5px) color-mix(in srgb, var(--superficie-ficha) 60%, transparent),
+    0 0 0 calc(var(--arco) * 1.05) color-mix(in srgb, var(--superficie-ficha) 7%, transparent),
+    0 0 0 calc(var(--arco) * 1.05 + 1.5px) color-mix(in srgb, var(--superficie-ficha) 40%, transparent);
+  pointer-events: none;
+}
+
+/* margin auto centra e, na tela baixa, deixa a página rolar sem cortar o alto do cartão */
+.mc-coluna {
+  margin: auto;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.mc-cartao {
+  display: flex;
+  flex-direction: column;
+  padding: 36px 36px 30px;
+  /* a borda em degradê (do claro ao tom de ação), o halo claro em volta e a sombra azul em duas distâncias */
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--superficie-ficha), var(--superficie-ficha)) padding-box,
+    linear-gradient(
+      145deg,
+      var(--superficie-ficha) 0%,
+      color-mix(in srgb, var(--acao-viva) 40%, var(--superficie-ficha)) 38%,
+      var(--acao-viva) 100%
+    ) border-box;
+  border-radius: var(--raio-g);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--superficie-ficha) 38%, transparent),
+    0 2px 4px color-mix(in srgb, var(--texto) 8%, transparent),
+    0 28px 56px -12px color-mix(in srgb, var(--acao) 42%, transparent),
+    0 64px 120px -32px color-mix(in srgb, var(--acao-800) 50%, transparent);
+}
+/* o rótulo mais escuro que o --texto-apoio, só nesta tela: no fundo saturado o cinza de apoio parecia apagado. O
+   rótulo do Rotulado pinta com o utilitário text-texto-apoio, que vence esta camada; por isso a troca é no token, só
+   dentro do label (a ajuda e o erro do campo não mudam). */
+.mc-cartao .field label { --texto-apoio: color-mix(in srgb, var(--texto) 55%, var(--texto-secundario)); }
+/* o campo em repouso com o contorno mais firme; o foco e o erro continuam os do kit */
+.mc-cartao .input:not(:focus, [aria-invalid="true"]) {
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--borda-forte) 60%, var(--borda)),
+    inset 0 1px 2px color-mix(in srgb, var(--texto) 7%, transparent);
+}
+
+.mc-marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 24px;
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--entreletra-titulo);
+  line-height: 1.2;
+  color: var(--texto);
+}
+
+.mc-cartao h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: var(--peso-forte);
+  line-height: 1.2;
+  letter-spacing: var(--entreletra-titulo);
+  text-wrap: balance;
+}
+.mc-cartao h1.mc-titulo { margin-bottom: 22px; }
+.mc-frase { margin: -14px 0 22px; text-align: center; font-size: 14px; color: var(--texto-apoio); }
+.mc-cartao .pub-cartao-frase { text-align: center; }
+.mc-cartao .pub-cartao-links { justify-content: center; }
+.mc-cartao .btn-primary { min-height: 46px; width: 100%; font-size: 15px; }
+
+.mc-esqueci { display: flex; justify-content: flex-end; margin-top: 8px; font-size: 13px; }
+.mc-cliente { margin-top: 16px; text-align: center; font-size: 14px; color: var(--texto-secundario); }
+
+/* o link de texto do cartão: azul de ação, sublinha no hover, o anel do kit no foco do teclado */
+.mc-link {
+  border-radius: 6px;
+  font-weight: var(--peso-forte);
+  color: var(--acao-texto);
+  text-decoration: none;
+  cursor: pointer;
+}
+.mc-link:hover { text-decoration: underline; }
+.mc-link:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--acao-foco); }
+
+/* embaixo do cartão: o brasão, o fio dourado e a assinatura com a versão */
+.mc-assinatura { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.mc-fio { width: 64px; height: 1px; background: var(--brasao-ouro); }
+.mc-assinatura small { font-size: 13px; color: var(--texto-secundario); }
+.mc-assinatura b { font-weight: var(--peso-forte); color: var(--texto); }
+
+/* o controle de deslizar: a cápsula clara, o preenchimento que vai até o centro do círculo e o círculo branco que
+   acompanha o dedo; --avanco (0 a 1) vem do componente. Enviando e confirmado: a cápsula cheia. */
+.mc-deslize {
+  --circulo: 46px;
+  --folga: 4px;
+  --curso: calc(100% - var(--circulo) - 2 * var(--folga));
+  position: relative;
+  height: calc(var(--circulo) + 2 * var(--folga));
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--acao-viva) 12%, var(--superficie-ficha)) 0%,
+    color-mix(in srgb, var(--acao-viva) 22%, var(--superficie-ficha)) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--acao-viva) 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--superficie-ficha) 90%, transparent);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mc-deslize-cheio {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--folga) + var(--circulo) / 2 + var(--avanco) * var(--curso));
+  border-radius: 999px;
+  background: var(--acao);
+  opacity: min(1, var(--avanco) * 12);
+  transition: width var(--dur-3) var(--curva-saida), opacity var(--dur-2) var(--curva);
+}
+.mc-deslize[data-fase="enviando"] .mc-deslize-cheio,
+.mc-deslize[data-fase="confirmado"] .mc-deslize-cheio { width: 100%; opacity: 1; }
+.mc-deslize-convite,
+.mc-deslize-estado {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(var(--circulo) + 2 * var(--folga));
+  font-size: 15px;
+  font-weight: var(--peso-forte);
+  pointer-events: none;
+}
+.mc-deslize-convite {
+  color: var(--acao-texto);
+  opacity: calc(1 - var(--avanco) * 2);
+  transition: opacity var(--dur-2) var(--curva);
+}
+.mc-deslize-estado { color: var(--acao-sobre); }
+/* as três setas que dizem o sentido do gesto: acendem uma depois da outra, em repouso, e somem com o convite */
+@keyframes mc-convite { 50% { opacity: 1; } }
+.mc-deslize-setas {
+  position: absolute;
+  inset: 0 20px 0 auto;
+  display: flex;
+  align-items: center;
+  color: var(--acao-texto);
+  opacity: calc(1 - var(--avanco) * 2);
+  transition: opacity var(--dur-2) var(--curva);
+  pointer-events: none;
+}
+.mc-deslize-setas svg {
+  width: 20px;
+  height: 20px;
+  margin-left: -9px;
+  animation: mc-convite calc(var(--dur-atividade) * 1.8) var(--curva) infinite;
+}
+.mc-deslize-setas svg:nth-child(1) { opacity: .25; }
+.mc-deslize-setas svg:nth-child(2) { opacity: .45; animation-delay: calc(var(--dur-atividade) * .18); }
+.mc-deslize-setas svg:nth-child(3) { opacity: .7; animation-delay: calc(var(--dur-atividade) * .36); }
+.mc-deslize:not([data-fase="repouso"]) .mc-deslize-setas svg { animation: none; }
+.mc-deslize-circulo {
+  position: absolute;
+  top: var(--folga);
+  left: calc(var(--folga) + var(--avanco) * var(--curso));
+  width: var(--circulo);
+  height: var(--circulo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--acao-sobre) 0%, color-mix(in srgb, var(--acao-viva) 8%, var(--acao-sobre)) 100%);
+  color: var(--acao);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--acao-viva) 35%, transparent),
+    0 6px 14px color-mix(in srgb, var(--acao) 40%, transparent);
+  cursor: grab;
+  touch-action: none;
+  transition: left var(--dur-3) var(--curva-saida);
+}
+.mc-deslize-circulo svg { width: 20px; height: 20px; }
+.mc-deslize-circulo:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--acao-foco); }
+.mc-deslize[data-fase="arrastando"] .mc-deslize-circulo { cursor: grabbing; }
+.mc-deslize[data-fase="arrastando"] :is(.mc-deslize-circulo, .mc-deslize-cheio, .mc-deslize-convite, .mc-deslize-setas) { transition: none; }
+.mc-deslize[data-fase="enviando"],
+.mc-deslize[data-fase="enviando"] .mc-deslize-circulo,
+.mc-deslize[data-fase="confirmado"],
+.mc-deslize[data-fase="confirmado"] .mc-deslize-circulo { cursor: default; }
+.mc-deslize[data-fase="enviando"] .mc-deslize-circulo svg { animation: girar var(--dur-atividade) linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-deslize-circulo, .mc-deslize-cheio, .mc-deslize-convite, .mc-deslize-setas { transition: none; }
+  .mc-deslize[data-fase="enviando"] .mc-deslize-circulo svg,
+  .mc-deslize-setas svg { animation: none; }
+}
+
+/* com a arte (MolduraDoCartao `arte`): o fundo claro, sem degradê nem arcos; a partir de 1024px a arte num painel à
+   esquerda e o formulário à direita, sem a marca no cartão. O painel tem a proporção da arte (--mc-arte-proporcao) na
+   altura da tela, até metade da largura; quando a metade não basta, a arte encosta embaixo e a cor dela
+   (--mc-arte-fundo, que o produto passa) completa o alto. */
+.mc-com-arte {
+  display: grid;
+  padding: 0;
+  background: var(--fundo);
+}
+.mc-com-arte::before { display: none; }
+.mc-com-arte .mc-coluna {
+  box-sizing: border-box;
+  width: min(468px, 100%);
+  padding: 48px 24px;
+}
+.mc-com-arte .mc-cartao {
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--texto) 6%, transparent),
+    0 24px 48px -20px color-mix(in srgb, var(--acao) 30%, transparent);
+}
+.mc-arte { display: none; }
+@media (min-width: 1024px) {
+  .mc-com-arte { grid-template-columns: min(50vw, calc(100dvh * var(--mc-arte-proporcao))) minmax(0, 1fr); }
+  .mc-arte {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--mc-arte-fundo);
+  }
+  .mc-arte img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  .mc-com-arte .mc-marca { display: none; }
+}
+
+@media (max-width: 640px) {
+  .mc-com-arte .mc-coluna { padding: 24px max(14px, env(safe-area-inset-right, 0px)) 24px max(14px, env(safe-area-inset-left, 0px)); }
+  .mc { padding: 24px max(14px, env(safe-area-inset-right, 0px)) 24px max(14px, env(safe-area-inset-left, 0px)); }
+  .mc::before { --arco: 150px; }
+  .mc-cartao { padding: 28px 20px 24px; }
+  .mc-marca, .mc-cartao h1 { font-size: 22px; }
+}

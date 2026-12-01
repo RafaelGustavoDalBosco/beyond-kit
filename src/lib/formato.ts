@@ -72,8 +72,12 @@ export function cest(c: string) {
   return c.length === 7 ? `${c.slice(0, 2)}.${c.slice(2, 5)}.${c.slice(5)}` : c;
 }
 
-// "AAAA-MM-DD" do relógio do ERP, pela string (new Date cai no dia anterior).
+const diaEmBrasilia = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric" });
+
+// "AAAA-MM-DD" do relógio do ERP, pela string (new Date cai no dia anterior). Timestamp com fuso (Z ou ±hh:mm) vira o
+// dia de Brasília: 23:59:59 locais gravados em UTC são 02:59:59Z do dia seguinte (KIT-23).
 export function data(d: string) {
+  if (/(?:[zZ]|[+-]\d{2}:?\d{2})$/.test(d.slice(19))) return diaEmBrasilia.format(new Date(d));
   const [a, m, dia] = d.slice(0, 10).split("-");
   return `${dia}/${m}/${a}`;
 }

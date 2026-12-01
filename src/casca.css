@@ -10,7 +10,8 @@
 /* ---------- A COLUNA DA LATERAL ----------
    --coluna-lateral é a faixa que a lateral ocupa à esquerda: 248 aberta, 76 recolhida, 0 sem lateral e até 960px (lá ela é gaveta, sobre o véu). O cabeçalho começa nela e o RECUO_DO_MENU recua o conteúdo por
    ela. A recolhida é o data-lateral="recolhida" no <html>, que o MenuLateral põe e lembra no navegador. */
-:root{--coluna-lateral:0px}
+/* --topo-ocupa é o alto que o cabeçalho ocupa: a altura dele mais a área segura de cima (o PWA no iPhone; 0 no resto). */
+:root{--coluna-lateral:0px;--topo-ocupa:calc(var(--topo-altura) + env(safe-area-inset-top,0px))}
 @media (min-width:961px){
   :root:has(.lateral){--coluna-lateral:var(--lateral-largura)}
   :root[data-lateral=recolhida]:has(.lateral){--coluna-lateral:var(--lateral-recolhida)}
@@ -27,7 +28,7 @@
 /* ---------- CABEÇALHO ----------
    No chão, 68px, sem vidro nem fio, à direita da lateral. À esquerda o ☰ e a marca (só quando a lateral vira gaveta ou
    quando ela não leva a marca) e o contexto do app; à direita a busca, os avisos, a ajuda, o tema e o usuário. */
-.topo{position:fixed;top:0;right:0;left:var(--coluna-lateral);z-index:40;container:topo/inline-size;display:flex;align-items:center;gap:10px;min-width:0;height:var(--topo-altura);padding:0 24px;white-space:nowrap;background:var(--fundo);transition:left var(--dur-2) var(--curva)}
+.topo{position:fixed;top:0;right:0;left:var(--coluna-lateral);z-index:40;container:topo/inline-size;display:flex;align-items:center;gap:10px;min-width:0;height:var(--topo-ocupa);padding:env(safe-area-inset-top,0px) 24px 0;white-space:nowrap;background:var(--fundo);transition:left var(--dur-2) var(--curva)}
 .topo .topo-menu{display:none}
 .topo-marca{display:flex;align-items:center;gap:8px;min-width:0;font-weight:var(--peso-forte);font-size:var(--tam-enfase);color:var(--texto);text-decoration:none}
 .topo-marca:hover{text-decoration:none}
@@ -148,7 +149,7 @@
 /* ---------- TRILHA ----------
    Discreta, sem faixa: o chão por trás (para o que rola não aparecer por baixo), presa sob o cabeçalho; o passo
    atual em tinta. */
-.trilha{position:sticky;top:var(--topo-altura);z-index:20;display:flex;align-items:center;gap:6px;min-width:0;height:var(--trilha-altura);padding:0 24px;overflow:hidden;white-space:nowrap;background:var(--fundo);font-size:var(--tam-apoio);font-weight:var(--peso-medio);color:var(--texto-apoio)}
+.trilha{position:sticky;top:var(--topo-ocupa);z-index:20;display:flex;align-items:center;gap:6px;min-width:0;height:var(--trilha-altura);padding:0 24px;overflow:hidden;white-space:nowrap;background:var(--fundo);font-size:var(--tam-apoio);font-weight:var(--peso-medio);color:var(--texto-apoio)}
 .trilha a{color:var(--texto-apoio);transition:color var(--dur-1) var(--curva)}.trilha a:hover{color:var(--acao-texto);text-decoration:none}
 .trilha b{font-weight:var(--peso-forte);color:var(--texto)}
 .trilha small{font-size:inherit;font-weight:var(--peso-normal)}
@@ -162,27 +163,28 @@
 @container topo (max-width:800px){.busca{flex:0 0 36px;min-width:36px;justify-content:center;padding:0}.busca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-width:1180px){.trilha small{display:none}}
 @media (max-width:960px){
-  .topo{gap:6px;padding:0 12px}
+  .topo{gap:6px;padding:env(safe-area-inset-top,0px) 12px 0}
   .topo .topo-menu{display:inline-flex}
   .topo>.topo-marca{gap:0;margin-right:4px;font-size:0}
   .topo>.topo-marca i{font-size:var(--tam-micro)}
   /* a gaveta: a mesma lateral, sob o cabeçalho, que desliza da esquerda sobre o véu; fechada, sai da vista e do Tab */
-  .lateral{top:var(--topo-altura);z-index:35;max-width:calc(100vw - 48px);visibility:hidden;transform:translateX(-100%);box-shadow:var(--sombra-g);transition:transform var(--dur-2) var(--curva-saida),visibility 0s linear var(--dur-2)}
+  .lateral{top:var(--topo-ocupa);z-index:35;max-width:calc(100vw - 48px);visibility:hidden;transform:translateX(-100%);box-shadow:var(--sombra-g);transition:transform var(--dur-2) var(--curva-saida),visibility 0s linear var(--dur-2)}
   .lateral.is-aberta{visibility:visible;transform:none;transition:transform var(--dur-2) var(--curva-saida)}
   .lateral-topo{display:none}
-  .lateral-veu{display:block;position:fixed;inset:var(--topo-altura) 0 0 0;z-index:34;background:var(--veu-modal);-webkit-backdrop-filter:var(--desfoque-veu);backdrop-filter:var(--desfoque-veu)}
+  .lateral-veu{display:block;position:fixed;inset:var(--topo-ocupa) 0 0 0;z-index:34;background:var(--veu-modal);-webkit-backdrop-filter:var(--desfoque-veu);backdrop-filter:var(--desfoque-veu)}
   .trilha{padding:0 12px}
 }
 @media (max-width:639px){.topo .tema-botao{display:none}.busca-rodape{display:none}}
 
 /* ---------- CELULAR (< 640px): a barra de navegação ----------
    Presa embaixo, de vidro, com o fio em cima; só o rótulo, o item marcado no azul com o fio azul em cima. */
+.barra-celular{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--material-barra);-webkit-backdrop-filter:var(--desfoque-barra);backdrop-filter:var(--desfoque-barra);box-shadow:0 -1px 0 var(--borda-suave);font-size:var(--tam-micro);text-align:center;padding-bottom:env(safe-area-inset-bottom)}
+.barra-celular a,.barra-celular button{padding:16px 0;color:var(--texto-secundario);text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;transition:color var(--dur-1) var(--curva)}
+.barra-celular :is(a[aria-current=page],button[aria-pressed=true],.is-ativo){color:var(--acao-800);font-weight:var(--peso-forte);box-shadow:inset 0 2px 0 var(--acao)}
+/* só no celular; com `sempre` (o app só de celular, como o PWA do sócio), em toda largura (KIT-23) */
 .barra-celular{display:none}
-@media (max-width:639px){
-  .barra-celular{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--material-barra);-webkit-backdrop-filter:var(--desfoque-barra);backdrop-filter:var(--desfoque-barra);box-shadow:0 -1px 0 var(--borda-suave);font-size:var(--tam-micro);text-align:center;padding-bottom:env(safe-area-inset-bottom)}
-  .barra-celular a,.barra-celular button{padding:16px 0;color:var(--texto-secundario);text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;transition:color var(--dur-1) var(--curva)}
-  .barra-celular :is(a[aria-current=page],button[aria-pressed=true],.is-ativo){color:var(--acao-800);font-weight:var(--peso-forte);box-shadow:inset 0 2px 0 var(--acao)}
-}
+.barra-celular.is-sempre{display:grid}
+@media (max-width:639px){.barra-celular{display:grid}}
 
 /* ---------- MOVIMENTO ----------
    Com "reduzir movimento" ligado, a casca troca sem animação nem transição. */

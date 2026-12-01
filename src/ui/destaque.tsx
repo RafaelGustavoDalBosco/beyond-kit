@@ -2,7 +2,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { Slot } from "radix-ui";
-import { Children, createContext, useContext, type CSSProperties, type ReactNode } from "react";
+import { Children, createContext, useContext, useId, type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "../lib/cn";
 
@@ -93,13 +93,19 @@ export const IndicadorCompacto = createContext(false);
 
 /** Os cartões de número que abrem a tela (os `Indicador`), numa superfície só, separados pelo fio: até quatro por
  * linha (tantas colunas quantos os cartões) e, no celular, dois. `compacto` aperta os cartões de dentro; sem ele, vale
- * o do `IndicadorCompacto` em volta. */
+ * o do `IndicadorCompacto` em volta. `titulo` dá nome ao conjunto ("Vendas da loja", "Públicos do clube"), em cima
+ * dos cartões e fora da superfície, com o `detalhe` de apoio à direita ("últimos 30 dias"); o grupo leva o título
+ * como nome acessível. O `className` continua indo para a grade dos cartões. */
 export function CartoesDeNumero({
+  titulo,
+  detalhe,
   compacto,
   className,
   children,
   "aria-label": rotulo,
 }: {
+  titulo?: ReactNode;
+  detalhe?: ReactNode;
   compacto?: boolean;
   className?: string;
   children: ReactNode;
@@ -107,18 +113,32 @@ export function CartoesDeNumero({
 }) {
   const deFora = useContext(IndicadorCompacto);
   const apertado = compacto ?? deFora;
+  const idDoTitulo = useId();
   const colunas = Math.min(4, Math.max(1, Children.toArray(children).length));
-  return (
+  const grade = (
     <IndicadorCompacto.Provider value={apertado}>
       <div
         role="group"
         aria-label={rotulo}
+        aria-labelledby={titulo && !rotulo ? idDoTitulo : undefined}
         style={{ "--colunas": `repeat(${colunas},minmax(0,1fr))` } as CSSProperties}
         className={cn("cartoes-numero grid-cols-2 mesa:grid-cols-(--colunas)", className)}
       >
         {children}
       </div>
     </IndicadorCompacto.Provider>
+  );
+  if (!titulo) return grade;
+  return (
+    <section className="flex min-w-0 flex-col gap-2.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+        <h2 id={idDoTitulo} className="m-0 text-enfase font-forte">
+          {titulo}
+        </h2>
+        {detalhe && <span className="text-apoio text-texto-apoio">{detalhe}</span>}
+      </div>
+      {grade}
+    </section>
   );
 }
 

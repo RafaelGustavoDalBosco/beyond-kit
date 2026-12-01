@@ -47,6 +47,22 @@ const SEM_DADOS: never[] = [];
 
 export type Pagina = { page: number; page_size: number; total: number };
 
+/** O texto da célula e, embaixo, a linha pequena de apoio (o nome e o e-mail, o produto e o código). As duas linhas
+ * cortam com reticências na coluna `principal`; na coluna `numero`, as duas vão à direita. Sem `apoio`, só o texto. */
+export function CelulaComApoio({ children, apoio, className }: { children: ReactNode; apoio?: ReactNode; className?: string }) {
+  return (
+    <div className={cn("flex min-w-0 flex-col gap-0.5 leading-tight", className)}>
+      <span className="truncate">{children}</span>
+      {apoio && <span className="truncate text-apoio text-texto-apoio">{apoio}</span>}
+    </div>
+  );
+}
+
+// A célula editável: o `Campo` na altura de 36px e na letra da tabela, sem encolher abaixo de 96px; na coluna
+// `numero`, o algarismo vai à direita, tabular, como o da célula de leitura.
+const CELULA_EDITAVEL = "py-1.5 [&_.input]:min-w-24 [&_.input]:text-tabela";
+const NUMERO_EDITAVEL = "[&_.input]:text-right [&_.input]:tabular-nums";
+
 /**
  * A tabela da casa (`.table`), densa: o título da coluna em 12px apagado, que nunca quebra linha, as linhas separadas
  * pelo fio suave, números tabulares à direita, hover na linha e sem zebra; a linha inteira é clicável quando abre a
@@ -58,6 +74,11 @@ export type Pagina = { page: number; page_size: number; total: number };
  * `dados` muda (o "Carregar mais", um refetch); sem ela, a chave é a posição e elas fecham. `densa` é a tabela curta
  * dentro de uma ficha (os tributos do item): menos respiro e o `SemValor` como um ponto. Com `pagina`, a `Paginacao`
  * vai no pé; `tamanhosDaPagina` e `aoMudarTamanhoDaPagina` ligam o "Por página".
+ *
+ * Dentro do modal: `contorno` é a tabela curta sem a superfície de página (o fio em volta, de canto grande, o
+ * cabeçalho no tom de apoio e as pontas de 12px); `editavel` é a tabela de digitação, com o `Campo` do kit nas células
+ * (a linha não acende sob o mouse, o campo cabe na linha e, na coluna `numero`, digita à direita; cada campo leva o
+ * `aria-label` da coluna e da linha). `totais` faz do rodapé a linha dos totais: peso forte e o fio mais marcado em cima.
  */
 export function Tabela<T>({
   dados,
@@ -77,6 +98,9 @@ export function Tabela<T>({
   atributosDaLinha,
   idDaLinha,
   densa,
+  contorno,
+  editavel,
+  totais,
 }: {
   dados: T[] | undefined;
   colunas: ColumnDef<T, any>[];
@@ -95,6 +119,12 @@ export function Tabela<T>({
   atributosDaLinha?: (linha: T) => Record<string, string | number | boolean | undefined>;
   idDaLinha?: (linha: T) => string;
   densa?: boolean;
+  /** A tabela curta dentro do modal: o fio em volta no lugar da superfície de página. */
+  contorno?: boolean;
+  /** As células levam o `Campo` do kit (a tabela de digitação). */
+  editavel?: boolean;
+  /** O rodapé (o `footer` das colunas) é a linha dos totais: peso forte e o fio mais marcado em cima. */
+  totais?: boolean;
 }) {
   const tabela = useReactTable({
     data: dados ?? SEM_DADOS,
@@ -113,7 +143,16 @@ export function Tabela<T>({
   const comRodape = tabela.getAllLeafColumns().some((c) => c.columnDef.footer);
   const linhas = tabela.getRowModel().rows;
   // As pontas da linha encostam no respiro da caixa (18px); as colunas do expandir e da seta ficam com o delas.
-  const pontas = densa ? "py-2 first:pl-3 last:pr-3" : "first:pl-[18px] last:pr-[18px]";
+  // No contorno, as pontas encostam no fio, mais perto (12px), como na densa.
+  const pontas = densa
+    ? "py-2 first:pl-3 last:pr-3"
+    : contorno
+      ? "first:pl-3 last:pr-3"
+      : "first:pl-[18px] last:pr-[18px]";
+  // O cabeçalho no contorno fica no tom de apoio, para separar do corpo dentro do fio.
+  const fundoDaCabeca = contorno ? "bg-sub" : "bg-ficha";
+  // O fio de cima do rodapé: o da linha dos totais é o mais marcado.
+  const fioDoRodape = cn("border-t border-b-0", totais ? "border-borda-forte" : "border-borda");
 
   // Abre ou fecha o detalhe de uma linha.
   const alternar = (id: string) =>
@@ -126,18 +165,19 @@ export function Tabela<T>({
 
   return (
     <div className="flex flex-col">
-      <div className="overflow-x-auto">
+      <div className={cn("overflow-x-auto", contorno && "rounded-g border border-borda")}>
         <SemValorCompacto.Provider value={!!densa}>
           <table className="table [&>tbody>tr:last-child>td]:border-b-0">
             <thead>
               {tabela.getHeaderGroups().map((g) => (
                 <tr key={g.id}>
-                  {expandir && <th className="sticky top-0 w-8 bg-ficha" />}
+                  {expandir && <th className={cn("sticky top-0 w-8", fundoDaCabeca)} />}
                   {g.headers.map((h) => (
                     <th
                       key={h.id}
                       className={cn(
-                        "sticky top-0 bg-ficha whitespace-nowrap",
+                        "sticky top-0 whitespace-nowrap",
+                        fundoDaCabeca,
                         pontas,
                         densa && "py-1.5",
                         h.column.columnDef.meta?.principal && "w-full",
@@ -148,7 +188,7 @@ export function Tabela<T>({
                       {flexRender(h.column.columnDef.header, h.getContext())}
                     </th>
                   ))}
-                  {aoAbrir && <th className="sticky top-0 w-8 bg-ficha" />}
+                  {aoAbrir && <th className={cn("sticky top-0 w-8", fundoDaCabeca)} />}
                 </tr>
               ))}
             </thead>
@@ -187,6 +227,8 @@ export function Tabela<T>({
                         className={cn(
                           "group",
                           clicavel && "cursor-pointer",
+                          // na tabela de digitação a linha não acende: o que acende é o campo
+                          editavel && "hover:bg-transparent",
                           // a escolhida não muda sob o mouse: o utilitário ganha do hover do `.table`
                           daVez && "is-selecionada bg-acao-100",
                           classeDaLinha?.(r.original),
@@ -219,8 +261,9 @@ export function Tabela<T>({
                               c.column.columnDef.meta?.principal && "max-w-0 truncate whitespace-normal",
                               c.column.columnDef.meta?.quebra && "align-top whitespace-normal",
                               c.column.columnDef.meta?.fixa &&
-                                cn("sticky left-0 z-[1]", daVez ? "bg-acao-100" : "bg-ficha group-hover:bg-hover"),
+                                cn("sticky left-0 z-[1]", daVez ? "bg-acao-100" : cn("bg-ficha", !editavel && "group-hover:bg-hover")),
                               classeDaColuna(c.column.columnDef.meta),
+                              editavel && cn(CELULA_EDITAVEL, c.column.columnDef.meta?.numero && NUMERO_EDITAVEL),
                             )}
                           >
                             {flexRender(c.column.columnDef.cell, c.getContext())}
@@ -249,12 +292,14 @@ export function Tabela<T>({
               <tfoot>
                 {tabela.getFooterGroups().map((g) => (
                   <tr key={g.id}>
-                    {expandir && <td className="border-t border-b-0 border-borda" />}
+                    {expandir && <td className={fioDoRodape} />}
                     {g.headers.map((h) => (
                       <td
                         key={h.id}
                         className={cn(
-                          "border-t border-b-0 border-borda font-medio whitespace-nowrap",
+                          fioDoRodape,
+                          totais ? "font-forte" : "font-medio",
+                          "whitespace-nowrap",
                           pontas,
                           classeDaColuna(h.column.columnDef.meta),
                         )}
@@ -262,7 +307,7 @@ export function Tabela<T>({
                         {h.isPlaceholder ? null : flexRender(h.column.columnDef.footer, h.getContext())}
                       </td>
                     ))}
-                    {aoAbrir && <td className="border-t border-b-0 border-borda" />}
+                    {aoAbrir && <td className={fioDoRodape} />}
                   </tr>
                 ))}
               </tfoot>

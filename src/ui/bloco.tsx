@@ -72,9 +72,11 @@ export function CabecaDoBloco({
   icone?: LucideIcon;
 }) {
   return (
-    <div className="flex items-center gap-2.5 px-[18px] pt-4 pb-2">
+    // O título nunca fica abaixo de 12rem: sem espaço para ele e a ação na mesma linha (os filtros no celular), a ação
+    // desce para a linha de baixo (KIT-33).
+    <div className="flex flex-wrap items-center gap-2.5 px-[18px] pt-4 pb-2">
       {Icone && <Icone aria-hidden className="size-4 shrink-0 text-texto-apoio" />}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_12rem]">
         <div className="card-title text-texto">{titulo}</div>
         {detalhe && <div className="text-apoio text-texto-apoio">{detalhe}</div>}
       </div>
@@ -90,7 +92,8 @@ export function CabecaDoBloco({
         ) : (
           <span className="btn btn-ghost shrink-0">{acaoDeTexto}</span>
         ))}
-      {acao}
+      {/* a ação desce inteira, nunca um pedaço dela (os filtros ficam juntos) */}
+      {acao != null && <div className="flex shrink-0 flex-wrap items-center gap-2.5">{acao}</div>}
     </div>
   );
 }

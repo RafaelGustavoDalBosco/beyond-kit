@@ -297,7 +297,7 @@ a.seg-opt:hover{text-decoration:none}
 
 /* ---------- ESTADOS DE TELA ----------
    O ícone num quadrado de preenchimento, o título e a frase; no erro, o quadrado leva o tom do erro. */
-.estado-tela{min-height:calc(100vh - var(--topo-altura) - var(--trilha-altura));display:grid;place-items:center;padding:var(--esp-8)}
+.estado-tela{min-height:calc(100vh - var(--topo-ocupa) - var(--trilha-altura));display:grid;place-items:center;padding:var(--esp-8)}
 .estado-caixa{max-width:420px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--texto-apoio)}
 .estado-icone{display:grid;place-items:center;width:48px;height:48px;margin-bottom:6px;border-radius:calc(var(--raio-m) + 4px);background:var(--preenchimento);color:var(--texto-apoio)}
 .estado-icone svg{width:22px;height:22px}
@@ -471,3 +471,14 @@ button.flut-item{width:100%;border:0;background:transparent;font:inherit;text-al
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important}
 }
+
+/* ---------- FAIXA DE SALVAR (BarraDeSalvar, KIT-12) ----------
+   Só existe com alteração: a faixa de ponta a ponta colada no pé da área, no azul de ação cheio com o texto claro,
+   sem sombra nem desfoque. Descartar é o fantasma claro; Salvar, o botão claro com o texto azul. */
+.barra-salvar{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 20px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--acao);color:var(--acao-sobre);animation:kit-subir var(--dur-3) var(--curva-saida)}
+.barra-salvar .barra-salvar-descartar{background:transparent;color:var(--acao-sobre)}
+.barra-salvar .barra-salvar-descartar:not(:disabled):hover{background:color-mix(in srgb,var(--acao-sobre) 14%,transparent)}
+.barra-salvar .barra-salvar-salvar{background:var(--acao-sobre);color:var(--acao)}
+.barra-salvar .barra-salvar-salvar:not(:disabled):hover{background:color-mix(in srgb,var(--acao-sobre) 88%,var(--acao))}
+.barra-salvar .btn:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--acao-sobre) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.barra-salvar{animation:none}}

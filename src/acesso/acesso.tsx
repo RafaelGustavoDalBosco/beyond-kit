@@ -18,9 +18,11 @@ import { CampoDeSenha } from "../ui/campo-de-senha";
  * A moldura das telas sem login (entrar, esqueci a senha, redefinir, criar conta, confirmar o e-mail). No meio da
  * página, sobre o chão, a `marca` do produto, o cartão branco com o formulário e, embaixo dele, o brasão da Dal Bosco
  * com o fio dourado, "Um produto da Dal Bosco Systems" e a `versao`. Todo login leva o brasão: a moldura o desenha
- * sozinha. O `rodape` (o `RodapePublico` do app) é opcional, no pé da página.
+ * sozinha. O `rodape` é opcional, no pé da página, e nunca é o `RodapePublico`: ele traz a assinatura de novo e o
+ * brasão sairia duas vezes (KIT-34).
  *
- * `painel="brasao"` é a moldura do hub: a tela dividida em duas, com o painel escuro do brasão à esquerda (o brasão
+ * O login novo de todo produto, o hub inclusive, é a `MolduraDoCartao` (cartao.tsx); esta fica para quem ainda não trocou.
+ * `painel="brasao"` é a tela dividida em duas, com o painel escuro do brasão à esquerda (o brasão
  * inteiro, o `rotulo`, o `titulo`, a `frase` e, no pé, a linha do `rodape`) e o cartão do formulário à direita. Até
  * 1020px o painel vira a faixa do alto, com a marca e o título.
  */
@@ -37,7 +39,7 @@ export function MolduraPublica({
   marca: ReactNode;
   /** A versão do app, na linha do brasão (no painel do brasão, embaixo do cartão). */
   versao?: ReactNode;
-  /** O pé, opcional: o `RodapePublico` do app; no painel do brasão, a linha do pé do painel. */
+  /** O pé, opcional (nunca o `RodapePublico`, que repete o brasão); no painel do brasão, a linha do pé do painel. */
   rodape?: ReactNode;
   painel?: "brasao";
   /** Só no painel do brasão: a linha pequena, o título e a frase embaixo do brasão. */
@@ -140,8 +142,9 @@ function Faixa({
   );
 }
 
-/** A recusa que fica na tela (a senha errada, o link vencido), com a frase do erro da API. */
-function Recusa({ frase }: { frase: string | null }) {
+/** A recusa que fica na tela (a senha errada, o link vencido), com a frase do erro da API; exportada para o
+ * formulário de acesso próprio de um produto (login por celular e código; KIT-23). */
+export function RecusaDoAcesso({ frase }: { frase: string | null }) {
   if (!frase) return null;
   return (
     <Faixa tom="erro" papel="alert">
@@ -156,8 +159,8 @@ function lido(dados: FormData, nome: string) {
   return typeof v === "string" ? v : "";
 }
 
-/** O que deu certo, no aviso verde (o link enviado, a entrada aceita, a senha trocada). */
-function Sucesso({ frase }: { frase: ReactNode }) {
+/** O que deu certo, no aviso verde (o link enviado, a entrada aceita, a senha trocada); exportado como a recusa. */
+export function SucessoDoAcesso({ frase }: { frase: ReactNode }) {
   return (
     <Faixa tom="positivo" papel="status">
       {frase}
@@ -209,7 +212,7 @@ function BotaoDeEnviar({ enviando, children }: { enviando: boolean; children: Re
 function Pronto({ frase, acao }: { frase: ReactNode; acao?: ReactNode }) {
   return (
     <div className="flex flex-col gap-4">
-      <Sucesso frase={frase} />
+      <SucessoDoAcesso frase={frase} />
       {acao}
     </div>
   );
@@ -264,8 +267,8 @@ export function Entrar({
         onSubmit={enviar((d) => aoEntrar({ login: lido(d, "login"), senha: lido(d, "senha"), manter: d.get("manter") === "on" }))}
         className="flex flex-col gap-4"
       >
-        <Recusa frase={recusa} />
-        {pronto && frasePronto && <Sucesso frase={frasePronto} />}
+        <RecusaDoAcesso frase={recusa} />
+        {pronto && frasePronto && <SucessoDoAcesso frase={frasePronto} />}
         <Rotulado rotulo={rotuloDoLogin}>
           <Campo
             name="login"
@@ -318,8 +321,8 @@ export function EsqueciASenha({
   return (
     <CartaoDeAcesso titulo={titulo} frase={frase} links={links}>
       <form method="post" onSubmit={enviar((d) => aoPedir(lido(d, nome)))} className="flex flex-col gap-4">
-        <Recusa frase={recusa} />
-        {pronto && <Sucesso frase={frasePronto} />}
+        <RecusaDoAcesso frase={recusa} />
+        {pronto && <SucessoDoAcesso frase={frasePronto} />}
         <Rotulado rotulo={rotuloDoLogin}>
           <Campo
             name={nome}
@@ -389,7 +392,7 @@ export function RedefinirASenha({
           }}
           className="flex flex-col gap-4"
         >
-          <Recusa frase={recusa} />
+          <RecusaDoAcesso frase={recusa} />
           <Rotulado rotulo="Senha nova" ajuda={ajuda ?? `Pelo menos ${minimo} caracteres.`}>
             <CampoDeSenha
               name="senha"
@@ -469,7 +472,7 @@ export function CriarConta({
           }}
           className="flex flex-col gap-4"
         >
-          <Recusa frase={recusa} />
+          <RecusaDoAcesso frase={recusa} />
           {contexto && (
             <div className="rounded-m bg-mesa px-3 py-2.5 text-texto-secundario">{contexto}</div>
           )}

@@ -6,6 +6,9 @@ import { cn } from "../lib/cn";
 export type BarraDoGrafico = {
   rotulo: string;
   valor: number;
+  /** O texto inteiro da dica, quando o rótulo curto do eixo ("05") não basta ("maio de 2026: 12 pedidos"); sem ele, a
+   * dica é o rótulo e o valor formatado (KIT-23). */
+  dica?: string;
   /** O mês de referência: na tinta clara, com o valor escrito em cima. */
   referencia?: boolean;
   /** A barra é uma projeção: o `valor` é o provável, dentro da faixa de `minimo` a `maximo`. */
@@ -53,9 +56,10 @@ export function GraficoDeBarras({
         <div
           key={i}
           title={
-            b.projecao
+            b.dica ??
+            (b.projecao
               ? `${b.rotulo}: ≈ ${formatar(b.valor)} (${formatar(b.projecao.minimo)} – ${formatar(b.projecao.maximo)})`
-              : `${b.rotulo}: ${formatar(b.valor)}`
+              : `${b.rotulo}: ${formatar(b.valor)}`)
           }
           className="relative flex min-w-0 flex-1 flex-col"
         >

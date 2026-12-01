@@ -7,6 +7,7 @@ import {
   useId,
   type ChangeEvent,
   type ChangeEventHandler,
+  type ComponentPropsWithRef,
   type CSSProperties,
   type InputHTMLAttributes,
   type ReactNode,
@@ -42,21 +43,23 @@ const RECUO_DO_ICONE = {
 const DoRotulado = createContext<{ id: string; comErro: boolean } | undefined>(undefined);
 
 /** O id e a marca de erro do controle: o id que veio por prop, senão o do `Rotulado` em volta; o erro pinta a borda. */
-function useControle(id: string | undefined) {
+export function useControle(id: string | undefined) {
   const doRotulado = useContext(DoRotulado);
   return { id: id ?? doRotulado?.id, "aria-invalid": doRotulado?.comErro || undefined };
 }
 
 /** O grupo de alternativas (a escolha segmentada) não é rotulável pelo `htmlFor`: aponta para o texto do rótulo,
  * que leva o id do controle mais `-rotulo` (o do `Rotulado` em volta; fora dele, o do `CampoDoFormulario`). */
-function useGrupo(id: string | undefined) {
+export function useGrupo(id: string | undefined) {
   const doRotulado = useContext(DoRotulado);
   const proprio = id ?? doRotulado?.id;
   const rotulado = doRotulado?.id ?? proprio;
   return { id: proprio, "aria-labelledby": rotulado ? `${rotulado}-rotulo` : undefined };
 }
 
-export type PropsDoCampo = InputHTMLAttributes<HTMLInputElement> & {
+// Com o `ref` no tipo (React 19: o ref é prop e segue pelo ...props até o input), para o campo de código de 6 dígitos
+// passar o foco de um para o outro (KIT-23).
+export type PropsDoCampo = ComponentPropsWithRef<"input"> & {
   /** O ícone à esquerda, quando ajuda a ler o campo (o mês, o e-mail). Com ele o campo ganha um invólucro da
    * largura do pai e o `className` segue no input: a classe de posição (`flex-1`, `col-span-2`, `w-48`) vai num
    * elemento de fora. */
