@@ -15,6 +15,10 @@ export type DefinicaoDaFicha = {
   /** O título da ficha no cabeçalho do modal e o nome dela na trilha; sem ele, o rótulo e o id. */
   titulo?: (id: string) => ReactNode;
   render: (id: string) => ReactNode;
+  /** Os selos embaixo do título (a chave, "Na sprint"). */
+  selos?: (id: string) => ReactNode;
+  /** As ações da ficha no cabeçalho, em ícones, antes do copiar o link (renomear, compartilhar, abrir em página). */
+  acoes?: (id: string) => ReactNode;
 };
 
 export type RegistroDeFichas<T extends string = string> = Record<T, DefinicaoDaFicha>;
@@ -33,8 +37,8 @@ function nomeDaFicha<T extends string>(def: DefinicaoDaFicha | undefined, f: Fic
  * A pilha de fichas: a pilha vem do `usePilha` do adaptador (mora na URL, `?ficha=`) e cada tipo, do registro
  * `fichas`. As fichas abrem num modal centralizado só (tamanho g por padrão, maximizável), por cima da tela, sem
  * trocá-la; a que abre de dentro de outra entra na pilha do mesmo modal, nunca num modal por cima. O cabeçalho leva o
- * tipo, o título da ficha do alto e, com mais de uma, o "‹ Voltar" e os níveis clicáveis da trilha; à direita, o
- * copiar o link (a pilha mora na URL), o maximizar e o ✕. O Alt ← volta um nível; o Esc, o ✕ e o clique fora fecham
+ * tipo, o título da ficha do alto, os `selos` dela e, com mais de uma, o "‹ Voltar" e os níveis clicáveis da trilha; à
+ * direita, as `acoes` da ficha em ícones, o copiar o link (a pilha mora na URL), o maximizar e o ✕. O Alt ← volta um nível; o Esc, o ✕ e o clique fora fecham
  * tudo, e o foco volta a quem abriu a primeira (a linha, a referência da prévia); a tela de baixo não muda, então
  * filtros, seleção e rolagem ficam como estavam. As duas fichas logo abaixo da do alto ficam montadas, escondidas, e
  * voltar não perde o que estava nelas. No celular o modal ocupa a tela.
@@ -67,7 +71,13 @@ export function PilhaDeFichas<T extends string = string>({
       pilha={{ niveis: pilha.map((f) => nomeDaFicha(fichas[f.tipo], f)), aoVoltar: voltar, aoIrPara: voltarPara }}
       contexto={defDoTopo?.titulo ? defDoTopo.rotulo : undefined}
       titulo={topo ? nomeDaFicha(defDoTopo, topo) : null}
-      acoesDoTopo={<CopiarLink />}
+      selos={topo && defDoTopo?.selos?.(topo.id)}
+      acoesDoTopo={
+        <>
+          {topo && defDoTopo?.acoes?.(topo.id)}
+          <CopiarLink />
+        </>
+      }
     >
       {pilha.map((f, i) => {
         // As duas fichas logo abaixo da do alto ficam montadas, escondidas: voltar a elas não perde a aba nem o que

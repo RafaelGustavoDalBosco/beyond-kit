@@ -118,9 +118,11 @@ export function SecaoDaFicha({
       </section>
     );
   const cabeca = (
-    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1.5", solto ? "border-b border-borda-suave pb-1" : "min-h-7")}>
+    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1.5", !solto && "min-h-7")}>
+      {/* o título solto é o ponto de entrada da seção: no tamanho do corpo, forte e na cor do texto, nunca mais
+          fraco que o conteúdo embaixo dele (KIT-51) */}
       {solto ? (
-        <h4 className="m-0 text-apoio font-medio tracking-normal text-texto-apoio">{titulo}</h4>
+        <h4 className="m-0 text-base font-forte tracking-normal text-texto">{titulo}</h4>
       ) : (
         <h3 className="card-title m-0">{titulo}</h3>
       )}
@@ -350,7 +352,7 @@ export function Par({
           {rotulo}
           {dica && <Dica conteudo={dica} />}
         </dt>
-        <dd className={cn("m-0 min-w-0 [overflow-wrap:anywhere]", longo && "whitespace-pre-line")}>{children}</dd>
+        <dd className={cn("m-0 min-w-0 font-medio [overflow-wrap:anywhere]", longo && "whitespace-pre-line")}>{children}</dd>
       </div>
     );
   return (
