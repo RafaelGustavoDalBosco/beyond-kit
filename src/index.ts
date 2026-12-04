@@ -18,6 +18,7 @@ export * from "./ui/confirmacao";
 export * from "./ui/copiar";
 export * from "./ui/de-para";
 export * from "./ui/dica";
+export * from "./ui/dock";
 export * from "./ui/destaque";
 export * from "./ui/emblema";
 export * from "./ui/estados";
