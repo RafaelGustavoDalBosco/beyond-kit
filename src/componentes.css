@@ -79,6 +79,13 @@ select.input{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .input:focus,.input:focus-visible,.input.is-foco{outline:none;box-shadow:inset 0 0 0 1.5px var(--acao-viva),0 0 0 4px var(--acao-foco)}
 .input.is-erro,.input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px var(--erro),0 0 0 4px var(--erro-fundo)}
 .input:disabled{background:var(--superficie-mesa);color:var(--texto-apoio);box-shadow:inset 0 0 0 1px var(--borda-suave);cursor:not-allowed}
+/* o controle no lugar (a ficha que se lê como texto): sem fundo, sem borda e sem a seta; o hover mostra que dá para
+   mexer e o foco volta ao campo. O `TextoNoLugar` e a `DataNoLugar` (no-lugar.tsx) o usam. */
+.input.no-lugar{min-height:30px;margin-left:-8px;width:calc(100% + 8px);padding:4px 8px;background:transparent;box-shadow:none;cursor:pointer}
+.input.no-lugar:hover{background:var(--hover);box-shadow:none}
+.input.no-lugar:is(:focus,:focus-visible){background:var(--superficie-campo);box-shadow:inset 0 0 0 1.5px var(--acao-viva),0 0 0 4px var(--acao-foco)}
+select.input.no-lugar::picker-icon{opacity:0;transition:opacity var(--dur-1) var(--curva)}
+select.input.no-lugar:is(:hover,:focus-visible)::picker-icon{opacity:1}
 .field-ajuda{margin-top:6px;font-size:var(--tam-apoio);color:var(--texto-apoio)}
 .field-erro{margin-top:6px;font-size:var(--tam-apoio);font-weight:var(--peso-medio);color:var(--erro)}
 /* a busca: a lupa e o campo no preenchimento, na altura dos botões */

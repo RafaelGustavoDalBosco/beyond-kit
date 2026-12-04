@@ -1,6 +1,6 @@
 {
   "name": "@dalbosco/kit",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Kit de UI da Dal Bosco Systems: tokens, casca e componentes na UI tonal (Manrope, tema claro e escuro), fonte TypeScript e CSS, sem build.",
   "type": "module",
   "sideEffects": [
@@ -35,9 +35,6 @@
   },
   "peerDependenciesMeta": {
     "@tanstack/react-router": {
-      "optional": true
-    },
-    "@tanstack/react-table": {
       "optional": true
     },
     "next": {

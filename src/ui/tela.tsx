@@ -1,8 +1,10 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
 import { Fragment, useEffect, type ReactNode } from "react";
 
 import { cn } from "../lib/cn";
+import { Botao } from "./botao";
 import type { LinkDoMenu } from "./menu-lateral";
 
 const LinkPadrao: LinkDoMenu = ({ href, children, ...resto }) => (
@@ -22,7 +24,9 @@ const BARRA = (
  * `--fundo` por trás), com os passos até a tela (Comercial › Clientes) em texto de apoio, o `titulo` como o passo
  * atual em tinta, a frase dela ao lado e as ações da tela à direita (o mês, os botões). Os passos podem ser o `Link`
  * do roteador. `voltaUmPasso` liga o Alt ← (o `history.back()`) e a dica dele no canto, que some até 1180px. `carregando` corre a barra fina no pé da faixa, o sinal de que a tela está
- * trabalhando; o app diz quando (no TanStack, o `useIsFetching`). */
+ * trabalhando; o app diz quando (no TanStack, o `useIsFetching`). `voltar` põe o "‹ Voltar" no começo da trilha, para
+ * quem usa o mouse ou o celular: volta no histórico do navegador; com um endereço (`voltar="/clientes"`), a tela que
+ * abriu sem histórico (o link direto) vai para ele. */
 export function BarraDoTopo({
   trilha,
   titulo,
@@ -30,6 +34,7 @@ export function BarraDoTopo({
   acoes,
   carregando,
   voltaUmPasso,
+  voltar,
   className,
 }: {
   trilha?: ReactNode[];
@@ -38,6 +43,8 @@ export function BarraDoTopo({
   acoes?: ReactNode;
   carregando?: boolean;
   voltaUmPasso?: boolean;
+  /** O "‹ Voltar" visível: `true` volta no histórico; um endereço é o destino quando a tela abriu sem histórico. */
+  voltar?: boolean | string;
   className?: string;
 }) {
   useEffect(() => {
@@ -54,6 +61,21 @@ export function BarraDoTopo({
 
   return (
     <nav aria-label="Onde estou" className={cn("trilha", className)}>
+      {voltar && (
+        <Botao
+          tipo="secundario"
+          tamanho="sm"
+          className="mr-1.5 shrink-0"
+          title={voltaUmPasso ? "Voltar (Alt ←)" : "Voltar"}
+          onClick={() => {
+            if (typeof voltar === "string" && history.length <= 1) location.assign(voltar);
+            else history.back();
+          }}
+        >
+          <ChevronLeft aria-hidden />
+          Voltar
+        </Botao>
+      )}
       {trilha?.map((t, i) => (
         <Fragment key={i}>
           <span className="shrink-0 text-texto-apoio [&_a]:text-texto-apoio [&_a:hover]:text-acao-texto">{t}</span>

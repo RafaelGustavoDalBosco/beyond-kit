@@ -257,11 +257,14 @@ export function CampoDeLink({
   rotuloCopiar = "Copiar",
   rotuloAbrir = "Abrir",
   avisoAoCopiar,
+  desligado,
   id,
   className,
 }: {
   valor: string;
   abrir?: boolean;
+  /** O link existe mas não funciona (o compartilhamento desligado): esmaecido, ainda dá para copiar, sem o Abrir. */
+  desligado?: boolean;
   rotuloCopiar?: ReactNode;
   rotuloAbrir?: ReactNode;
   /** O toast de sucesso ao copiar (ex.: "Link copiado"). */
@@ -270,12 +273,18 @@ export function CampoDeLink({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
+    <div className={cn("flex flex-wrap items-center gap-2", desligado && "opacity-60", className)} data-desligado={desligado || undefined}>
       <div className="min-w-0 flex-1 basis-56">
-        <Campo id={id} readOnly value={valor} className="numero" onFocus={(e) => e.currentTarget.select()} />
+        <Campo
+          id={id}
+          readOnly
+          value={valor}
+          className={cn("numero", desligado && "line-through decoration-texto-apoio")}
+          onFocus={(e) => e.currentTarget.select()}
+        />
       </div>
       <BotaoDeCopiar valor={valor} rotulo={rotuloCopiar} avisoAoCopiar={avisoAoCopiar} />
-      {abrir && (
+      {abrir && !desligado && (
         <Botao asChild tipo="neutro">
           <a href={valor} target="_blank" rel="noopener noreferrer">
             <ExternalLink aria-hidden />

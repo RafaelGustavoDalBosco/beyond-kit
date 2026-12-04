@@ -6,11 +6,12 @@
 // de apoio com os itens embaixo; ele abre e fecha, um aberto por vez. O item ativo vai em azul cheio com o texto
 // branco; a contagem, quando houver, fica discreta à direita. Recolhida (76px) mostra só os ícones, com o nome na dica (`data-hint`, da `CamadaDeHint`); fica lembrada neste
 // navegador (`chaveDaLateral`) e vai no `data-lateral` do <html>, de onde o cabeçalho e o `RECUO_DO_MENU` tiram a
-// coluna (`--coluna-lateral`, no `casca.css`). O contexto, o usuário, o Sair e a versão moram no `CabecalhoDoApp`.
+// coluna (`--coluna-lateral`, no `casca.css`). O contexto e a versão moram no `CabecalhoDoApp`; o usuário e o Sair,
+// no `CabecalhoDoApp` ou no pé da lateral (`usuario`).
 // Até 960px ela vira gaveta, aberta por `aberto` (o ☰ do cabeçalho ou um item "Menu" da `BarraDeNavegacao`). O kit
 // não conhece o roteador: o consumidor passa o `Link` dele e diz qual item está ativo.
 
-import { ChevronDown, ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, LogOut, type LucideIcon } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
 
 import { cn } from "../lib/cn";
@@ -61,6 +62,16 @@ const LinkPadrao: LinkDoMenu = ({ href, children, ...resto }) => (
   </a>
 );
 
+/** O usuário no pé da lateral: `aoSair` liga o botão de sair. */
+export type UsuarioDaLateral = {
+  nome: string;
+  /** As iniciais no círculo; sem elas, as do `nome`. */
+  iniciais?: string;
+  aoSair?: () => void;
+  /** O texto do botão e da dica; padrão "Sair". */
+  rotuloSair?: string;
+};
+
 /** As props do `MenuLateral`. */
 export type PropsDoMenuLateral = {
   itens: ItemDoMenu[];
@@ -72,6 +83,9 @@ export type PropsDoMenuLateral = {
   aoFechar?: () => void;
   /** A linha de situação no pé (`.lateral-pe`, com o ponto verde): "ERP lido às 09:42". Recolhida, fica só o ponto. */
   pe?: ReactNode;
+  /** O usuário no pé da lateral (`.lateral-usuario`, sem o ponto): as iniciais, o nome e o Sair a um clique. Recolhida,
+   * fica só o ícone de sair, com a dica. */
+  usuario?: UsuarioDaLateral;
   /** O nome do produto, na marca do alto da lateral; sem ele, a lateral não leva marca. Com a marca aqui, a do
    * `CabecalhoDoApp` só aparece até 960px, quando a lateral vira gaveta. */
   nome?: string;
@@ -123,7 +137,7 @@ function useRecolhida(chave: string) {
 
 /** A lateral da casca: presa à borda, ao lado do conteúdo, acima de 960px (aberta ou recolhida); gaveta abaixo. */
 export function MenuLateral(props: PropsDoMenuLateral) {
-  const { aberto, aoFechar, pe, nome, chaveDaLateral = CHAVE_DA_LATERAL } = props;
+  const { aberto, aoFechar, pe, usuario, nome, chaveDaLateral = CHAVE_DA_LATERAL } = props;
   const isRecolhida = useRecolhida(chaveDaLateral);
   const fechar = () => aoFechar?.();
 
@@ -165,9 +179,37 @@ export function MenuLateral(props: PropsDoMenuLateral) {
             <span>{pe}</span>
           </div>
         )}
+        {usuario && <Usuario usuario={usuario} isRecolhida={isRecolhida} />}
       </aside>
       {aberto && <div aria-hidden className="lateral-veu" onClick={fechar} />}
     </>
+  );
+}
+
+/** O pé com o usuário: as iniciais e o nome, e o Sair à direita; recolhida, só o Sair, com a dica. */
+function Usuario({ usuario, isRecolhida }: { usuario: UsuarioDaLateral; isRecolhida: boolean }) {
+  const { nome, aoSair, rotuloSair = "Sair" } = usuario;
+  return (
+    <div className="lateral-usuario">
+      <span aria-hidden className="lateral-usuario-iniciais">
+        {usuario.iniciais ?? iniciais(nome)}
+      </span>
+      <span className="lateral-usuario-nome" title={nome}>
+        {nome}
+      </span>
+      {aoSair && (
+        <button
+          type="button"
+          onClick={aoSair}
+          aria-label={rotuloSair}
+          data-hint={isRecolhida ? rotuloSair : undefined}
+          title={isRecolhida ? undefined : rotuloSair}
+          className="btn btn-icon lateral-sair"
+        >
+          <LogOut className="icone" aria-hidden />
+        </button>
+      )}
+    </div>
   );
 }
 

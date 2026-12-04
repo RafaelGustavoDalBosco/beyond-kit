@@ -37,4 +37,6 @@ Quem edita o kit e solta versão é a sessão do kit ou a do hub. A sessão de o
 
 Uma linha de versão só: o projeto sempre sobe para a tag mais nova. Toda tag sai com o Release no GitHub (o que muda para quem usa e o comando do bump). Antes de cada tag, `npm run tipos` limpo. O que só acrescenta sobe o patch ou o minor; o que muda a tela de quem já usa sobe o minor e vai dito no Release; a troca do desenho inteiro sobe a versão maior.
 
+O Release sai do workflow `release.yml` no push da tag: confere o `package.json` com a tag, roda o `npm run tipos` e cria o Release com a mensagem da tag anotada (`git tag -a vX.Y.Z -m "notas"`), então a tag nasce anotada e com as notas. O `package-lock.json` vai para o git (o `npm ci` do workflow precisa dele). O `@tanstack/react-table` é peer obrigatório, não opcional: a `Tabela` está no índice e todo app que adota a usa pela raiz (04/12/2026, KIT-53).
+
 Tag publicada nunca se apaga nem se move, nem quando o histórico é refeito: projeto fixado nela quebra no `npm install` com 404 (KIT-11). Projeto parado numa tag antiga segue funcionando até o card "Atualizar o kit" dele.

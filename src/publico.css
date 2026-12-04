@@ -88,6 +88,8 @@
 .pub-acesso { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px max(20px, env(safe-area-inset-right, 0px)) 56px max(20px, env(safe-area-inset-left, 0px)); }
 .pub-acesso > .pub-marca { font-size: 20px; }
 .pub-cartao { width: min(440px, 100%); display: flex; flex-direction: column; gap: 18px; padding: 36px 32px 32px; background: var(--superficie-ficha); border-radius: var(--raio-g); }
+/* a largura de leitura: o conteúdo público para ler (a tarefa compartilhada, com descrição e checklist) */
+.pub-cartao.is-leitura { width: min(760px, 100%); }
 .pub-cartao h1 { font-size: 28px; }
 .pub-cartao-frase { margin-top: 6px; color: var(--texto-secundario); }
 .pub-cartao .btn-primary { min-height: 48px; width: 100%; font-size: 15px; }

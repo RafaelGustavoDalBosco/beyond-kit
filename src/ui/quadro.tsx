@@ -66,12 +66,14 @@ export function ColunaDoQuadro({
 
 /** Um cartão do quadro: a superfície branca, raio do grupo. Com `href` vira `<a>`, com `aoAbrir` vira botão e com `asChild`
  * o filho único (o `Link` do roteador) leva o visual. `acoes` (o "Pagar", o copiar) vão no pé, fora do clique do
- * cartão. */
+ * cartão. `elevado` é o cartão à moda do Jira, para o quadro de arrastar: a sombra leve que cresce e sobe o cartão no
+ * hover; por dentro, a `EtiquetaDoCartao`, o `TituloDoCartao`, as `MarcasDoCartao` e o `PeDoCartao`. */
 export function CartaoDoQuadro({
   href,
   aoAbrir,
   asChild,
   acoes,
+  elevado,
   className,
   children,
 }: {
@@ -79,13 +81,20 @@ export function CartaoDoQuadro({
   aoAbrir?: () => void;
   asChild?: boolean;
   acoes?: ReactNode;
+  elevado?: boolean;
   className?: string;
   children: ReactNode;
 }) {
+  const clicavel = href || aoAbrir || asChild;
   const cartao = cn(
     "block w-full rounded-grupo bg-ficha px-3.5 py-3 text-left text-base text-texto no-underline hover:no-underline",
-    (href || aoAbrir || asChild) &&
+    clicavel &&
+      !elevado &&
       "cursor-pointer transition-[box-shadow] duration-(--dur-1) hover:shadow-[inset_0_0_0_999px_var(--hover)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--acao-viva)]",
+    elevado && "shadow-p",
+    elevado &&
+      clicavel &&
+      "cursor-pointer transition-[box-shadow,translate] duration-(--dur-1) hover:-translate-y-0.5 hover:shadow-m focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--acao-viva)] motion-reduce:hover:translate-y-0",
     acoes && "relative",
     className,
   );
@@ -111,6 +120,49 @@ export function CartaoDoQuadro({
     <div className={cartao}>
       {alvo}
       <div className="relative z-10 mt-2.5 flex flex-wrap items-center gap-2 border-t border-borda-suave pt-2">{acoes}</div>
+    </div>
+  );
+}
+
+/** A etiqueta do alto do cartão elevado: o ponto na `cor` do cadastro (cor como dado, o projeto, o cliente) e o nome. */
+export function EtiquetaDoCartao({ cor, className, children }: { cor?: string; className?: string; children: ReactNode }) {
+  return (
+    <span className={cn("inline-flex min-w-0 items-center gap-1.5 rounded-p bg-mesa px-1.5 py-0.5 text-micro font-forte text-texto-secundario", className)}>
+      <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: cor ?? "var(--texto-apoio)" }} />
+      <span className="truncate">{children}</span>
+    </span>
+  );
+}
+
+/** O título do cartão, em até 3 linhas; `riscado` é o registro concluído. */
+export function TituloDoCartao({ riscado, className, children }: { riscado?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <div className={cn("mt-2 line-clamp-3 text-base leading-snug font-forte text-texto", riscado && "line-through decoration-texto-apoio", className)}>
+      {children}
+    </div>
+  );
+}
+
+/** As marcas curtas embaixo do título (a stack, as etiquetas), no neutro. */
+export function MarcasDoCartao({ itens, className }: { itens: ReactNode[]; className?: string }) {
+  if (!itens.length) return null;
+  return (
+    <div className={cn("mt-2 flex flex-wrap gap-1", className)}>
+      {itens.map((m, i) => (
+        <span key={i} className="rounded-p bg-preenchimento px-1.5 py-0.5 text-micro font-medio text-texto-secundario">
+          {m}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** O pé do cartão elevado, sobre o fio fino: o tipo, a chave, a prioridade e, à direita (depois de um
+ * `<span className="flex-1" />`), o prazo, o progresso, o pai. */
+export function PeDoCartao({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <div className={cn("mt-2.5 flex items-center gap-2 border-t border-borda-suave pt-2 text-micro font-forte text-texto-apoio", className)}>
+      {children}
     </div>
   );
 }

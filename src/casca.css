@@ -126,6 +126,12 @@
 .lateral-pe{display:flex;align-items:center;gap:8px;flex:none;margin-top:auto;padding:16px 14px 0;font-size:var(--tam-apoio);color:var(--texto-apoio);white-space:nowrap}
 .lateral-pe::before{content:'';width:8px;height:8px;flex:none;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 14%,transparent)}
 .lateral-pe>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* o usuário no pé: as iniciais, o nome e o Sair, sem o ponto; vem depois da situação, quando as duas existem */
+.lateral-usuario{display:flex;align-items:center;gap:10px;flex:none;margin-top:auto;padding:14px 4px 0 10px;font-weight:var(--peso-forte);color:var(--texto);white-space:nowrap}
+.lateral-pe+.lateral-usuario{margin-top:10px}
+.lateral-usuario-iniciais{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--lateral-hover);font-size:var(--tam-micro);color:var(--texto-secundario)}
+.lateral-usuario-nome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lateral-sair{flex:none}
 
 .lateral-veu{display:none}
 
@@ -144,6 +150,9 @@
   :root[data-lateral=recolhida] .lateral-grupo-icone{display:block;flex:none}
   :root[data-lateral=recolhida] .lateral-grupo:has(.lateral-grupo-icone) .lateral-seta{display:none}
   :root[data-lateral=recolhida] .lateral-pe{justify-content:center;padding-inline:0}
+  :root[data-lateral=recolhida] .lateral-usuario{justify-content:center;padding-inline:0}
+  :root[data-lateral=recolhida] .lateral-usuario:has(.lateral-sair) :is(.lateral-usuario-iniciais,.lateral-usuario-nome){display:none}
+  :root[data-lateral=recolhida] .lateral-usuario:not(:has(.lateral-sair)) .lateral-usuario-nome{display:none}
 }
 
 /* ---------- TRILHA ----------

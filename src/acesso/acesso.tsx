@@ -24,7 +24,8 @@ import { CampoDeSenha } from "../ui/campo-de-senha";
  * O login novo de todo produto, o hub inclusive, é a `MolduraDoCartao` (cartao.tsx); esta fica para quem ainda não trocou.
  * `painel="brasao"` é a tela dividida em duas, com o painel escuro do brasão à esquerda (o brasão
  * inteiro, o `rotulo`, o `titulo`, a `frase` e, no pé, a linha do `rodape`) e o cartão do formulário à direita. Até
- * 1020px o painel vira a faixa do alto, com a marca e o título.
+ * 1020px o painel vira a faixa do alto, com a marca e o título. `largura="leitura"` alarga o cartão para 760px, para o
+ * conteúdo público de ler (a tarefa compartilhada) e não o formulário.
  */
 export function MolduraPublica({
   marca,
@@ -34,6 +35,7 @@ export function MolduraPublica({
   rotulo,
   titulo,
   frase,
+  largura = "formulario",
   children,
 }: {
   marca: ReactNode;
@@ -46,8 +48,11 @@ export function MolduraPublica({
   rotulo?: ReactNode;
   titulo?: ReactNode;
   frase?: ReactNode;
+  /** `formulario` (padrão, 440px) ou `leitura` (760px). */
+  largura?: "formulario" | "leitura";
   children: ReactNode;
 }) {
+  const cartao = cn("pub-cartao", largura === "leitura" && "is-leitura");
   if (painel === "brasao") {
     return (
       <div className="pub pub-acesso-brasao">
@@ -63,7 +68,7 @@ export function MolduraPublica({
           {rodape && <div className="pub-painel-rodape">{rodape}</div>}
         </aside>
         <main className="pub-acesso">
-          <div className="pub-cartao">{children}</div>
+          <div className={cartao}>{children}</div>
           {versao && <p className="pub-versao">{versao}</p>}
         </main>
       </div>
@@ -74,7 +79,7 @@ export function MolduraPublica({
     <div className="pub pub-tela-acesso">
       <main className="pub-acesso">
         <div className="pub-marca">{marca}</div>
-        <div className="pub-cartao">{children}</div>
+        <div className={cartao}>{children}</div>
         <div className="pub-acesso-assinatura">
           <Brasao className="h-14" />
           <span aria-hidden className="pub-acesso-fio" />
