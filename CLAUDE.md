@@ -6,7 +6,7 @@ Sigla no hub: **KIT**.
 
 ## Quem adota
 
-Adotam: dalbosco-systems (hub), beyond-payments, beyond-rewards e ethos-integra. Ficam fora: Dor3D, beyond-archflow, beyond-metric e o beyond-data (Data e Fiscal), que tem UI própria e nunca é migrado para o kit.
+Adotam: dalbosco-systems (hub), beyond-payments e beyond-rewards (só o `portal/`). Ficam fora: Dor3D, beyond-archflow, beyond-metric, o beyond-data (Data e Fiscal), que tem UI própria e nunca é migrado para o kit, e o ethos-integra, que desde 02/12/2026 tem o kit dele em `frontend/src/kit` (nasceu da v0.24.0), não acompanha as versões nem manda candidatos (ETH-26, DBS-3).
 
 Quem edita o kit e solta versão é a sessão do kit ou a do hub. A sessão de outro projeto só registra candidato ou problema: como subtarefa do ticket de candidatos aberto no projeto KIT, e só sem ticket de candidatos aberto ela cria um (01/12/2026, Rafael).
 

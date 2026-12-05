@@ -2,7 +2,7 @@
 
 O kit de UI da Dal Bosco Systems: tokens, casca e componentes compartilhados pelos apps que o adotam. Chão azul-acinzentado, superfícies brancas de canto grande, sem borda e sem sombra; a lateral tingida, com o item marcado em azul cheio; a cor carrega o sentido (os blocos tingidos); vidro só no que flutua de verdade; azul só para interação. Letra Manrope, base de 16px. Tema claro (padrão) e escuro, a noite azulada da mesma família. Fonte TypeScript e CSS, sem build: cada projeto compila com o Tailwind 4 dele. Para React 19 e Tailwind 4 (Next.js 15/16 ou Vite).
 
-Adotam: dalbosco-systems (hub), beyond-payments, beyond-rewards e ethos-integra. Fora: Dor3D, beyond-archflow, beyond-metric e o beyond-data, que tem UI própria.
+Adotam: dalbosco-systems (hub), beyond-payments e beyond-rewards (só o `portal/`). Fora: Dor3D, beyond-archflow, beyond-metric, o beyond-data, que tem UI própria, e o ethos-integra, que tem o kit dele desde 02/12/2026 (ETH-26).
 
 **O kit é o pai.** Tokens, casca e componentes são iguais em todo produto. Cada produto liga a camada dele com `data-produto` no `<html>`, no CSS do próprio repositório, e só troca a marca e os tons de dado, além de acrescentar os componentes de domínio:
 
