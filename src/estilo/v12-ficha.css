@@ -1,0 +1,106 @@
+/* v1.2 (KIT-71): a rolagem do modal nunca vaza para a página, o modal de 1040px, a ficha em abas e o mestre-detalhe
+   que ocupa o painel. */
+
+/* O modal nunca passa da altura da tela (o véu não rola); a rolagem que chega ao fim para ali. */
+.db-veu { overscroll-behavior: contain; }
+.db-veu > .db-modal { max-height: calc(100dvh - 2 * var(--esp-6)); }
+.db-modal__body { overscroll-behavior: contain; }
+
+.db-modal--xl { width: min(1040px, 100%); }
+.db-modal--alto { height: min(820px, calc(100dvh - 2 * var(--esp-6))); }
+
+.db-modal__acoes { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+
+/* O corpo em abas: a lista de abas parada, o painel aberto rola sozinho. */
+.db-veu > .db-modal > .db-modal__body--abas { padding: 0; gap: 0; overflow: hidden; }
+.db-modal__body--abas > * { flex: none; }
+.db-modal__body--abas > :last-child { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.db-modal__body--abas .db-tabs { flex: none; padding: 0 var(--esp-6); border-bottom: 1px solid var(--fio); }
+.db-modal__body--abas [role="tabpanel"] { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--esp-5) var(--esp-6) var(--esp-8); }
+.db-modal__body--abas [role="tabpanel"]:has(> .db-md--cheio) { padding: 0; overflow: hidden; }
+
+/* O mestre-detalhe que ocupa o espaço todo (o painel de uma aba): sem moldura, cada coluna rola sozinha. */
+.db-md--cheio { height: 100%; min-height: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.db-md--cheio > .db-md__list, .db-md--cheio > .db-md__detail { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.db-md--cheio > .db-md__detail { background: transparent; }
+
+/* A linha das propriedades de um registro, em cima das abas: rótulo discreto e o valor editável no lugar. */
+.db-props { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-5); padding-bottom: var(--esp-4); font-size: 13px; }
+.db-modal__body--abas .db-props { padding: 0 var(--esp-6) var(--esp-4); }
+.db-props__item { display: inline-flex; align-items: center; gap: var(--esp-2); min-width: 0; color: var(--tinta-3); }
+.db-props__item > :last-child { color: var(--tinta); }
+.db-props__fim { margin-left: auto; display: inline-flex; align-items: center; gap: var(--esp-3); color: var(--tinta-2); }
+
+@media (max-width: 719px) {
+  .db-veu > .db-modal { max-height: calc(100dvh - 2 * var(--esp-3)); }
+  .db-modal--alto { height: calc(100dvh - 2 * var(--esp-3)); }
+  .db-modal__body--abas .db-tabs { padding: 0 var(--esp-4); overflow-x: auto; }
+  .db-modal__body--abas [role="tabpanel"] { padding: var(--esp-4); }
+  .db-modal__body--abas .db-props { padding: 0 var(--esp-4) var(--esp-3); }
+  .db-props__fim { margin-left: 0; }
+}
+
+/* As propriedades em campos (`campos`): rótulo em cima e o valor numa caixa com borda; vazio, tracejada (KIT-72). */
+.db-props--campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--esp-3); align-items: end; }
+.db-props--campos .db-props__item { flex-direction: column; align-items: stretch; gap: 5px; font-size: 12px; font-weight: 500; }
+.db-props--campos .db-props__item > :last-child { font-size: 13px; font-weight: 500; }
+.db-props--campos .db-props__item > .db-nolugar, .db-props--campos .db-props__item > .db-props__caixa { display: flex; align-items: center; gap: 7px; width: 100%; min-height: var(--ctl-h); box-sizing: border-box; padding: 0 10px; border: 1px solid var(--fio); border-radius: var(--r-ctl); background-color: var(--superficie); text-align: left; }
+.db-props--campos .db-props__item > .db-nolugar:hover { border-color: var(--fio-forte); }
+.db-props--campos .db-props__item > :is(.db-nolugar.db-faint, .db-nolugar:has(> .db-faint), .db-props__caixa--vazia) { border-style: dashed; border-color: var(--fio-forte); color: var(--tinta-3); }
+.db-props--campos .db-nolugar--selo > .db-badge { height: auto; padding: 0; background: transparent; border: 0; font-size: 13px; }
+.db-props--campos .db-nolugar--selo > svg.lucide:last-of-type { margin-left: auto; }
+.db-props--campos .db-props__item svg.lucide { width: 15px; height: 15px; flex: none; }
+.db-props--campos .db-props__fim { margin-left: 0; grid-column: -2 / -1; justify-self: stretch; display: flex; align-items: center; gap: var(--esp-3); min-height: var(--ctl-h); padding: 4px 10px 4px 6px; border-radius: var(--r-ctl); background: var(--superficie-2); }
+
+/* Anel pequeno (16px, ao lado de um rótulo) e médio (40px). */
+.db-ring--p { width: 16px; height: 16px; }
+.db-ring--p > span { width: 9px; height: 9px; }
+.db-ring--m { width: 40px; height: 40px; }
+.db-ring--m > span { width: 30px; height: 30px; font-size: 11px; }
+
+/* Contagem dentro do segmentado: na opção escolhida, na cor da ação. */
+.db-seg > button .db-count { min-width: 20px; height: 20px; font-size: 11.5px; }
+.db-seg > button.is-on .db-count { background: var(--acao); color: var(--acao-sobre); }
+
+/* Grupo de linhas em cartão que abre e fecha (GrupoRecolhivel). */
+.db-lgrupo { border: 1px solid var(--fio); border-radius: var(--raio-m); background: var(--superficie); overflow: hidden; }
+.db-lgrupo + .db-lgrupo { margin-top: var(--esp-3); }
+.db-lgrupo > summary { list-style: none; display: flex; align-items: center; gap: var(--esp-2); padding: 9px var(--esp-3); background: var(--superficie-2); cursor: pointer; }
+.db-lgrupo > summary::-webkit-details-marker { display: none; }
+.db-lgrupo > summary > svg.lucide:first-child { width: 15px; height: 15px; color: var(--tinta-2); transition: transform .15s; }
+.db-lgrupo[open] > summary > svg.lucide:first-child { transform: rotate(90deg); }
+.db-lgrupo > summary:focus-visible { outline: 2px solid var(--foco); outline-offset: -2px; }
+.db-lgrupo__rotulo { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--tinta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-lgrupo__conta { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--superficie); color: var(--tinta-2); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.db-lgrupo > .db-list { padding: 0; }
+.db-lgrupo > .db-list > .db-line { border-radius: 0; box-shadow: 0 -1px 0 var(--fio); }
+
+@media (max-width: 719px) {
+  .db-props--campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db-props--campos .db-props__fim { grid-column: 1 / -1; }
+}
+.db-props--campos .db-nolugar--selo:has(> .db-badge--info) { background-color: var(--info-suave); border-color: transparent; }
+.db-props--campos .db-nolugar--selo:has(> .db-badge--ok) { background-color: var(--ok-suave); border-color: transparent; }
+.db-props--campos .db-nolugar--selo:has(> .db-badge--warn) { background-color: var(--atencao-suave); border-color: transparent; }
+.db-props--campos .db-nolugar--selo:has(> .db-badge--danger) { background-color: var(--erro-suave); border-color: transparent; }
+.db-props--campos .db-nolugar--selo:has(> .db-badge--brand) { background-color: var(--acao-suave); border-color: transparent; }
+
+/* KIT-39: o modal de 1360px, a tela cheia (o tamanho `cheio` e o maximizar) e o botão de maximizar, que some da cabeça
+   quando há a barra da pilha (o dela vale). */
+.db-modal--xxl { width: min(1360px, 100%); }
+.db-modal--cheio { width: 100%; height: calc(100dvh - 2 * var(--esp-6)); }
+.db-modal__nav ~ .db-modal__head > .db-modal__max { display: none; }
+
+/* KIT-54: o nível de antes da trilha que salta para ele. */
+.db-crumbs__salto { padding: 0; border: 0; border-radius: var(--raio-xs); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.db-crumbs__salto:hover { color: var(--tinta); text-decoration: underline; }
+
+/* KIT-40: o corpo da confirmação (o campo do motivo), alinhado à esquerda como os campos. */
+.db-confirm__corpo { width: 100%; text-align: left; display: flex; flex-direction: column; gap: var(--esp-3); }
+
+/* KIT-61: no celular o modal e o detalhe ocupam a tela inteira, sem raio; a confirmação continua pequena no centro. */
+@media (max-width: 719px) {
+  .db-veu:has(> .db-modal:not(.db-modal--confirmacao)) { padding: 0; }
+  .db-veu > .db-modal:not(.db-modal--confirmacao) { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .db-modal__max { display: none; }
+}

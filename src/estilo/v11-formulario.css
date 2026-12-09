@@ -1,0 +1,63 @@
+/* Classes da v1.1.0 desta área (candidatos vindos do hub). Valores só por token. */
+
+/* ---------- edição no lugar ---------- */
+/* O controle que se lê como texto: sem borda até o hover ou o foco. Veste input, select e o botão do texto lido. */
+.db-nolugar { min-width: 0; padding: 2px var(--esp-2); border: 1px solid transparent; border-radius: var(--raio-m); background-color: transparent; font: inherit; transition: border-color .15s, background-color .15s; }
+/* Sem peso, para o `db-faint` do valor vazio valer. */
+:where(.db-nolugar) { color: inherit; }
+.db-nolugar:hover { border-color: var(--fio-forte); }
+.db-nolugar:focus-visible, .db-nolugar:has(select:focus-visible) { border-color: var(--foco); background-color: var(--superficie); outline: 2px solid var(--foco); outline-offset: 1px; }
+.db-nolugar:disabled { cursor: not-allowed; border-color: transparent; }
+button.db-nolugar { cursor: pointer; text-align: left; }
+.db-nolugar--texto { display: block; width: 100%; cursor: text; }
+.db-nolugar[type="number"] { appearance: textfield; text-align: right; font-variant-numeric: tabular-nums; }
+.db-nolugar[type="number"]::-webkit-inner-spin-button, .db-nolugar[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.db-nolugar[type="date"] { font-variant-numeric: tabular-nums; }
+.db-select.db-nolugar { height: auto; padding: 2px 30px 2px var(--esp-2); border-color: transparent; background-position: right 8px center; cursor: pointer; }
+.db-select.db-nolugar:hover { border-color: var(--fio-forte); }
+.db-select.db-nolugar:focus-visible { border-color: var(--foco); }
+/* O selo à vista e a escolha nativa invisível por cima dele. */
+.db-nolugar--selo { position: relative; display: inline-flex; align-items: center; gap: var(--esp-1); padding: 2px var(--esp-1); }
+.db-nolugar--selo > svg.lucide { color: var(--tinta-3); }
+.db-nolugar--selo > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.db-nolugar--selo > select:disabled { cursor: not-allowed; }
+/* O texto de várias linhas em edição: a área e, embaixo, Salvar e Cancelar. */
+.db-nolugar__edicao { display: flex; flex-direction: column; gap: var(--esp-2); }
+.db-nolugar__edicao > .db-textarea { min-height: 160px; }
+.db-nolugar__edicao > div { display: flex; gap: var(--esp-2); }
+
+/* ---------- campo com ação ao lado do rótulo ---------- */
+.db-field__top { display: flex; align-items: baseline; gap: var(--esp-3); }
+.db-field__top > label { flex: 1; min-width: 0; }
+.db-field__top > label em { font-style: normal; font-weight: 400; color: var(--tinta-3); }
+.db-field__acao { flex: none; font-size: 12.5px; line-height: 18px; }
+
+/* ---------- pílula que se tira ---------- */
+.db-chip > svg.db-chip__x { width: 14px; height: 14px; }
+
+/* ---------- link público ---------- */
+.db-linkpub { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.db-linkpub > .db-input { flex: 1 1 224px; min-width: 0; width: auto; }
+.db-linkpub.is-off { opacity: .6; }
+.db-linkpub.is-off > .db-input { text-decoration: line-through; }
+
+/* ---------- resultados sob a busca ---------- */
+.db-affix > .db-menu--busca { position: absolute; top: calc(100% + var(--esp-1)); left: 0; right: 0; z-index: 20; display: block; max-height: 256px; margin: 0; overflow-y: auto; list-style: none; }
+.db-menu--busca > .db-menu__item > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-menu--busca > .db-menu__item > small { flex: none; font-size: 12px; color: var(--tinta-3); }
+.db-menu--busca__vazio { padding: 8px 10px; font-size: 12.5px; color: var(--tinta-3); }
+
+/* ---------- botão com cara de link ---------- */
+.db-btn--link { display: inline; height: auto; padding: 0; border: 0; border-radius: var(--raio-xs); background: transparent; color: var(--acao-tinta); font: inherit; letter-spacing: inherit; text-transform: none; line-height: inherit; white-space: normal; text-underline-offset: 3px; }
+.db-btn--link:hover { background: transparent; text-decoration: underline; }
+.db-btn--link:active { transform: none; }
+
+/* ---------- moldura das páginas sem login ---------- */
+.db-pub__moldura { display: flex; flex-direction: column; min-height: 100vh; }
+.db-pub__moldura > main { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: var(--esp-5); width: 100%; max-width: 448px; margin: 0 auto; padding: var(--esp-10) var(--esp-5); }
+.db-pub__moldura--larga > main { max-width: 672px; }
+.db-pub__moldura--ampla > main { max-width: 960px; }
+.db-pub__moldura > main > header { display: flex; flex-direction: column; align-items: center; gap: var(--esp-2); text-align: center; }
+.db-pub__moldura > main > header > p, .db-pub__cartao > p { margin: 0; }
+.db-pub__cartao { display: flex; flex-direction: column; gap: var(--esp-2); }
+.db-pub__cartao > .db-h2 { overflow-wrap: anywhere; }

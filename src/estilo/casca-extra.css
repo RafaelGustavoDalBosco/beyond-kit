@@ -1,0 +1,66 @@
+/* Classes que faltaram na base, desta área. Valores só por token. */
+
+/* a aba do Radix (data-state) e a aba que é link (AbaDeRota) valem como o botão com .is-on da base */
+.db-tabs > a { position: relative; height: 42px; padding: 0 2px; color: var(--tinta-2); font-weight: 500; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.db-tabs > a.is-on, .db-tabs > button[data-state="active"] { color: var(--tinta); font-weight: 600; }
+.db-tabs > a.is-on::after, .db-tabs > button[data-state="active"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--acao); }
+.db-hero .db-tabs > a { color: var(--faixa-sobre-2); }
+.db-hero .db-tabs > a.is-on, .db-hero .db-tabs > button[data-state="active"] { color: var(--faixa-sobre); }
+.db-hero .db-tabs > a.is-on::after, .db-hero .db-tabs > button[data-state="active"]::after { background: var(--faixa-destaque); bottom: 0; }
+
+/* com abas, o corpo da faixa encosta nelas (o db-hero--tabs da base, sem o app ter de dizer) */
+.db-hero:has(> .db-hero__tabs) .db-hero__body { padding-bottom: var(--esp-3); }
+
+/* a faixa recolhida é uma segunda faixa, só com a barra, presa no topo */
+.db-hero--bar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; }
+
+/* o link da trilha */
+.db-crumbs a { color: inherit; text-decoration: none; border-radius: var(--raio-xs); }
+.db-crumbs a:hover { color: var(--tinta); text-decoration: underline; }
+.db-hero .db-crumbs a:hover { color: var(--faixa-sobre); }
+.db-crumbs svg.lucide { width: 14px; height: 14px; }
+
+/* o escudo do menu lateral, um passo menor que o da faixa */
+.db-side .db-brand img { height: 40px; }
+
+/* a marca do produto no lugar do escudo (o `emblema` da MarcaDaFaixa): a imagem enche o quadrado, sem a altura do escudo */
+.db-brand .db-brand__emblema img { width: 100%; height: 100%; }
+
+/* a marca que é link dentro do menu lateral não é item: sem a altura, a cor e o fundo dos itens */
+.db-side a.db-brand { height: auto; color: var(--faixa-sobre); font-size: inherit; font-weight: inherit; }
+.db-side a.db-brand:hover { background: none; }
+
+/* o alto do menu lateral com o botão de recolher (`aoRecolher`) */
+.db-side { transition: width .2s ease; }
+.db-side__topo { display: flex; align-items: center; gap: var(--esp-2); }
+.db-side__topo > .db-brand { flex: 1; min-width: 0; }
+.db-side__topo .db-brand__name { overflow: hidden; text-overflow: ellipsis; }
+.db-side__recolher { display: grid; place-items: center; width: 28px; height: 28px; flex: none; padding: 0; border: 1px solid var(--faixa-fio); border-radius: 50%; background: transparent; color: var(--faixa-sobre-2); cursor: pointer; }
+.db-side__recolher:hover { background: var(--faixa-ativa); color: var(--faixa-sobre); }
+.db-side__recolher svg { width: 15px; height: 15px; }
+
+/* recolhido (a partir de 961px): só os ícones; o nome fica para o leitor de tela e a dica, o rótulo do grupo vira um fio */
+@media (min-width: 961px) {
+  .db-side--recolhido { width: 76px; padding-inline: 10px; }
+  .db-side--recolhido .db-side__topo { flex-direction: column; gap: 10px; padding-bottom: var(--esp-3); }
+  .db-side--recolhido .db-side__topo > .db-brand { flex: none; padding: 4px 0 0; }
+  .db-side--recolhido :is(.db-brand__name, .db-brand__sub, .db-brand br) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .db-side--recolhido nav a { justify-content: center; padding: 0; font-size: 0; gap: 0; }
+  .db-side--recolhido nav a > :not(svg) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .db-side--recolhido nav a svg { width: 18px; height: 18px; }
+  .db-side--recolhido .db-side__group { flex: none; height: 1px; margin: var(--esp-2) 6px; padding: 0; overflow: hidden; background: var(--faixa-fio); font-size: 0; }
+}
+
+/* a gaveta (até 960px): o menu sai da tela e abre por cima do conteúdo, sobre o véu; recolher não vale aqui */
+.db-side__veu { display: none; }
+@media (max-width: 960px) {
+  .db-side--gaveta { position: fixed; top: 0; bottom: 0; left: 0; z-index: 40; max-width: calc(100vw - 48px); overflow-y: auto; transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; box-shadow: var(--sombra-g); }
+  .db-side--gaveta.is-open { transform: none; visibility: visible; transition: transform .2s ease; }
+  .db-side--gaveta .db-side__recolher { display: none; }
+  .db-side__veu.is-open { display: block; position: fixed; inset: 0; z-index: 39; background: var(--veu); }
+}
+
+/* o item da barra do celular que é botão (o "Menu" que abre a gaveta): o mesmo desenho do link */
+.db-tabbar > button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border: 0; border-radius: var(--raio-m); background: none; color: var(--tinta-3); font: inherit; font-size: 10.5px; font-weight: 500; cursor: pointer; }
+.db-tabbar > button.is-on { color: var(--acao-tinta); font-weight: 600; }
+.db-tabbar > button.is-on svg { background: var(--acao-suave); border-radius: 999px; padding: 3px 14px; width: 46px; height: 24px; }

@@ -1,0 +1,356 @@
+/* O login (acesso/): a moldura do cartão único, o "Deslize para entrar", o esqueci e o redefinir a senha.
+   O desenho é o do kit anterior, sem mudança (decisão do Rafael). Por isso os valores dele moram aqui, em variáveis
+   próprias (--mc-*) declaradas só na raiz do login, e não nos tokens do kit novo: são a única exceção à regra de
+   valor só por token. A cor do produto continua entrando pela família --acao. */
+
+.mc {
+  /* superfícies, texto e bordas do login, tema claro */
+  --mc-fundo: #edf1f6;
+  --mc-ficha: #ffffff;
+  --mc-campo: #ffffff;
+  --mc-texto: #0f172a;
+  --mc-texto-2: #33415a;
+  --mc-texto-apoio: #47546b;
+  --mc-texto-fraco: #7a869c;
+  --mc-borda: #cbd5e1;
+  --mc-borda-forte: #94a3b8;
+  --mc-preenchimento: rgba(61, 90, 135, 0.1);
+  --mc-erro: #c81e1e;
+  --mc-erro-fundo: rgba(220, 38, 38, 0.1);
+  --mc-ok: #15803d;
+  --mc-ok-fundo: rgba(21, 128, 61, 0.12);
+  --mc-ouro: #b08a4a;
+  /* a cor do produto */
+  --mc-acao: var(--acao);
+  --mc-acao-viva: var(--acao);
+  --mc-acao-forte: var(--acao-hover);
+  --mc-acao-texto: var(--acao-tinta);
+  --mc-acao-sobre: var(--acao-sobre);
+  --mc-acao-foco: color-mix(in srgb, var(--acao) 30%, transparent);
+  /* forma, peso e movimento */
+  --mc-raio-m: 12px;
+  --mc-raio-g: 18px;
+  --mc-peso-medio: 500;
+  --mc-peso-forte: 700;
+  --mc-entreletra: -0.025em;
+  --mc-dur-1: 120ms;
+  --mc-dur-2: 200ms;
+  --mc-dur-3: 320ms;
+  --mc-dur-atividade: 1s;
+  --mc-curva: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --mc-curva-saida: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:root[data-tema="escuro"] .mc {
+  --mc-fundo: #0b1220;
+  --mc-ficha: #151e30;
+  --mc-campo: #151e30;
+  --mc-texto: #e8edf5;
+  --mc-texto-2: #c5cedc;
+  --mc-texto-apoio: #9eaabd;
+  --mc-texto-fraco: #6f7c93;
+  --mc-borda: #2a3650;
+  --mc-borda-forte: #4a5878;
+  --mc-preenchimento: rgba(148, 163, 184, 0.16);
+  --mc-erro: #f87171;
+  --mc-erro-fundo: rgba(248, 113, 113, 0.16);
+  --mc-ok: #4ade80;
+  --mc-ok-fundo: rgba(74, 222, 128, 0.16);
+  --mc-ouro: #c9a55a;
+  --mc-acao-foco: color-mix(in srgb, var(--acao) 40%, transparent);
+}
+
+.mc {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  padding: 48px max(24px, env(safe-area-inset-right, 0px)) 48px max(24px, env(safe-area-inset-left, 0px));
+  /* o clarão atrás do cartão por cima do degradê saturado do tom de ação */
+  background:
+    radial-gradient(820px 600px at 50% 42%, color-mix(in srgb, var(--mc-ficha) 92%, transparent) 0%, transparent 58%),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--mc-acao-viva) 26%, var(--mc-ficha)) 0%,
+      color-mix(in srgb, var(--mc-acao-viva) 55%, var(--mc-ficha)) 100%
+    );
+  color: var(--mc-texto);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.mc svg.lucide { stroke-width: 2; }
+
+/* os arcos concêntricos do canto: um círculo claro e três anéis cada vez mais fracos, com o fio de cada um; o raio
+   (--arco) acompanha a largura da tela, para o desenho não sumir no canto da tela larga */
+.mc::before {
+  --arco: clamp(230px, 22vw, 420px);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--arco) * -1);
+  right: calc(var(--arco) * -1);
+  width: calc(var(--arco) * 2);
+  height: calc(var(--arco) * 2);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mc-ficha) 42%, transparent);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--mc-ficha) 95%, transparent),
+    0 0 0 calc(var(--arco) * .35) color-mix(in srgb, var(--mc-ficha) 26%, transparent),
+    0 0 0 calc(var(--arco) * .35 + 1.5px) color-mix(in srgb, var(--mc-ficha) 80%, transparent),
+    0 0 0 calc(var(--arco) * .7) color-mix(in srgb, var(--mc-ficha) 15%, transparent),
+    0 0 0 calc(var(--arco) * .7 + 1.5px) color-mix(in srgb, var(--mc-ficha) 60%, transparent),
+    0 0 0 calc(var(--arco) * 1.05) color-mix(in srgb, var(--mc-ficha) 7%, transparent),
+    0 0 0 calc(var(--arco) * 1.05 + 1.5px) color-mix(in srgb, var(--mc-ficha) 40%, transparent);
+  pointer-events: none;
+}
+
+/* margin auto centra e, na tela baixa, deixa a página rolar sem cortar o alto do cartão */
+.mc-coluna {
+  margin: auto;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.mc-cartao {
+  display: flex;
+  flex-direction: column;
+  padding: 36px 36px 30px;
+  /* a borda em degradê (do claro ao tom de ação), o halo claro em volta e a sombra em duas distâncias */
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--mc-ficha), var(--mc-ficha)) padding-box,
+    linear-gradient(
+      145deg,
+      var(--mc-ficha) 0%,
+      color-mix(in srgb, var(--mc-acao-viva) 40%, var(--mc-ficha)) 38%,
+      var(--mc-acao-viva) 100%
+    ) border-box;
+  border-radius: var(--mc-raio-g);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--mc-ficha) 38%, transparent),
+    0 2px 4px color-mix(in srgb, var(--mc-texto) 8%, transparent),
+    0 28px 56px -12px color-mix(in srgb, var(--mc-acao) 42%, transparent),
+    0 64px 120px -32px color-mix(in srgb, var(--mc-acao-forte) 50%, transparent);
+}
+
+.mc-marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 24px;
+  font-weight: var(--mc-peso-forte);
+  letter-spacing: var(--mc-entreletra);
+  line-height: 1.2;
+  color: var(--mc-texto);
+}
+
+.mc-cartao h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: var(--mc-peso-forte);
+  line-height: 1.2;
+  letter-spacing: var(--mc-entreletra);
+  text-wrap: balance;
+}
+.mc-cartao h1.mc-titulo { margin-bottom: 22px; }
+.mc-frase { margin: -14px 0 22px; text-align: center; font-size: 14px; color: var(--mc-texto-apoio); }
+/* o esqueci e o redefinir: a frase embaixo do título e os links do pé */
+.mc-apoio { margin: 6px 0 0; text-align: center; color: var(--mc-texto-2); }
+.mc-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+
+.mc-esqueci { display: flex; justify-content: flex-end; margin-top: 8px; font-size: 13px; }
+.mc-cliente { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--mc-texto-2); }
+
+/* o link de texto do cartão: a cor de ação, sublinha no hover, o anel no foco do teclado */
+.mc-link {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-weight: var(--mc-peso-forte);
+  color: var(--mc-acao-texto);
+  text-decoration: none;
+  cursor: pointer;
+}
+.mc-link:hover { text-decoration: underline; }
+.mc-link:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--mc-acao-foco); }
+
+/* embaixo do cartão: o brasão, o fio dourado e a assinatura com a versão */
+.mc-assinatura { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.mc-fio { width: 64px; height: 1px; background: var(--mc-ouro); }
+.mc-assinatura small { font-size: 13px; color: var(--mc-texto-2); }
+.mc-assinatura b { font-weight: var(--mc-peso-forte); color: var(--mc-texto); }
+
+/* ---------- o campo do login: rótulo, entrada, olho da senha, ajuda e erro ---------- */
+.mc-campo { display: flex; flex-direction: column; min-width: 0; }
+.mc-campo > label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: var(--mc-peso-forte);
+  /* mais escuro que o texto de apoio: no fundo saturado o cinza de apoio parecia apagado */
+  color: color-mix(in srgb, var(--mc-texto) 55%, var(--mc-texto-2));
+}
+.mc-entrada {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--mc-raio-m);
+  background: var(--mc-campo);
+  color: var(--mc-texto);
+  caret-color: var(--mc-acao-viva);
+  font: inherit;
+  font-size: 17px;
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--mc-borda-forte) 60%, var(--mc-borda)),
+    inset 0 1px 2px color-mix(in srgb, var(--mc-texto) 7%, transparent);
+  transition: box-shadow var(--mc-dur-1) var(--mc-curva);
+}
+.mc-entrada::placeholder { color: var(--mc-texto-fraco); }
+.mc-entrada:focus, .mc-entrada:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--mc-acao-viva), 0 0 0 4px var(--mc-acao-foco); }
+.mc-entrada[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--mc-erro), 0 0 0 4px var(--mc-erro-fundo); }
+.mc-senha { position: relative; }
+.mc-senha > .mc-entrada { padding-right: 44px; }
+.mc-olho {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mc-texto-apoio);
+  cursor: pointer;
+  transition: background var(--mc-dur-1) var(--mc-curva), color var(--mc-dur-1) var(--mc-curva);
+}
+.mc-olho:hover { background: var(--mc-preenchimento); color: var(--mc-texto); }
+.mc-olho:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--mc-acao-foco); }
+.mc-olho svg { width: 16px; height: 16px; }
+.mc-campo-ajuda { margin-top: 6px; font-size: 14px; color: var(--mc-texto-apoio); }
+.mc-campo-erro { margin-top: 6px; font-size: 14px; font-weight: var(--mc-peso-medio); color: var(--mc-erro); }
+
+/* o aviso acima dos campos: a recusa (✕) e o que deu certo (✓), sinal e frase */
+.mc-aviso { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; border-radius: calc(var(--mc-raio-m) + 4px); color: var(--mc-texto); }
+.mc-aviso::before { flex: none; font-weight: 700; }
+.mc-aviso-erro { background: var(--mc-erro-fundo); }
+.mc-aviso-erro::before { content: "✕"; color: var(--mc-erro); }
+.mc-aviso-ok { background: var(--mc-ok-fundo); }
+.mc-aviso-ok::before { content: "✓"; color: var(--mc-ok); }
+.mc-aviso-acao { display: block; margin-top: 6px; }
+
+/* o botão de enviar do esqueci e do redefinir, na largura toda */
+.mc-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: calc(var(--mc-raio-m) + 4px);
+  background: var(--mc-acao);
+  color: var(--mc-acao-sobre);
+  font: inherit;
+  font-size: 15px;
+  font-weight: var(--mc-peso-forte);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--mc-dur-1) var(--mc-curva), background var(--mc-dur-1) var(--mc-curva), opacity var(--mc-dur-1) var(--mc-curva);
+}
+.mc-botao:not(:disabled):hover { background: var(--mc-acao-forte); }
+.mc-botao:not(:disabled):active { transform: scale(.97); }
+.mc-botao:disabled { opacity: .38; cursor: wait; }
+.mc-botao:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--mc-acao-foco); }
+.mc-botao-giro { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 35%, transparent); border-top-color: currentColor; animation: mc-girar .8s linear infinite; }
+@keyframes mc-girar { to { transform: rotate(360deg); } }
+
+/* ---------- o "Deslize para entrar" é o DeslizeDeEntrar do kit (estilo/icone-e-deslizes.css); no login ele toma as
+   cores do login (KIT-62). ---------- */
+.mc .db-deslize {
+  --deslize-acao: var(--mc-acao);
+  --deslize-acao-sobre: var(--mc-acao-sobre);
+  --deslize-acao-tinta: var(--mc-acao-texto);
+  --deslize-trilho: color-mix(in srgb, var(--mc-acao-viva) 14%, var(--mc-ficha));
+  --deslize-ficha: var(--mc-ficha);
+  --deslize-texto: var(--mc-acao-texto);
+  --deslize-apagado: var(--mc-texto-fraco);
+  --deslize-fio: var(--mc-borda);
+  --deslize-fio-forte: var(--mc-borda-forte);
+  --deslize-ok: var(--mc-ok);
+  --deslize-ok-sobre: var(--mc-ficha);
+  --deslize-erro: var(--mc-erro);
+  --deslize-erro-sobre: var(--mc-ficha);
+  --deslize-foco: var(--mc-acao-foco);
+}
+
+/* ---------- com a arte: o fundo claro, sem degradê nem arcos; a partir de 1024px a arte vai colada à esquerda do
+   cartão, os dois num bloco só (.mc-bloco) no meio da tela, sem a marca no cartão. A arte tem a altura do bloco
+   (560px, ou a do cartão, se ele passar disso) e a largura pela proporção dela; quando o cartão passa, a arte encosta
+   embaixo e a cor dela completa o alto. O conteúdo do cartão fica no meio da altura do bloco. ---------- */
+.mc-com-arte { background: var(--mc-fundo); }
+.mc-com-arte::before { display: none; }
+.mc-com-arte .mc-cartao {
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--mc-texto) 6%, transparent),
+    0 24px 48px -20px color-mix(in srgb, var(--mc-acao) 30%, transparent);
+}
+.mc-arte { display: none; }
+@media (min-width: 1024px) {
+  .mc-com-arte .mc-coluna { width: auto; }
+  .mc-com-arte .mc-bloco {
+    --mc-bloco-altura: 560px;
+    display: grid;
+    grid-template-columns: calc(var(--mc-bloco-altura) * var(--mc-arte-proporcao)) 420px;
+    min-height: var(--mc-bloco-altura);
+    overflow: hidden;
+    border-radius: var(--mc-raio-g);
+    box-shadow:
+      0 2px 4px color-mix(in srgb, var(--mc-texto) 6%, transparent),
+      0 24px 48px -20px color-mix(in srgb, var(--mc-acao) 30%, transparent);
+  }
+  .mc-arte {
+    display: block;
+    background: var(--mc-arte-fundo);
+  }
+  /* o painel ocupa o lugar da arte e traz o próprio fundo */
+  .mc-painel { background: none; }
+  .mc-arte img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  /* a costura com a arte sem borda nem cantos: o bloco arredonda e faz a sombra */
+  .mc-com-arte .mc-cartao {
+    justify-content: center;
+    border-left-width: 0;
+    border-radius: 0 var(--mc-raio-g) var(--mc-raio-g) 0;
+    box-shadow: none;
+  }
+  .mc-com-arte .mc-marca { display: none; }
+}
+
+@media (max-width: 640px) {
+  .mc { padding: 24px max(14px, env(safe-area-inset-right, 0px)) 24px max(14px, env(safe-area-inset-left, 0px)); }
+  .mc::before { --arco: 150px; }
+  .mc-cartao { padding: 28px 20px 24px; }
+  .mc-marca, .mc-cartao h1 { font-size: 22px; }
+}

@@ -1,0 +1,88 @@
+/* @dalbosco/kit. Não importa o Tailwind: o app faz
+   `@import "tailwindcss"; @import "@dalbosco/kit/css"; @source "../node_modules/@dalbosco/kit/src";`.
+   tokens.css é a fonte única de valores (claro no :root, escuro sob <html data-tema="escuro">);
+   os outros arquivos são as classes db-* que os componentes React usam, na camada components. */
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/geist-mono";
+@import "./estilo/tokens.css";
+@import "./estilo/produtos.css";
+@import "./estilo/base.css" layer(components);
+@import "./estilo/dados.css" layer(components);
+@import "./estilo/casca.css" layer(components);
+@import "./estilo/acoes-formulario.css" layer(components);
+@import "./estilo/dados-extra.css" layer(components);
+@import "./estilo/retorno-sobreposicoes.css" layer(components);
+@import "./estilo/casca-extra.css" layer(components);
+@import "./estilo/icone-e-deslizes.css" layer(components);
+@import "./estilo/acesso.css" layer(components);
+@import "./estilo/home.css" layer(components);
+@import "./estilo/v11-lista.css" layer(components);
+@import "./estilo/v11-tabela.css" layer(components);
+@import "./estilo/v11-numeros.css" layer(components);
+@import "./estilo/v11-casca-detalhe.css" layer(components);
+@import "./estilo/v11-formulario.css" layer(components);
+@import "./estilo/v12-ficha.css" layer(components);
+@import "./estilo/v18-contexto-efeito.css" layer(components);
+
+/* Abaixo de 720px é o celular: a navegação da faixa vira a barra de baixo. */
+@custom-variant celular (@media (max-width: 719px));
+@custom-variant mesa (@media (min-width: 720px));
+
+/* Só os valores dos tokens existem como utilitário (bg-superficie, text-tinta-2, rounded-g, shadow-m...). */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-superficie-3: var(--superficie-3);
+  --color-fio: var(--fio);
+  --color-fio-forte: var(--fio-forte);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-tinta-3: var(--tinta-3);
+  --color-acao: var(--acao);
+  --color-acao-hover: var(--acao-hover);
+  --color-acao-sobre: var(--acao-sobre);
+  --color-acao-suave: var(--acao-suave);
+  --color-acao-tinta: var(--acao-tinta);
+  --color-ouro: var(--ouro);
+  --color-ouro-sobre: var(--ouro-sobre);
+  --color-ouro-suave: var(--ouro-suave);
+  --color-ouro-tinta: var(--ouro-tinta);
+  --color-faixa: var(--faixa);
+  --color-faixa-sobre: var(--faixa-sobre);
+  --color-faixa-sobre-2: var(--faixa-sobre-2);
+  --color-faixa-fio: var(--faixa-fio);
+  --color-faixa-ativa: var(--faixa-ativa);
+  --color-faixa-ouro: var(--faixa-ouro);
+  --color-faixa-ouro-sobre: var(--faixa-ouro-sobre);
+  --color-faixa-destaque: var(--faixa-destaque);
+  --color-ok: var(--ok);
+  --color-ok-suave: var(--ok-suave);
+  --color-atencao: var(--atencao);
+  --color-atencao-suave: var(--atencao-suave);
+  --color-erro: var(--erro);
+  --color-erro-suave: var(--erro-suave);
+  --color-erro-sobre: var(--erro-sobre);
+  --color-info: var(--info);
+  --color-info-suave: var(--info-suave);
+  --color-foco: var(--foco);
+  --color-veu: var(--veu);
+  --radius-*: initial;
+  --radius-xs: var(--raio-xs);
+  --radius-p: var(--raio-p);
+  --radius-m: var(--raio-m);
+  --radius-g: var(--raio-g);
+  --radius-xg: var(--raio-xg);
+  --radius-pilula: var(--raio-pilula);
+  --shadow-*: initial;
+  --shadow-p: var(--sombra-p);
+  --shadow-m: var(--sombra-m);
+  --shadow-g: var(--sombra-g);
+  --font-*: initial;
+  --font-sans: var(--fonte);
+  --font-titulo: var(--fonte-titulo);
+  --font-mono: var(--fonte-mono);
+}

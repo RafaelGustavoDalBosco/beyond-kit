@@ -1,0 +1,46 @@
+/* Classes que faltaram na base, desta área. Valores só por token. */
+
+/* ---------- campos ---------- */
+/* A base recua a entrada para o prefixo mesmo sem prefixo, e não abre lugar para o sufixo. */
+.db-affix--nopre > .db-input { padding-left: var(--esp-4); }
+.db-affix--post > .db-input { padding-right: 44px; }
+/* O limpar é o botão do kit, não o do navegador. */
+.db-input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+.db-field.is-error .db-textarea { border-color: var(--erro); }
+.db-select[disabled], .db-textarea[disabled] { background: var(--superficie-2); color: var(--tinta-3); border-style: dashed; }
+/* Dentro do campo, o controle pequeno não estica até a largura da coluna. */
+.db-field > .db-seg, .db-field > .db-stepper { align-self: flex-start; }
+
+/* ---------- escolhas ---------- */
+.db-switch input:disabled, .db-seg > button:disabled, .db-chip:disabled, .db-stepper button:disabled { opacity: .45; cursor: not-allowed; }
+/* A opção travada com dica fica com `aria-disabled` para receber o ponteiro (KIT-41). */
+.db-seg > button[aria-disabled="true"], .db-tabs > button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+/* A pílula de caixa flutuante (KIT-68). */
+.db-chip--xs { height: 28px; padding: 0 10px; font-size: 12.5px; gap: 5px; }
+.db-chip--xs > svg { width: 14px; height: 14px; }
+/* O deslizante: a parte até o valor na cor da ação; o polegar também no Firefox (KIT-64). */
+.db-range { background: linear-gradient(to right, var(--acao) var(--db-range-parte, 0%), var(--superficie-3) var(--db-range-parte, 0%)); cursor: pointer; }
+.db-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--superficie); border: 2px solid var(--acao); box-shadow: var(--sombra-p); cursor: pointer; }
+.db-range:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- botões ---------- */
+/* Perigo suave: abre a confirmação do que apaga ou encerra (KIT-22). */
+.db-btn--danger-soft { background: var(--erro-suave); border-color: transparent; color: var(--erro); }
+.db-btn--danger-soft:hover { background: var(--erro-suave); filter: brightness(.96); }
+/* Para caixa flutuante: 28px, texto 12,5px (KIT-68). */
+.db-btn--xs { height: 28px; padding: 0 10px; font-size: 12.5px; gap: 6px; }
+.db-btn--xs > svg { width: 14px; height: 14px; }
+.db-btn--icon.db-btn--xs { width: 28px; padding: 0; }
+/* O invólucro do botão desligado com o porquê: recebe o ponteiro e o foco que o botão não recebe (KIT-48). */
+.db-btn-porque { display: inline-flex; cursor: not-allowed; border-radius: var(--r-ctl); }
+.db-btn-porque--block { display: flex; width: 100%; }
+
+/* ---------- formulário ---------- */
+.db-formgrid--1 { grid-template-columns: minmax(0, 1fr); }
+.db-formgrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.db-formgrid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .db-formgrid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 719px) { .db-formgrid { grid-template-columns: minmax(0, 1fr); } }
+.db-formsec { display: flex; flex-direction: column; gap: var(--esp-3); min-width: 0; }
+.db-formsec:not(:first-child) { border-top: 1px solid var(--fio); padding-top: var(--esp-5); }
+.db-formgrid > .db-formsec { grid-column: 1 / -1; }

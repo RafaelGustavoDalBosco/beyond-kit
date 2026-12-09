@@ -1,0 +1,63 @@
+/* Classes da v1.1.0 desta área (candidatos vindos do hub). Valores só por token. */
+
+/* ---------- tabela: rodapé de totais ---------- */
+.db-table tfoot td { border-top: 1px solid var(--fio-forte); border-bottom: 0; font-weight: 600; }
+
+/* ---------- tabela: tom da linha e linha escolhida ---------- */
+/* --db-linha é o fundo da linha, que a coluna fixa repete para não ficar transparente na rolagem. */
+.db-table tbody tr { --db-linha: var(--superficie); }
+.db-table tbody tr:hover { --db-linha: var(--superficie-2); }
+.db-table tbody tr.is-selected, .db-table tbody tr.is-current { --db-linha: var(--acao-suave); }
+.db-table tbody tr.is-current { background: var(--acao-suave); }
+.db-table tbody tr.is-current > td:first-child { box-shadow: inset 3px 0 0 var(--acao); }
+.db-table tr.is-current .db-rowactions { opacity: 1; }
+.db-table tbody tr.db-table__row--warn:not(.is-selected, .is-current) { --db-linha: var(--atencao-suave); background: var(--atencao-suave); }
+.db-table tbody tr.db-table__row--err:not(.is-selected, .is-current) { --db-linha: var(--erro-suave); background: var(--erro-suave); }
+.db-table tbody tr.db-table__row--ok:not(.is-selected, .is-current) { --db-linha: var(--ok-suave); background: var(--ok-suave); }
+.db-table tbody tr.db-table__row--off > td { color: var(--tinta-3); }
+
+/* ---------- tabela: coluna fixa na rolagem horizontal ---------- */
+.db-table td.db-table__pin { position: sticky; left: 0; z-index: 1; background: var(--db-linha, var(--superficie)); border-right: 1px solid var(--fio); }
+.db-table th.db-table__pin { left: 0; z-index: 2; border-right: 1px solid var(--fio); }
+
+/* ---------- tabela: célula com apoio (o conteúdo, não o td) ---------- */
+.db-table div.db-cellsub > b { display: block; font-weight: 600; }
+.db-table div.db-cellsub > span { color: var(--tinta-3); font-size: 12.5px; }
+
+/* ---------- calendário: dia escolhido, cor do evento e "+N" ---------- */
+.db-cal__day.is-chosen { border-color: var(--acao); box-shadow: inset 0 0 0 1px var(--acao); background: var(--superficie); }
+.db-cal__ev--cor { box-shadow: inset 3px 0 0 var(--db-cor); padding-left: 9px; }
+.db-cal__more { padding: 0 6px; font-size: 11px; line-height: 16px; font-weight: 600; color: var(--tinta-3); }
+
+/* ---------- quadro: a coluna só de visual ---------- */
+.db-col { transition: background .1s, border-color .1s; }
+.db-col.is-over { border-color: var(--acao); background: var(--acao-suave); }
+.db-col__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-col__body { display: flex; flex-direction: column; gap: var(--esp-3); flex: 1; min-height: var(--esp-12); }
+.db-col--scroll { min-height: 0; }
+.db-col--scroll > .db-col__body { min-height: 0; overflow-y: auto; }
+
+/* v1.1.1: a linha de fundo neutro (um total parcial, a linha da empresa). */
+.db-table tbody tr.db-table__row--neutra:not(.is-selected, .is-current) { --db-linha: var(--superficie-2); background: var(--superficie-2); }
+
+/* ---------- tabela: coluna presa à direita e ações sempre à vista (KIT-45) ---------- */
+.db-table td.db-table__pin-r { position: sticky; right: 0; z-index: 1; background: var(--db-linha, var(--superficie)); border-left: 1px solid var(--fio); }
+.db-table th.db-table__pin-r { right: 0; z-index: 2; border-left: 1px solid var(--fio); }
+.db-table .db-rowactions--sempre { opacity: 1; }
+
+/* ---------- tabela: linha de grupo, sub-linha e linha que expande (KIT-44) ---------- */
+.db-table tbody tr.db-table__group > th { position: static; padding: 8px var(--esp-4); background: var(--superficie-2); color: var(--tinta-2); text-align: left; }
+.db-table tbody tr.db-table__group:hover, .db-table tbody tr.db-table__sub:hover { background: transparent; }
+.db-table tbody tr.db-table__sub > td { padding-top: var(--esp-2); background: var(--superficie-2); }
+.db-table__expand { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--raio-m); background: transparent; color: var(--tinta-3); cursor: pointer; }
+.db-table__expand:hover { background: var(--superficie-3); color: var(--tinta); }
+.db-table__expand > svg { width: 16px; height: 16px; transition: transform .15s; }
+.db-table__expand.is-open > svg { transform: rotate(90deg); }
+
+/* ---------- barra de lote: quebra de linha e variante clara (KIT-60) ---------- */
+.db-batch--quebra { flex-wrap: wrap; row-gap: var(--esp-2); border-radius: var(--raio-g); }
+.db-batch--clara { background: var(--superficie); color: var(--tinta); border: 1px solid var(--fio); }
+.db-batch--clara .db-btn { border-color: var(--fio-forte); }
+.db-batch--clara .db-btn:hover { background: var(--superficie-2); }
+.db-batch--clara .db-btn--primary { background: var(--acao); color: var(--acao-sobre); border-color: var(--acao); }
+.db-batch--clara .db-btn--primary:hover { background: var(--acao); }

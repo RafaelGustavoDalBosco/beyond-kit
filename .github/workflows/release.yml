@@ -1,0 +1,45 @@
+# A tag vX.Y.Z do kit: confere o package.json com a tag, roda os tipos e cria o Release com a mensagem da tag
+# (o que muda para quem usa e o comando do bump). Tag publicada nunca se apaga nem se move.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # o checkout traz a tag leve; a mensagem da tag anotada vem com o fetch
+      - run: git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+
+      - name: package.json igual à tag
+        run: |
+          versao=$(node -p "require('./package.json').version")
+          if [ "v$versao" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::package.json diz $versao e a tag é $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run tipos
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "O Release de $GITHUB_REF_NAME já existe."
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --notes-from-tag --title "$GITHUB_REF_NAME"
+          fi

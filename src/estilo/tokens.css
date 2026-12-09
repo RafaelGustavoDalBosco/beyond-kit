@@ -1,0 +1,108 @@
+/* A fonte única de valores do kit. O padrão é a paleta Índigo do hub (KIT-73): faixa e ação em índigo, pílula e Criar da faixa em lilás;
+   os produtos têm a paleta deles em produtos.css e nunca herdam estas cores.
+   A fonte única de valores do kit, nos dois temas: o claro no :root e o escuro sob <html data-tema="escuro">.
+   Nenhum hex fora deste arquivo. O produto troca só a família --acao* e --foco, em :root[data-produto="..."] no CSS dele. */
+:root {
+  --fundo: #f4f3f8;
+  --superficie: #fbfafe;
+  --superficie-2: #ebe9f3;
+  --superficie-3: #dedbec;
+  --fio: #e0ddec;
+  --fio-forte: #7d7896;
+  --tinta: #17152a;
+  --tinta-2: #46435c;
+  --tinta-3: #5f5b73;
+  --acao: #3b2d8f;
+  --acao-hover: #2e2470;
+  --acao-sobre: #ffffff;
+  --acao-suave: #e4dfff;
+  --acao-tinta: #4b3bc4;
+  --ouro: #8c6a3b;
+  --ouro-sobre: #fffaf0;
+  --ouro-suave: #f0e2c8;
+  --ouro-tinta: #765524;
+  --faixa: #2e2470;
+  --faixa-sobre: #ffffff;
+  --faixa-sobre-2: #e4dfff;
+  --faixa-fio: #463c8a;
+  --faixa-ativa: #241c5a;
+  --ok: #0f6b5c;
+  --ok-suave: #dcebe3;
+  --atencao: #855600;
+  --atencao-suave: #f5e4b8;
+  --erro: #9e2a3a;
+  --erro-suave: #f5dde0;
+  --erro-sobre: #ffffff;
+  --info: #3e5f88;
+  --info-suave: #e1e8f1;
+  --foco: #4b3bc4;
+  --veu: rgba(23,21,42,0.5);
+  --faixa-ouro: #b9a8ff;
+  --faixa-ouro-sobre: #17152a;
+  --faixa-destaque: #ffffff;
+  --sombra-p: 0 1px 2px rgba(21,41,63,0.06);
+  --sombra-m: 0 6px 20px rgba(21,41,63,0.08);
+  --sombra-g: 0 24px 60px rgba(11,19,32,0.20);
+}
+:root[data-tema="escuro"] {
+  --fundo: #12111c;
+  --superficie: #1a1827;
+  --superficie-2: #232134;
+  --superficie-3: #2e2b43;
+  --fio: #2b2840;
+  --fio-forte: #7f7a99;
+  --tinta: #eeedf6;
+  --tinta-2: #c3c0d4;
+  --tinta-3: #a19db6;
+  --acao: #b9a8ff;
+  --acao-hover: #cdc0ff;
+  --acao-sobre: #17122e;
+  --acao-suave: #2a2450;
+  --acao-tinta: #b9a8ff;
+  --ouro: #d9b27a;
+  --ouro-sobre: #1f1505;
+  --ouro-suave: #332816;
+  --ouro-tinta: #e5c595;
+  --faixa: #2a2163;
+  --faixa-sobre: #eeedf6;
+  --faixa-sobre-2: #cfc8f0;
+  --faixa-fio: #3b3180;
+  --faixa-ativa: #221a52;
+  --ok: #5fd0b5;
+  --ok-suave: #10312c;
+  --atencao: #f0c060;
+  --atencao-suave: #33290f;
+  --erro: #ff8f9c;
+  --erro-suave: #3a1a1f;
+  --erro-sobre: #2b0b0f;
+  --info: #8fb3e6;
+  --info-suave: #1a2a44;
+  --foco: #b9a8ff;
+  --veu: rgba(0,0,0,0.62);
+  --faixa-ouro: #b9a8ff;
+  --faixa-ouro-sobre: #17122e;
+  --faixa-destaque: #eeedf6;
+  --sombra-p: 0 1px 2px rgba(0,0,0,0.4);
+  --sombra-m: 0 8px 24px rgba(0,0,0,0.45);
+  --sombra-g: 0 30px 80px rgba(0,0,0,0.6);
+}
+:root {
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 20px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+  --esp-10: 40px;
+  --esp-12: 48px;
+  --raio-xs: 6px;
+  --raio-p: 10px;
+  --raio-m: 14px;
+  --raio-g: 20px;
+  --raio-xg: 28px;
+  --raio-pilula: 999px;
+  --fonte: "Sora Variable", Sora, system-ui, sans-serif;
+  --fonte-titulo: var(--fonte);
+  --fonte-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+}

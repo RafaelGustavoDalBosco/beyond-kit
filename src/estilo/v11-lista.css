@@ -1,0 +1,63 @@
+/* Classes da v1.1.0 desta área (candidatos vindos do hub). Valores só por token. */
+
+/* ---------- linha que abre: o botão é o texto e cobre a linha inteira ---------- */
+.db-line--abre { position: relative; }
+.db-line__abre { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.db-line__abre::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-item); }
+.db-line__abre:focus-visible { outline: none; }
+.db-line__abre:focus-visible::after { outline: 2px solid var(--foco); outline-offset: -2px; }
+/* a caixa de marcar e os controles do lado direito ficam por cima do botão da linha */
+.db-line--abre :is(a, button, input, select, label):not(.db-line__abre) { position: relative; z-index: 1; }
+.db-line__check { align-items: center; flex: none; }
+
+/* ---------- colunas alinhadas do lado direito ---------- */
+.db-line__col { flex: none; width: var(--largura, auto); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 719px) {
+  .db-line__col { width: auto; }
+  .db-line__col--hide { display: none; }
+}
+
+/* ---------- título de grupo dentro da lista ---------- */
+.db-list__group { display: flex; align-items: center; gap: var(--esp-2); padding: 6px var(--esp-3); border-radius: var(--r-item); background: var(--superficie-2); }
+.db-list__group:not(:first-child) { margin-top: var(--esp-2); }
+.db-list--divided > .db-list__group + .db-line { box-shadow: none; }
+
+/* ---------- pares em colunas: rótulo em cima do valor ---------- */
+.db-pairs--cols { grid-template-columns: repeat(var(--colunas), minmax(0, 1fr)); gap: var(--esp-4) var(--esp-5); }
+.db-pairs__item { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.db-pairs__item--wide { grid-column: 1 / -1; }
+.db-pairs__item dd { overflow-wrap: anywhere; }
+@media (max-width: 719px) { .db-pairs--cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- cabeça do cartão com ícone ---------- */
+.db-card__title { display: flex; align-items: center; gap: var(--esp-3); min-width: 0; }
+
+/* ---------- cartão de registro ---------- */
+.db-regcard { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.db-regcard > .db-card__body { flex: 1; }
+.db-regcard__selos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-2); }
+.db-regcard__abre { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.db-regcard__abre::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); }
+.db-regcard__abre:focus-visible { outline: none; }
+.db-regcard__abre:focus-visible::after { outline: 2px solid var(--foco); outline-offset: 2px; }
+/* os controles de dentro (interruptor, link, botão) ficam por cima do botão do cartão */
+.db-regcard--abre :is(a, button, input, select, textarea, label):not(.db-regcard__abre) { position: relative; z-index: 1; }
+
+/* v1.1.1: o cartão de registro desligado esmaece só a cabeça. */
+.db-regcard--off > .db-card__head { opacity: .7; }
+
+/* ---------- linha apagada e cabeçalho das colunas (KIT-53) ---------- */
+.db-line--apagada { opacity: .6; }
+.db-list__head { cursor: default; padding-top: 6px; padding-bottom: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--tinta-3); }
+.db-list__head:hover { background: transparent; }
+.db-list__head > .db-line__main { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- pares: dica no rótulo, valor em partes e ação (KIT-52) ---------- */
+.db-pairs__rotulo { display: inline-flex; align-items: center; gap: 4px; }
+.db-pairs__dica { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: var(--tinta-3); cursor: help; border-radius: var(--raio-p); }
+.db-pairs__dica:hover { color: var(--tinta); }
+.db-pairs__dica:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.db-pairs__dica svg { width: 14px; height: 14px; }
+.db-pairs__valor { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--esp-2); min-width: 0; }
+.db-pairs__parte + .db-pairs__parte::before { content: "·"; margin-right: var(--esp-2); color: var(--tinta-3); font-weight: 400; }
+.db-pairs__acao { margin-left: auto; }

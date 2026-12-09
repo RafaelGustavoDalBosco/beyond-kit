@@ -1,0 +1,201 @@
+/* O ícone do app trabalhando (retorno/icone-do-app.tsx) e os dois deslizes (acoes/deslizes.tsx), KIT-62.
+   O ícone: o produto marca as partes do SVG (data-parte="barra" ou "visto") e aqui elas se animam; o componente numera
+   as barras (--parte, --partes) e põe pathLength="1" no visto. --progresso (0 a 1) vem do componente. */
+
+.db-icone-app { display: inline-flex; flex: none; width: 24px; height: 24px; }
+.db-icone-app > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+@keyframes db-icone-respira { 50% { transform: scale(1.07); } }
+@keyframes db-icone-barra { 0%, 100% { opacity: .2; } 35%, 60% { opacity: 1; } }
+@keyframes db-icone-risca { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+
+.db-icone-app[data-modo="vivo"] { animation: db-icone-respira 1.4s ease-in-out infinite; }
+.db-icone-app[data-modo="vivo"] [data-parte="barra"] {
+  animation: db-icone-barra 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--parte, 0) * .18s);
+}
+.db-icone-app[data-modo="vivo"] [data-parte="visto"] { stroke-dasharray: 1; animation: db-icone-risca 1.4s ease-in-out infinite; }
+/* progresso: cada barra acende na sua vez; o visto se desenha até o número */
+.db-icone-app[data-modo="progresso"] [data-parte="barra"] {
+  opacity: clamp(.2, calc(var(--progresso) * var(--partes, 1) - var(--parte, 0)), 1);
+  transition: opacity .2s ease;
+}
+.db-icone-app[data-modo="progresso"] [data-parte="visto"] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--progresso));
+  transition: stroke-dashoffset .2s ease;
+}
+
+/* ---------- os deslizes: as cores em variáveis locais, sobre os tokens; o login troca pelas dele em acesso.css.
+   --avanco (0 a 1) vem do componente; data-fase: repouso, arrastando, enviando, confirmado, recusado, travado. ---------- */
+.db-deslize {
+  --deslize-acao: var(--acao);
+  --deslize-acao-sobre: var(--acao-sobre);
+  --deslize-acao-tinta: var(--acao-tinta);
+  --deslize-trilho: var(--superficie-2);
+  --deslize-ficha: var(--superficie);
+  --deslize-texto: var(--tinta-2);
+  --deslize-apagado: var(--tinta-3);
+  --deslize-fio: var(--fio);
+  --deslize-fio-forte: var(--fio-forte);
+  --deslize-ok: var(--ok);
+  --deslize-ok-sobre: var(--superficie);
+  --deslize-erro: var(--erro);
+  --deslize-erro-sobre: var(--erro-sobre);
+  --deslize-foco: var(--foco);
+  --deslize-mola: cubic-bezier(.32, .72, 0, 1);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.db-deslize-texto {
+  position: absolute;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  pointer-events: none;
+}
+.db-deslize-sinal { display: flex; flex: none; align-items: center; justify-content: center; }
+.db-deslize-sinal > svg { width: 20px; height: 20px; }
+.db-deslize-sinal > .db-icone-app {
+  filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--tinta) 25%, transparent));
+}
+.db-deslize :is(.db-deslize-pilula, .db-deslize-caneta) {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+.db-deslize :is(.db-deslize-pilula, .db-deslize-caneta):focus-visible { outline: 3px solid var(--deslize-foco); outline-offset: 3px; }
+.db-deslize[data-fase="arrastando"] :is(.db-deslize-pilula, .db-deslize-caneta) { cursor: grabbing; }
+.db-deslize:is([data-fase="enviando"], [data-fase="confirmado"], [data-fase="recusado"], [data-fase="travado"]) :is(.db-deslize-pilula, .db-deslize-caneta) { cursor: default; }
+@keyframes db-deslize-girar { to { transform: rotate(360deg); } }
+.db-deslize[data-fase="enviando"]:not([data-icone]) .db-deslize-sinal > svg { animation: db-deslize-girar 1s linear infinite; }
+@keyframes db-deslize-sacode { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* o de entrar: a pílula começa fechada (o círculo com a seta) e estica atrás do dedo; enviando, confirmado e recusado
+   ela ocupa o trilho todo. Enviando com o ícone do app: a pílula no tom claro da cor, o ícone vivo na ponta. */
+.db-deslize--entrar {
+  height: 56px;
+  border-radius: 999px;
+  background: var(--deslize-trilho);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--tinta) 8%, transparent);
+  cursor: pointer;
+}
+.db-deslize--entrar .db-deslize-texto {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 0 64px;
+  font-size: 15px;
+  color: var(--deslize-texto);
+  opacity: max(0, calc(1 - var(--avanco) * 3));
+  transition: opacity .2s ease;
+  z-index: 1;
+}
+.db-deslize--entrar .db-deslize-pilula {
+  top: 4px;
+  left: 4px;
+  height: 48px;
+  width: calc(48px + var(--avanco) * (100% - 56px));
+  justify-content: flex-end;
+  border-radius: 999px;
+  background: var(--deslize-acao);
+  color: var(--deslize-acao-sobre);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--deslize-acao) 35%, transparent);
+  transition: width .35s var(--deslize-mola), background .25s ease, box-shadow .25s ease;
+}
+.db-deslize--entrar .db-deslize-sinal { width: 48px; height: 48px; }
+.db-deslize--entrar .db-deslize-sinal > .db-icone-app { width: 38px; height: 38px; }
+.db-deslize--entrar:not([data-fase="repouso"]):not([data-fase="arrastando"]) .db-deslize-pilula { width: calc(100% - 8px); }
+.db-deslize--entrar:not([data-fase="repouso"]):not([data-fase="arrastando"]) .db-deslize-texto { opacity: 1; padding: 0 56px; color: var(--deslize-acao-sobre); }
+.db-deslize--entrar[data-fase="enviando"][data-icone] .db-deslize-pilula {
+  background: color-mix(in srgb, var(--deslize-acao) 12%, var(--deslize-ficha));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--deslize-acao) 35%, transparent);
+}
+.db-deslize--entrar[data-fase="enviando"][data-icone] .db-deslize-texto { color: var(--deslize-acao-tinta); }
+.db-deslize--entrar[data-fase="confirmado"] .db-deslize-pilula {
+  background: var(--deslize-ok);
+  color: var(--deslize-ok-sobre);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--deslize-ok) 35%, transparent);
+}
+.db-deslize--entrar[data-fase="confirmado"] .db-deslize-texto { color: var(--deslize-ok-sobre); }
+.db-deslize--entrar[data-fase="recusado"] .db-deslize-pilula {
+  background: var(--deslize-erro);
+  color: var(--deslize-erro-sobre);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--deslize-erro) 35%, transparent);
+  animation: db-deslize-sacode .45s ease;
+}
+.db-deslize--entrar[data-fase="recusado"] .db-deslize-texto { color: var(--deslize-erro-sobre); }
+.db-deslize--entrar[data-fase="arrastando"] :is(.db-deslize-pilula, .db-deslize-texto) { transition: none; }
+.db-deslize--entrar:not([data-fase="repouso"]):not([data-fase="arrastando"]) { cursor: default; }
+
+/* o de assinar: a linha tracejada com o X, o traço que a caneta deixa e o rótulo em cima */
+.db-deslize--assinar {
+  height: 88px;
+  border-radius: var(--raio-g);
+  background: var(--deslize-ficha);
+  box-shadow: var(--sombra-p), inset 0 0 0 1px var(--deslize-fio);
+}
+.db-deslize-xis { position: absolute; left: 14px; bottom: 30px; font-size: 12px; font-weight: 600; color: var(--deslize-apagado); }
+.db-deslize-linha { position: absolute; left: 32px; right: 32px; bottom: 27px; border-top: 1.5px dashed var(--deslize-fio-forte); }
+.db-deslize-traco {
+  position: absolute;
+  left: 32px;
+  bottom: 26px;
+  height: 3px;
+  width: calc(var(--avanco) * (100% - 64px));
+  border-radius: 3px;
+  background: var(--deslize-acao);
+  transition: width .35s var(--deslize-mola), background .25s ease;
+}
+.db-deslize--assinar .db-deslize-texto {
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--deslize-texto);
+}
+.db-deslize--assinar[data-fase="arrastando"] .db-deslize-texto { opacity: max(.35, calc(1 - var(--avanco))); }
+.db-deslize-caneta {
+  top: 40px;
+  left: calc(12px + var(--avanco) * (100% - 64px));
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--deslize-acao);
+  color: var(--deslize-acao-sobre);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--deslize-acao) 35%, transparent);
+  transition: left .35s var(--deslize-mola), background .25s ease;
+}
+.db-deslize--assinar .db-deslize-sinal { width: 40px; height: 40px; }
+.db-deslize--assinar .db-deslize-sinal > .db-icone-app { width: 40px; height: 40px; }
+.db-deslize--assinar[data-fase="arrastando"] :is(.db-deslize-caneta, .db-deslize-traco) { transition: none; }
+.db-deslize--assinar[data-fase="travado"] .db-deslize-linha { border-top-color: var(--deslize-fio); }
+.db-deslize--assinar[data-fase="travado"] .db-deslize-texto { color: var(--deslize-apagado); }
+.db-deslize--assinar[data-fase="travado"] .db-deslize-caneta { background: var(--superficie-3); color: var(--deslize-apagado); box-shadow: none; }
+.db-deslize--assinar:is([data-fase="enviando"], [data-fase="confirmado"]) .db-deslize-traco { width: calc(100% - 64px); }
+.db-deslize--assinar:is([data-fase="enviando"], [data-fase="confirmado"]) .db-deslize-caneta { left: calc(100% - 52px); }
+.db-deslize--assinar[data-fase="enviando"][data-icone] .db-deslize-caneta { background: transparent; box-shadow: none; }
+.db-deslize--assinar[data-fase="confirmado"] { box-shadow: var(--sombra-p), inset 0 0 0 1px color-mix(in srgb, var(--deslize-ok) 40%, transparent); }
+.db-deslize--assinar[data-fase="confirmado"] .db-deslize-traco { background: var(--deslize-ok); }
+.db-deslize--assinar[data-fase="confirmado"] .db-deslize-texto { color: var(--deslize-ok); }
+.db-deslize--assinar[data-fase="confirmado"] .db-deslize-caneta {
+  background: var(--deslize-ok);
+  color: var(--deslize-ok-sobre);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--deslize-ok) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-icone-app, .db-icone-app * { animation: none !important; transition: none !important; }
+  .db-deslize, .db-deslize * { animation: none !important; transition: none !important; }
+}

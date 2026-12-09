@@ -1,0 +1,81 @@
+/* Classes da v1.1.0 desta área (candidatos vindos do hub). Valores só por token. */
+
+/* ---------- número com tom e número que abre ---------- */
+.db-stat--ok .db-stat__value { color: var(--ok); }
+.db-stat--warn .db-stat__value { color: var(--atencao); }
+.db-stat--danger .db-stat__value { color: var(--erro); }
+.db-stat__abrir { align-self: flex-start; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+/* A área de clique cobre o número inteiro; o foco desenha nela. */
+.db-stat__abrir::after { content: ""; position: absolute; inset: 0; border-radius: var(--raio-m); }
+.db-stat__abrir:focus-visible { outline: none; }
+.db-stat__abrir:focus-visible::after { outline: 2px solid var(--foco); outline-offset: -3px; }
+.db-stat--abre { transition: background .15s; }
+.db-stat--abre:hover { background: var(--superficie-2); }
+
+/* ---------- faixa de números com 2, 3 ou 5 por linha (no celular seguem 2) ---------- */
+@media (min-width: 720px) {
+  .db-statgrid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db-statgrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .db-statgrid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* ---------- valor em destaque do detalhe ---------- */
+.db-destaque { display: flex; flex-direction: column; gap: var(--esp-1); min-width: 0; }
+.db-destaque__apoio { color: var(--tinta-2); }
+.db-destaque--ok .db-destaque__valor { color: var(--ok); }
+.db-destaque--warn .db-destaque__valor { color: var(--atencao); }
+.db-destaque--danger .db-destaque__valor { color: var(--erro); }
+
+/* ---------- campo de moeda com prefixo de três letras ("US$") ---------- */
+.db-affix--pre-largo > .db-input { padding-left: 54px; }
+
+/* ---------- alerta em destaque (banner de resultado) ---------- */
+.db-alert--destaque { align-items: center; flex-wrap: wrap; gap: var(--esp-4); padding: var(--esp-5); }
+.db-alert--destaque > .db-alert__body { flex: 1 1 220px; }
+.db-alert__caixa { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: var(--raio-m); background: var(--superficie); color: var(--tinta-2); }
+.db-alert__caixa svg.lucide { width: 24px; height: 24px; }
+.db-alert--info .db-alert__caixa { color: var(--info); }
+.db-alert--ok .db-alert__caixa { color: var(--ok); }
+.db-alert--warn .db-alert__caixa { color: var(--atencao); }
+.db-alert--danger .db-alert__caixa { color: var(--erro); }
+.db-alert__valor { margin-top: var(--esp-1); font-size: 24px; line-height: 30px; font-weight: 600; color: var(--tinta); }
+
+/* ---------- bloco recuado ---------- */
+.db-recuo { padding: var(--esp-3); border-radius: var(--raio-m); background: var(--superficie-2); }
+
+/* v1.1.1: o número na cor de ação (o que leva a algum lugar ou resume a tela). */
+.db-stat--acao .db-stat__value { color: var(--acao-tinta); }
+.db-destaque--acao .db-destaque__valor { color: var(--acao-tinta); }
+
+/* ---------- número apagado, escolhido e estimado; faixa com um número só ---------- */
+/* Apagado: o número que não conta (fora do prazo, prescrito). */
+.db-stat--apagado .db-stat__value { color: var(--tinta-3); }
+.db-destaque--apagado .db-destaque__valor { color: var(--tinta-3); }
+/* Escolhido: o número que filtra, com o recorte dele na lista (interação, não dado). */
+.db-stat--escolhido { background: var(--acao-suave); box-shadow: inset 0 -2px 0 var(--acao); }
+.db-stat--escolhido.db-stat--abre:hover { background: var(--acao-suave); }
+/* Estimativa: o "≈" e a unidade entram no valor, sob o pontilhado. */
+.db-stat__estimativa { text-decoration: underline dotted var(--fio-forte); text-decoration-thickness: 1.5px; text-underline-offset: .16em; }
+/* Um número só: o cartão inteiro é dele, também no celular. */
+.db-statgrid--1 { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- progresso neutro (só o dado) ---------- */
+.db-progress--neutro > i { background: var(--tinta); }
+
+/* ---------- progresso dividido por status ---------- */
+.db-pstatus { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.db-pstatus__barra { display: flex; }
+.db-pstatus__barra > i { border-radius: 0; background: var(--tinta-3); }
+.db-pstatus__barra > i.db-pstatus--ok { background: var(--ok); }
+.db-pstatus__barra > i.db-pstatus--warn { background: var(--atencao); }
+.db-pstatus__barra > i.db-pstatus--info { background: var(--info); }
+.db-pstatus__barra > i.db-pstatus--acao { background: var(--acao); }
+.db-pstatus__barra > i.db-pstatus--danger { background: var(--erro); }
+.db-pstatus__barra > i.db-pstatus--neutro { background: var(--tinta-3); }
+.db-pstatus__legenda { display: flex; flex-wrap: wrap; column-gap: var(--esp-3); color: var(--tinta-3); }
+.db-pstatus__legenda .db-pstatus--ok { color: var(--ok); }
+.db-pstatus__legenda .db-pstatus--warn { color: var(--atencao); }
+.db-pstatus__legenda .db-pstatus--info { color: var(--info); }
+.db-pstatus__legenda .db-pstatus--acao { color: var(--acao-tinta); }
+.db-pstatus__legenda .db-pstatus--danger { color: var(--erro); }
+.db-pstatus__legenda .db-pstatus--neutro { color: var(--tinta-3); }

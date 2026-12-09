@@ -1,0 +1,41 @@
+/* Classes da v1.1.0 desta área (candidatos vindos do hub). Valores só por token. */
+
+/* ---------- faixa ---------- */
+/* O item da navegação que é botão (o "Mais" que abre um menu): o mesmo visual do link. */
+.db-nav > button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 var(--esp-4); border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--faixa-sobre-2); font: inherit; font-weight: 500; font-size: 13.5px; white-space: nowrap; cursor: pointer; }
+.db-nav > button:hover, .db-nav > button[data-state="open"] { color: var(--faixa-sobre); background: var(--faixa-ativa); }
+
+/* A linha de controles embaixo do título e do apoio. */
+.db-hero__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); margin-top: var(--esp-3); }
+.db-hero__controls .db-select, .db-hero__controls .db-input { width: auto; }
+
+/* O número da faixa que abre algo: é um botão com a cara do número. */
+button.db-hero__kpi { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s; }
+button.db-hero__kpi:hover { border-color: var(--faixa-sobre-2); }
+
+/* Seleção e entrada sobre a faixa. `background-color`, para a seta da seleção ficar. */
+.db-hero .db-select, .db-hero .db-input { background-color: var(--faixa-ativa); border-color: var(--faixa-fio); color: var(--faixa-sobre); }
+.db-hero .db-select:hover, .db-hero .db-input:hover { border-color: var(--faixa-sobre-2); }
+.db-hero .db-select:focus, .db-hero .db-input:focus { border-color: var(--foco); }
+.db-hero .db-input::placeholder { color: var(--faixa-sobre-2); }
+/* A lista aberta da seleção é do sistema, fora da faixa: volta às cores do corpo. */
+.db-hero .db-select option { background-color: var(--superficie); color: var(--tinta); }
+
+/* ---------- detalhe ---------- */
+/* Com a barra da pilha no alto, o fechar é o dela: o da cabeça some. Sem barra, nada muda. */
+.db-modal__nav ~ .db-modal__head > .db-modal__close { display: none; }
+.db-modal__head .db-label { display: block; margin-bottom: 2px; }
+.db-detalhe__selos { margin-top: var(--esp-1); }
+.db-detalhe__acoes { justify-content: flex-end; }
+.db-detsec { display: flex; flex-direction: column; gap: var(--esp-3); min-width: 0; }
+.db-detsec:not(:first-child) { border-top: 1px solid var(--fio); padding-top: var(--esp-5); }
+.db-detsec__head { display: flex; align-items: center; gap: var(--esp-2); }
+
+/* ---------- menu de marcar ---------- */
+.db-menu__check { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--fio-forte); border-radius: var(--raio-xs); background: var(--superficie); color: var(--acao-sobre); display: grid; place-content: center; }
+.db-menu__item[data-state="checked"] > .db-menu__check { background: var(--acao); border-color: var(--acao); }
+.db-menu__check svg.lucide { width: 14px; height: 14px; }
+
+/* v1.1.1: a aba esmaecida (algo pausado) e o sinal do número que está bem, na faixa. */
+.db-tabs > button.is-off { opacity: .6; }
+.db-hero__ok { color: var(--faixa-destaque); font-size: .6em; vertical-align: middle; }

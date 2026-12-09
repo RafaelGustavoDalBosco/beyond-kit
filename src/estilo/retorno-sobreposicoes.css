@@ -1,0 +1,74 @@
+/* Classes que faltaram na base, desta área. Valores só por token. */
+
+/* ---------- retorno ---------- */
+.db-spinner--sm { width: 15px; height: 15px; border-width: 2px; }
+.db-carga { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--esp-4); text-align: center; color: var(--tinta-2); }
+.db-carga--tela { position: fixed; inset: 0; z-index: 140; background: var(--fundo); }
+.db-loadbar--topo { position: fixed; top: 0; left: 0; right: 0; z-index: 90; pointer-events: none; }
+.db-empty__art--erro { background: var(--erro-suave); color: var(--erro); border-color: transparent; }
+
+/* a pilha de avisos flutuantes, no rodapé */
+.db-avisos { position: fixed; right: var(--esp-6); bottom: calc(var(--esp-6) + var(--avisos-folga, 0px)); z-index: 130; display: flex; flex-direction: column; align-items: flex-end; gap: var(--esp-3); pointer-events: none; }
+.db-avisos > .db-toast { pointer-events: auto; animation: db-sobe .18s ease-out; }
+.db-avisos--cima { bottom: auto; top: calc(var(--esp-6) + var(--avisos-folga, 0px)); flex-direction: column-reverse; }
+/* a barra de lote presa embaixo: a pilha sobe acima dela */
+body:has(.db-batchwrap > .db-batch) .db-avisos:not(.db-avisos--cima) { --avisos-folga: 64px; }
+.db-toast .db-toast__fechar { width: 30px; padding: 0; flex: none; }
+.db-toast__time { width: 100%; transform-origin: left; animation: db-toast-tempo linear forwards; }
+@keyframes db-toast-tempo { to { transform: scaleX(0); } }
+
+/* ---------- sobreposições de verdade: véu fixo na tela inteira ---------- */
+.db-veu { position: fixed; inset: 0; z-index: 100; background: var(--veu); display: grid; place-items: center; padding: var(--esp-6); overflow-y: auto; animation: db-aparece .15s ease-out; }
+.db-veu--topo { place-items: start center; padding-top: var(--esp-12); }
+.db-veu--gaveta { padding: 0; overflow: hidden; }
+.db-veu > .db-modal { max-height: 100%; animation: db-sobe .18s ease-out; }
+.db-veu > .db-modal > .db-modal__body { flex: 1; min-height: 0; overflow-y: auto; }
+.db-veu > .db-palette { animation: db-sobe .18s ease-out; }
+.db-veu > .db-drawer { animation: db-desliza .2s ease-out; }
+.db-modal:focus, .db-drawer:focus, .db-palette:focus { outline: 0; }
+.db-drawer__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--esp-3) var(--esp-6) var(--esp-5); display: flex; flex-direction: column; gap: var(--esp-4); }
+.db-confirm .db-field { width: 100%; text-align: left; }
+
+@keyframes db-aparece { from { opacity: 0; } }
+@keyframes db-sobe { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes db-desliza { from { transform: translateX(100%); } }
+@keyframes db-folha { from { transform: translateY(100%); } }
+
+/* ---------- menu, dica, paleta ---------- */
+.db-menu[role="menu"] { z-index: 110; display: flex; max-height: var(--radix-dropdown-menu-content-available-height); overflow-y: auto; animation: db-aparece .12s ease-out; }
+.db-menu:focus { outline: 0; }
+.db-menu__item { outline: 0; user-select: none; }
+.db-menu__item[data-highlighted] { background: var(--superficie-2); }
+.db-menu__item[data-disabled] { opacity: .5; cursor: default; }
+.db-tip[data-side] { z-index: 120; max-width: 280px; animation: db-aparece .12s ease-out; }
+.db-tip[data-side="bottom"]::after { bottom: auto; top: -4px; }
+.db-tip[data-side="left"]::after { left: auto; right: -4px; bottom: auto; top: 50%; transform: translateY(-50%) rotate(45deg); }
+.db-tip[data-side="right"]::after { left: -4px; bottom: auto; top: 50%; transform: translateY(-50%) rotate(45deg); }
+/* a caixa flutuante com campo e lista (Flutuante) */
+.db-flutuante { z-index: 110; display: flex; min-width: 0; max-width: calc(100vw - var(--esp-4)); max-height: var(--radix-popover-content-available-height); overflow-y: auto; animation: db-aparece .12s ease-out; }
+.db-flutuante:focus { outline: 0; }
+.db-flutuante > .db-flutuante__campo { flex: none; margin-bottom: 6px; }
+.db-flutuante__item { width: 100%; text-decoration: none; }
+.db-flutuante__item:focus-visible { background: var(--superficie-2); outline: 2px solid var(--foco); outline-offset: -2px; }
+.db-flutuante__texto { display: flex; flex-direction: column; min-width: 0; }
+.db-flutuante__texto > span, .db-flutuante__texto > small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-flutuante__texto > small { font-size: 12px; color: var(--tinta-3); }
+.db-flutuante__visto { flex: none; width: 16px; height: 16px; color: var(--acao); }
+.db-flutuante__vazio { padding: 8px 10px; font-size: 12.5px; color: var(--tinta-3); }
+.db-palette__vazio { padding: var(--esp-6) var(--esp-4); text-align: center; color: var(--tinta-2); }
+.db-palette__total { margin-left: auto; }
+
+/* ---------- celular: a gaveta vira folha de baixo ---------- */
+@media (max-width: 719px) {
+  .db-veu { padding: var(--esp-3); }
+  .db-veu--gaveta { padding: 0; }
+  .db-veu > .db-drawer { top: auto; bottom: 0; left: 0; width: 100%; height: auto; max-height: 90%; border-radius: var(--r-modal) var(--r-modal) 0 0; animation-name: db-folha; }
+  .db-veu > .db-drawer::before { content: ""; display: block; width: 40px; height: 4px; border-radius: var(--raio-xs); background: var(--fio-forte); margin: 10px auto 0; flex: none; }
+  .db-avisos { left: var(--esp-3); right: var(--esp-3); bottom: calc(var(--esp-3) + var(--avisos-folga, 0px)); align-items: stretch; }
+  .db-avisos--cima { bottom: auto; top: calc(var(--esp-3) + var(--avisos-folga, 0px)); }
+  .db-avisos > .db-toast { min-width: 0; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-veu, .db-veu > .db-modal, .db-veu > .db-palette, .db-veu > .db-drawer, .db-avisos > .db-toast, .db-menu[role="menu"], .db-flutuante, .db-tip[data-side] { animation: none; }
+}
