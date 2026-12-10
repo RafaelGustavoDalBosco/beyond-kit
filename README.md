@@ -96,7 +96,7 @@ Tela interna: `variante="tela"`, com a trilha, o título, as ações e as `AbasD
 - **Marca do produto**: `MarcaDaFaixa emblema={<img src={icone} alt="" />}` troca o escudo pelo ícone do produto (no quadrado da cor de ação); `MarcaDoProduto asChild` com o `Link` filho vira link.
 - **Menu lateral**: `recolhido` deixa só os ícones a partir de 961px (o nome vai na dica: o texto do item ou a `dica` dele) e `aoRecolher` põe o botão de recolher ao lado da marca; quem lembra a escolha é o app. Com `gaveta`, até 960px o menu sai da tela e abre por cima, sobre um véu, com `aberto`; o véu, o Esc e a escolha de um item chamam o `aoFechar`.
 - **Barra do celular**: o item que abre algo (o "Menu" da gaveta) é o `BotaoDaBarra`, com o `aria-expanded` e o `aria-controls` do app.
-- **Contexto na barra**: no app de menu lateral, o que vale para todas as telas de dentro de um registro vai à esquerda da barra, no `ContextoDaFaixa` (entra no `marca` da `BarraDaFaixa`): o `SeletorDoContexto` (sigla, nome e apoio; é o gatilho da troca, a lista é do app, no `Flutuante`; `fixo` para quem só tem um), o `PassoDePeriodo` (anterior, o aberto e o próximo; sem `aoAvancar` o passo desliga; `marca="parcial"` no período em andamento) e o `SinalDoContexto` (em dia só o ponto e o texto; `tom="erro"` pinta o sinal inteiro; `trabalhando` troca o ponto pelo giro, ou pelo `icone`).
+- **Contexto na barra**: no app de menu lateral, o que vale para todas as telas de dentro de um registro vai à esquerda da barra, no `ContextoDaFaixa` (entra no `marca` da `BarraDaFaixa`): o `SeletorDoContexto` (sigla, nome e apoio; é o gatilho da troca, a lista é do app, no `Flutuante`; `fixo` para quem só tem um), o `PassoDePeriodo` (anterior, o aberto e o próximo; sem `aoAvancar` o passo desliga; `marca="parcial"` no período em andamento; `larguraDoPeriodo="9rem"` fixa a largura mínima do período, para as setas não andarem) e o `SinalDoContexto` (em dia só o ponto e o texto; `tom="erro"` pinta o sinal inteiro; `trabalhando` troca o ponto pelo giro, ou pelo `icone`).
 
 ```tsx
 <BarraDaFaixa
@@ -129,19 +129,24 @@ O núcleo não importa roteador: todo item de navegação aceita `asChild`. Os `
 - O que uma mudança troca: `DePara` na linha (o antigo riscado e o novo) e, quando a troca é o assunto, `DeParaEmCaixas`: o hoje e o proposto lado a lado, só o "para" tingido, com `rotuloDe`/`rotuloPara` e apoio; `conferir` é o "para" sem valor certo (tracejado, sem tinta), `codigo` põe os valores na fonte de código e `tamanho="p"` cabe na linha de uma lista.
 - Campo que se lê como texto e edita ao clicar, salvando na hora: `TextoNoLugar`, `NumeroNoLugar`, `DataNoLugar`, `SelecaoNoLugar` e `SeloNoLugar`.
 - Quem arrasta com biblioteca de fora (para reordenar dentro da coluna) usa `ColunaDeQuadro` e o `CartaoDoQuadro` solto; o `Quadro` do kit é para o arraste simples entre colunas. `aoAbrir` no `CartaoDoQuadro` torna o cartão inteiro clicável (e botão no teclado) e `aberto` marca o do registro aberto.
+- O conteúdo da tela de Novidades é a `Novidades`: recebe as `versoes` do `GET /novidades` e a `versaoAtual` (selo "Versão atual"), um cartão por versão com os itens em Novidades, Melhorias e Correções (só o `texto`); `rotulos` troca o nome das seções, `formatarData` a data e `pe` vai embaixo (a `Paginacao`).
+- No `Calendario`, `tom: "neutro"` é o evento que não pede nada (pendente, cancelado), distinguido pelo sinal no título.
 - A conversa de um chamado é a `Conversa` com as `MensagemDaConversa` (`autor`, `quando`): à esquerda em cartão, `lado="direita"` em fundo neutro (a resposta do suporte).
 
 ### Tabela
 
 - Cada `<tr>` leva `data-linha` com o id da linha (o `idDaLinha`); ao fechar o detalhe (`escolhida` volta a `undefined`), o foco volta à linha que estava aberta.
 - `meta: { fixaADireita: true }` prende a última coluna à direita na rolagem; `acoesSempreVisiveis` deixa os botões do `acoesDaLinha` sempre à vista.
+- `meta: { escondeNoCelular: true }` tira a coluna abaixo de 720px (a de apoio); sem ela, a tabela rola de lado.
 - Linhas a mais: `subLinha` (uma linha da largura toda abaixo da linha; com `BotaoDeExpandir` numa célula vira a linha que expande), `grupoDaLinha` e `cabecaDoGrupo` (linha de grupo a cada troca; os dados vêm na ordem dos grupos) e `pe` (`<tr>` extras no pé, para total com `colSpan`).
 - `Paginacao` escreve os números em pt-BR e some com os botões quando há uma página só.
 - `BarraDeLote`: `variante="clara"` (superfície com borda, no lugar da pílula escura) e `quebrar` (os filhos quebram linha quando não cabem).
 
 ## Números e progresso
 
-- `FaixaDeNumeros` com um número só deixa o cartão inteiro para ele (também `colunas={1}`).
+- `FaixaDeNumeros` com um número só deixa o cartão inteiro para ele (também `colunas={1}`); com mais números que `colunas`, quebra em linhas com o fio entre elas.
+- `ResumoDeNumeros`: os números pequenos no alto de uma ficha, sem cartão (`itens` com `rotulo`, `valor`, `tom` e `apoio`), em `colunas` (3 sem ela; 2 no celular), com o `principal` em destaque à esquerda.
+- `ContaEmLinhas` com `LinhaDaConta`: a conta linha a linha, rótulo (e `apoio`) à esquerda e valor à direita; `negativo` escreve o "−", `total` fecha a conta com o fio em cima e `divididas` põe o fio entre as linhas.
 - `Numero`: `tom="apagado"` é o número que não conta (prescrito, fora do prazo); `escolhido` com `aoAbrir` marca o número que filtra a lista (`aria-pressed`); `estimativa` põe o "≈" e a `unidade` dentro do valor, sob o pontilhado.
 - `Progresso tom="neutro"`: a barra na cor do texto, para o que é só dado.
 - `ProgressoPorStatus`: a barra dividida por status, com a legenda de sinal e contagem.
@@ -177,12 +182,12 @@ O núcleo não importa roteador: todo item de navegação aceita `asChild`. Os `
 
 ## Botões, escolhas e formulário
 
-- `Botao`: `tipo="perigoSuave"` (fundo suave na cor do erro) abre a confirmação do que apaga ou encerra; o `perigo` cheio fica para o que apaga de fato. `tamanho="pp"` (28px, texto 12,5px) é para dentro de caixa flutuante, abaixo do `p` (32px). Desligado com `porque`, mostra a dica do motivo no foco e ao passar o mouse.
+- `Botao`: `tipo="perigoSuave"` (fundo suave na cor do erro) abre a confirmação do que apaga ou encerra; o `perigo` cheio fica para o que apaga de fato. `tamanho="pp"` (28px, texto 12,5px) é para dentro de caixa flutuante, abaixo do `p` (32px). Desligado com `porque`, mostra a dica do motivo no foco e ao passar o mouse. Em `carregando` o texto fica e o giro (ou o ícone do app) entra antes; `textoCarregando="Salvando"` troca o texto enquanto carrega.
 - `Pilula`: `tamanho="pp"` (28px), o mesmo da caixa flutuante.
 - `Segmentado`: a opção leva `dica`; com `desativado`, a dica diz por que está travada. `AbasSoltas`: o item leva `desativada` (não abre, as setas pulam) e `dica`.
 - `GradeDeFormulario colunas={4}`: 4 colunas, 2 abaixo de 1024px, 1 no celular.
 - `Deslizante`: o controle de faixa (`valor`, `aoMudar`, `minimo`, `maximo`, `passo`), com a parte até o valor na cor da ação.
-- `SoltarArquivos`: `escolhido` mostra o nome do arquivo no lugar do título e troca o botão por "Trocar arquivo"; o que vem fora do `aceita` aparece num aviso embaixo, em vez de sumir calado.
+- `SoltarArquivos`: `escolhido` mostra o nome do arquivo no lugar do título e troca o botão por "Trocar arquivo"; o que vem fora do `aceita` aparece num aviso embaixo, em vez de sumir calado. Dentro de um `Campo`, a área vira um grupo com o rótulo e a frase de apoio dele.
 
 ## Deslizes e o ícone do app
 
@@ -202,7 +207,7 @@ const ICONE = <svg viewBox="0 0 512 512">...<rect data-parte="barra" .../><rect 
 
 O detalhe de um registro abre em modal; o que abre de dentro dele entra na pilha do mesmo modal, nunca num modal por cima.
 
-- **Dentro de uma tela** (o cliente, o contrato): `useDetalhe<T>()` e `Detalhe`, com título, selos, ações, trilha da pilha, "N de M" e pé. `SecaoDoDetalhe` separa os blocos e `ValorEmDestaque` mostra o número grande do registro.
+- **Dentro de uma tela** (o cliente, o contrato): `useDetalhe<T>()` e `Detalhe`, com título, selos, ações, trilha da pilha, "N de M" e pé. `SecaoDoDetalhe` separa os blocos (`acoes` põe o "Editar" do bloco à direita do rótulo) e `ValorEmDestaque` mostra o número grande do registro.
 - **Dentro de uma tela, com link** (o chamado em `?t=42`): `useDetalheNaUrl("t")` de `@dalbosco/kit/tanstack`, com o mesmo retorno do `useDetalhe<string>`; o voltar do navegador fecha.
 - **De qualquer tela, com link** (a tarefa): o registro de fichas. O app declara os tipos num `RegistroDeFichas`, põe a `PilhaDeFichas` uma vez na casca e abre com `useFichas()` de `@dalbosco/kit/tanstack`, que guarda a pilha no `?ficha=` da rota.
 
@@ -219,7 +224,7 @@ const detalhe = useDetalhe<number>();
 - **No celular** (abaixo de 720px) o `Modal` e o `Detalhe` ocupam sempre a tela inteira, sem raio; a `Confirmacao` continua pequena no centro.
 - **`BarraDaPilha`**: `aoIrPara(nivel)` torna os níveis de antes da trilha botões que saltam direto para eles (o `irPara` do `useDetalhe` e do `useFichas`; a `PilhaDeFichas` já liga); `nomes` dá o nome do tipo aos botões e à posição (`{ anterior: "Nota anterior", proxima: "Próxima nota", posicao: "nota" }`); o "N de M" sai com milhar ("3 de 1.234"). O J/K não age com outro diálogo por cima (a confirmação). O `Detalhe` repassa `aoIrPara` e `nomes`.
 - **`Confirmacao`**: os filhos são o corpo, dentro do formulário (o campo do motivo; o Enter nele confirma), e `bloqueado` trava o botão (o motivo vazio). A `palavra` se compara sem maiúsculas, acentos, espaços nem pontuação (o CNPJ vale com ou sem máscara). Com `carregando`, nem o Esc nem o Cancelar fecham. `gestoHumano`: só o clique de uma pessoa confirma (nem o Enter nem script), para o que chama serviço pago ou não se desfaz.
-- **`confirmar`** aceita `gestoHumano` e `acao`: com a `acao`, a confirmação fica aberta com o botão girando até ela terminar, e só então a promessa dá `true`; se ela falha, a confirmação continua aberta (o erro é de quem chamou mostrar).
+- **`confirmar`** aceita `rotuloDeCancelar` ("Voltar"), `texto` rico (parágrafos, o valor em negrito; na `Confirmacao` também), `gestoHumano` e `acao`: com a `acao`, a confirmação fica aberta com o botão girando até ela terminar, e só então a promessa dá `true`; se ela falha, a confirmação continua aberta (o erro é de quem chamou mostrar).
 
 ```tsx
 await confirmar({ titulo: "Gerar os fechamentos", rotulo: "Gerar", acao: () => gerar.mutateAsync() });
@@ -240,7 +245,7 @@ await confirmar({ titulo: "Gerar os fechamentos", rotulo: "Gerar", acao: () => g
 
 ## Páginas públicas
 
-Os blocos de `home` são para quem quiser usá-los. `HeroiDoProduto provas={[<><b>ICMS, ST, PIS/COFINS</b> e IPI</>, ...]}` põe a fila de provas curtas embaixo dos botões. A `MolduraPublica` tem três larguras: a padrão (448px), `larga` (672px) e `ampla` (960px, para tabela ou formulário largo).
+Os blocos de `home` são para quem quiser usá-los. `HeroiDoProduto provas={[<><b>ICMS, ST, PIS/COFINS</b> e IPI</>, ...]}` põe a fila de provas curtas embaixo dos botões. A `MolduraPublica` tem três larguras: a padrão (448px), `larga` (672px) e `ampla` (960px, para tabela ou formulário largo). O `titulo` dela é opcional (sem ele o assunto vai no `CartaoPublico`) e a `versao` sai ao lado da assinatura no pé. O `RodapePublico` com `marca`, `resumo` e `colunas` (`{ titulo, links, rotulo? }`) vira o rodapé da home: a marca, o resumo e as colunas de links em cima, a assinatura embaixo.
 
 ## Login
 
@@ -248,8 +253,8 @@ O login de todo produto é a `MolduraDoCartao` com o `EntrarNoCartao` ("Deslize 
 
 - `EntrarNoCartao`: o deslize é o `DeslizeDeEntrar`, e `icone` (o `<svg>` do produto) anima no Entrando; `loginInicial` e `senhaInicial` abrem os campos preenchidos (vindo do redefinir); `sucesso` mostra o aviso verde até a primeira tentativa ("Senha redefinida"); a frase da recusa aparece só no trilho do deslize; `acaoDaRecusa(erro)` põe uma ação embaixo dele ("Reenviar a confirmação").
 - `RedefinirASenha`: `linkInvalido={{ frase, acao }}` mostra a recusa no lugar do formulário (link vencido ou usado); `usuario` (e `rotuloDoUsuario`, padrão "E-mail") põe o usuário num campo só leitura para o gerenciador de senhas.
-- `MolduraDoCartao`: com `painel`, embaixo do cartão fica só a `versao`; `painel.assinatura` mantém o pé de sempre (brasão, fio, assinatura e versão).
-- Peças soltas para as telas de acesso do produto (cadastro, confirmação, aceite) dentro da moldura: `CartaoDeAcesso` (título, frase, conteúdo e links do pé), `CampoDoAcesso` (`rotulo`, `erro`, `ajuda`, `senha` com o olho), `BotaoDeEnviar` (`enviando`), `RecusaDoAcesso` (`frase`, `acao`) e `SucessoDoAcesso`.
+- `MolduraDoCartao`: com `painel`, o painel toma o lugar da arte e embaixo do cartão fica só a `versao`; com `painel.assinatura` o painel continua e o pé é o de sempre (brasão, fio, assinatura e versão).
+- Peças soltas para as telas de acesso do produto (cadastro, confirmação, aceite) dentro da moldura: `CartaoDeAcesso` (`rotulo` acima do título, título, frase, conteúdo e links do pé), `CampoDoAcesso` (`rotulo`, `erro`, `ajuda`, `senha` com o olho), `BotaoDeEnviar` (`enviando`), `RecusaDoAcesso` (`frase`, `acao`), `SucessoDoAcesso` e `AtencaoDoAcesso` (⚠, `frase`, `acao`: o link inválido, o SSO que não entrou). O formulário próprio dentro do cartão usa o `useEnvio` (`enviando`, `recusa`, `pronto`, `enviar`).
 
 ## Áreas
 
@@ -257,7 +262,7 @@ O login de todo produto é a `MolduraDoCartao` com o `EntrarNoCartao` ("Deslize 
 | --- | --- |
 | `acoes` | botão, grupo de botões, copiar, tecla, deslizes de entrar e de assinar |
 | `formulario` | campo, entradas, moeda (qualquer moeda e casas), máscaras (CNPJ com letras), senha, busca com resultados, segredo, link público, escolhas, deslizante, edição no lugar, grade, barra de salvar, envio de arquivos |
-| `dados` | selo, etiqueta, contador, avatar, cartão e cartão de registro, números, progresso por status, lista (linha que abre, com colunas e caixa de marcar), pares, tabela (totais no pé, tom por linha, coluna fixa à esquerda e à direita, grupo, sub-linha e linha que expande), master/detail, quadro, conversa, linha do tempo, calendário, barras |
+| `dados` | selo, etiqueta, contador, avatar, cartão e cartão de registro, números e resumo de números, conta em linhas, novidades, progresso por status, lista (linha que abre, com colunas e caixa de marcar), pares, tabela (totais no pé, tom por linha, coluna fixa à esquerda e à direita, grupo, sub-linha e linha que expande), master/detail, quadro, conversa, linha do tempo, calendário, barras |
 | `retorno` | giro, ícone do app trabalhando, esqueleto (de lista e de bloco), carga com o brasão, alerta, avisos, vazio, erro de carga |
 | `sobreposicoes` | modal com pilha, detalhe, fichas, confirmação, gaveta, menu (com item de marcar), caixa flutuante com campo e lista, dica, busca Ctrl K |
 | `casca` | faixa (com controles sob o título e número que abre), tela, trilha, abas (de painel, de rota e soltas), menu lateral, dock, barra do celular, rodapé |

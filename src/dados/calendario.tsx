@@ -3,7 +3,7 @@ import type { ComponentProps, CSSProperties } from "react";
 
 import { cn } from "../lib/cn";
 
-const TOM = { acao: "", atencao: "db-cal__ev--warn", ok: "db-cal__ev--ok", ouro: "db-cal__ev--accent" } as const;
+const TOM = { acao: "", atencao: "db-cal__ev--warn", ok: "db-cal__ev--ok", ouro: "db-cal__ev--accent", neutro: "db-cal__ev--neutro" } as const;
 
 export type TomDoEvento = keyof typeof TOM;
 
@@ -12,6 +12,7 @@ export type EventoDoCalendario = {
   /** O dia do evento (a hora é ignorada; se importa, vai no título: "14:30 Contabilidade"). */
   dia: Date;
   titulo: string;
+  /** Sem ele, o tom de ação. `neutro` é o evento que não pede nada (o pendente, o cancelado): o sinal no título diz qual. */
   tom?: TomDoEvento;
   /** A cor que o app guarda para o evento (a do projeto): sai como uma barra na ponta, sem trocar o tom. */
   cor?: string;

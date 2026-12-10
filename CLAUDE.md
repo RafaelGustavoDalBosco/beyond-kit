@@ -8,7 +8,7 @@ Sigla no hub: **KIT**.
 
 Adotam: hub, beyond-payments, beyond-rewards, beyond-data (Data e Fiscal), ethos-integra e beyond-trade. Ficam fora: beyond-archflow e Dor3D (KIT-1, 05/12/2026, Rafael).
 
-Quem edita o kit e solta versão é a sessão do kit ou a do hub. A sessão de outro projeto só registra candidato ou problema: vê primeiro se há ticket do KIT aberto e, havendo, entra como subtarefa dele; só sem nenhum aberto ela cria um (05/12/2026, Rafael).
+Quem edita o kit e solta versão é a sessão do kit ou a do hub. A sessão de outro projeto ajusta o próprio front como quiser e só registra candidato ou problema quando a mudança melhora os outros apps também; o que serve só a ela fica no app (10/12/2026, Rafael). Para registrar, vê primeiro se há ticket do KIT aberto e, havendo, entra como subtarefa dele; só sem nenhum aberto ela cria um (05/12/2026, Rafael).
 
 ## Desenho (KIT-1, 05/12/2026, Rafael)
 
@@ -37,4 +37,4 @@ Uma linha de versão só: o projeto sempre sobe para a tag mais nova. Toda tag s
 
 O Release sai do workflow `release.yml` no push da tag: confere o `package.json` com a tag, roda o `npm run tipos` e cria o Release com a mensagem da tag anotada (`git tag -a vX.Y.Z -m "notas"`), então a tag nasce anotada e com as notas. O `package-lock.json` vai para o git (o `npm ci` do workflow precisa dele). O `@tanstack/react-table` e o `@tanstack/react-router` são peers obrigatórios.
 
-O kit recomeçou do zero em 09/12/2026 (Rafael): o repositório tem um commit só como marco zero (a mensagem dele é `#`), as tags e os Releases anteriores foram apagados e a primeira versão é a `v1.0.0`. Uma tag antiga fica até os apps que a instalam passarem para a `v1.0.0`, e só então é apagada: a `v1.6.0` (o kit antigo; beyond-payments e o portal do beyond-rewards). Nenhum app atualiza para ela. Daqui em diante, tag publicada nunca se apaga nem se move: projeto fixado nela quebra no `npm install` com 404, e quebra de API só sai em versão maior.
+O kit recomeçou do zero em 09/12/2026 (Rafael): o repositório tem um commit só como marco zero (a mensagem dele é `#`), as tags e os Releases anteriores foram apagados e a primeira versão é a `v1.0.0`. Uma tag antiga fica até os apps que a instalam passarem para a `v1.0.0`, e só então é apagada: a `v1.6.0` (o kit antigo; beyond-payments e o portal do beyond-rewards). Nenhum app atualiza para ela. Daqui em diante, tag publicada nunca se apaga nem se move: projeto fixado nela quebra no `npm install` com 404, e quebra de API só sai em versão maior. A única exceção foi a rodada dos candidatos do KIT-1 (migração do payments e do login da Ethos), que entrou na própria `v1.0.0`, com a tag movida (10/12/2026, Rafael).

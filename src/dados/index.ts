@@ -12,3 +12,5 @@ export * from "./calendario";
 export * from "./grafico";
 export * from "./conversa";
 export * from "./efeito";
+export * from "./conta";
+export * from "./novidades";

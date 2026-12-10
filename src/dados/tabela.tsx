@@ -14,6 +14,8 @@ declare module "@tanstack/react-table" {
     fixa?: boolean;
     /** Coluna que fica parada à direita na rolagem horizontal (a de alertas, a de ações). Só na última coluna. */
     fixaADireita?: boolean;
+    /** Coluna que some no celular (abaixo de 720px): a de apoio, que a linha dispensa na tela estreita. Nunca a primeira. */
+    escondeNoCelular?: boolean;
     /** Só para o tipo: sem uso, os parâmetros da interface não compilam com `noUnusedParameters`. */
     readonly _tipos?: [TData, TValue];
   }
@@ -21,7 +23,7 @@ declare module "@tanstack/react-table" {
 
 // biome-ignore lint/suspicious/noExplicitAny: a meta é a mesma para qualquer coluna
 function classeDaColuna(meta: ColumnMeta<any, unknown> | undefined) {
-  return cn(meta?.numero && "db-num", meta?.fixa && "db-table__pin", meta?.fixaADireita && "db-table__pin-r") || undefined;
+  return cn(meta?.numero && "db-num", meta?.fixa && "db-table__pin", meta?.fixaADireita && "db-table__pin-r", meta?.escondeNoCelular && "db-table__larga") || undefined;
 }
 
 const LARGURAS_DO_ESQUELETO = ["70%", "55%", "45%", "60%"] as const;
@@ -37,7 +39,7 @@ export type Ordenacao = { coluna: string; desc: boolean };
 export type TabelaProps<T> = Omit<ComponentProps<"div">, "children"> & {
   /**
    * As colunas do TanStack Table. `meta: { numero: true }` alinha a coluna à direita e `meta: { fixa: true }` prende
-   * a primeira coluna na rolagem horizontal. Coluna com `footer` liga a linha de totais no pé da tabela.
+   * a primeira coluna na rolagem horizontal; `meta: { escondeNoCelular: true }` tira a coluna abaixo de 720px. Coluna com `footer` liga a linha de totais no pé da tabela.
    */
   // biome-ignore lint/suspicious/noExplicitAny: o valor de cada coluna tem um tipo diferente
   colunas: ColumnDef<T, any>[];
@@ -218,7 +220,10 @@ export function Tabela<T>({
                   </td>
                 )}
                 {colunasVisiveis.map((coluna, j) => (
-                  <td key={coluna.id} className={cn(coluna.columnDef.meta?.fixa && "db-table__pin", coluna.columnDef.meta?.fixaADireita && "db-table__pin-r") || undefined}>
+                  <td
+                    key={coluna.id}
+                    className={cn(coluna.columnDef.meta?.fixa && "db-table__pin", coluna.columnDef.meta?.fixaADireita && "db-table__pin-r", coluna.columnDef.meta?.escondeNoCelular && "db-table__larga") || undefined}
+                  >
                     {coluna.columnDef.meta?.numero ? (
                       <span className="db-skel ml-auto w-20" />
                     ) : (

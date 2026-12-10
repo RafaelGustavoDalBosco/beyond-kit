@@ -1,0 +1,26 @@
+/* Candidatos do KIT-1 (10/12/2026): formulario. */
+
+/* ---------- marca de obrigatório no rótulo (KIT-4) ---------- */
+.db-field label em.db-field__obrigatorio { color: var(--tinta-2); }
+
+/* ---------- código inteiro com copiar (KIT-8) ---------- */
+.db-codigo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-2); min-width: 0; }
+.db-codigo__texto { align-self: stretch; padding: var(--esp-3); border: 1px solid var(--fio); border-radius: var(--raio-m); background: var(--superficie-2); color: var(--tinta); font-family: var(--fonte-mono); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; user-select: all; }
+
+/* ---------- segredo recém-gerado (KIT-9) ---------- */
+.db-segredo-novo .db-alert__body > p { margin: 0 0 var(--esp-2); }
+
+/* ---------- campo de cor (KIT-16) ---------- */
+.db-cor { display: flex; align-items: center; gap: var(--esp-2); min-width: 0; }
+.db-cor__amostra { flex: none; width: 52px; height: var(--ctl-h); padding: 3px; border: 1px solid var(--fio-forte); border-radius: var(--raio-m); background: var(--superficie); cursor: pointer; }
+.db-cor__amostra::-webkit-color-swatch-wrapper { padding: 0; }
+.db-cor__amostra::-webkit-color-swatch { border: 0; border-radius: var(--raio-p); }
+.db-cor__amostra::-moz-color-swatch { border: 0; border-radius: var(--raio-p); }
+.db-cor__amostra:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.db-cor__amostra:disabled { opacity: .45; cursor: not-allowed; }
+.db-cor > .db-input { flex: 1 1 120px; min-width: 0; width: auto; }
+.db-cor__codigo { font-family: var(--fonte-mono); font-size: 13px; color: var(--tinta-2); }
+
+/* ---------- grupo de caixas com rótulo (KIT-17) ---------- */
+.db-caixas__lista { display: flex; flex-direction: column; gap: var(--esp-3); }
+.db-caixas > .db-fieldlabel em { font-style: normal; font-weight: 400; color: var(--tinta-3); }

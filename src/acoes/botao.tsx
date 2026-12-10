@@ -37,6 +37,8 @@ export type BotaoProps = ComponentProps<"button"> & {
   largo?: boolean;
   /** Enquanto a ação corre: o giro no lugar do ícone, o texto fica, o clique não dispara. */
   carregando?: boolean;
+  /** O texto no lugar do `children` enquanto `carregando` ("Salvando", "Emitindo"); sem ele, o texto fica. */
+  textoCarregando?: ReactNode;
   /** O filho único (o `Link` do roteador, um `<a>`) leva o visual do botão. */
   asChild?: boolean;
   /** Com o botão desligado (`disabled`), a dica que diz por quê; aparece no foco e ao passar o mouse. */
@@ -45,14 +47,14 @@ export type BotaoProps = ComponentProps<"button"> & {
 };
 
 /** O botão do kit. Verbo primeiro no texto ("Salvar alterações"). */
-export function Botao({ tipo = "contorno", tamanho = "m", soIcone, largo, carregando, asChild, porque, className, type = "button", disabled, children, ...resto }: BotaoProps) {
+export function Botao({ tipo = "contorno", tamanho = "m", soIcone, largo, carregando, textoCarregando, asChild, porque, className, type = "button", disabled, children, ...resto }: BotaoProps) {
   const iconeDoApp = useIconeDoApp();
   const classe = cn("db-btn", TIPO[tipo], TAMANHO[tamanho], soIcone && "db-btn--icon", largo && "db-btn--block", carregando && "is-loading", className);
   if (asChild) return <Slot.Root className={classe} {...resto}>{children}</Slot.Root>;
   const botao = (
     <button type={type} className={classe} disabled={disabled || carregando} aria-busy={carregando || undefined} {...resto}>
       {carregando && (iconeDoApp ? <IconeDoApp tamanho={16}>{iconeDoApp}</IconeDoApp> : <span className="db-spinner" aria-hidden />)}
-      {children}
+      {carregando && textoCarregando != null ? textoCarregando : children}
     </button>
   );
   if (!disabled || porque == null) return botao;

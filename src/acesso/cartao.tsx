@@ -48,7 +48,7 @@ export function MolduraDoCartao({ marca, versao, arte, painel, children }: Moldu
     >
       <div className="mc-coluna">
         <div className="mc-bloco">
-          {painel && !painel.assinatura ? (
+          {painel ? (
             <div className="mc-arte mc-painel">{painel.conteudo}</div>
           ) : (
             arte && (
@@ -62,7 +62,7 @@ export function MolduraDoCartao({ marca, versao, arte, painel, children }: Moldu
             {children}
           </main>
         </div>
-        {painel ? (
+        {painel && !painel.assinatura ? (
           versao && (
             <footer className="mc-assinatura">
               <small>{versao}</small>

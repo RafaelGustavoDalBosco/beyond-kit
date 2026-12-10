@@ -15,16 +15,18 @@ export type LinkPublicoProps = Omit<ComponentProps<"div">, "children"> & {
   rotuloAbrir?: ReactNode;
   /** O nome do campo para o leitor de tela. */
   rotulo?: string;
+  /** O texto do botão de copiar; sem ele, "Copiar link". */
+  rotuloCopiar?: ReactNode;
   aoCopiar?: () => void;
 };
 
 /** O link só de leitura, com o copiar e o abrir. */
-export function LinkPublico({ valor, desligado, rotuloAbrir, rotulo = "Link público", aoCopiar, className, ...resto }: LinkPublicoProps) {
+export function LinkPublico({ valor, desligado, rotuloAbrir, rotulo = "Link público", rotuloCopiar = "Copiar link", aoCopiar, className, ...resto }: LinkPublicoProps) {
   return (
     <div className={cn("db-linkpub", desligado && "is-off", className)} {...resto}>
       <Entrada readOnly aria-label={desligado ? `${rotulo} (desligado)` : rotulo} value={valor} className="db-mono" onFocus={(evento) => evento.currentTarget.select()} />
       <Copiar tipo="contorno" tamanho="m" texto={valor} aoCopiar={aoCopiar}>
-        Copiar link
+        {rotuloCopiar}
       </Copiar>
       {rotuloAbrir != null && !desligado && (
         <Botao asChild>

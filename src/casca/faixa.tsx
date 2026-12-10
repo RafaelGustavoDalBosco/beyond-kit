@@ -206,17 +206,22 @@ export type NumeroDaFaixaProps = ComponentProps<"div"> & {
   atencao?: boolean;
   /** O número que está bem: leva o sinal ● antes do valor (sobre a faixa a cor não muda, o sinal é que diz). */
   ok?: boolean;
+  /** O número que é falha (envios que falharam): leva o sinal ✕ antes do valor, nunca o ouro do `atencao`. */
+  erro?: boolean;
+  /** O número de apoio, que não pede olho (o que só transitou): o valor sai na tinta mais fraca da faixa. */
+  apagado?: boolean;
   /** Com ele o número vira botão e abre o que explica o valor (a cotação, o limite). */
   aoAbrir?: () => void;
 };
 
-export function NumeroDaFaixa({ rotulo, valor, apoio, atencao, ok, aoAbrir, className, ...resto }: NumeroDaFaixaProps) {
+export function NumeroDaFaixa({ rotulo, valor, apoio, atencao, ok, erro, apagado, aoAbrir, className, ...resto }: NumeroDaFaixaProps) {
   // Com `aoAbrir` a raiz é um <button>; o tipo fica o do <div> para as props de quem já usa não mudarem.
   const Raiz = (aoAbrir ? "button" : "div") as "div";
   return (
-    <Raiz className={cn("db-hero__kpi", atencao && "is-warn", className)} {...(aoAbrir ? { type: "button", onClick: aoAbrir } : undefined)} {...resto}>
+    <Raiz className={cn("db-hero__kpi", atencao && "is-warn", erro && "is-erro", apagado && "is-apagado", className)} {...(aoAbrir ? { type: "button", onClick: aoAbrir } : undefined)} {...resto}>
       <span className="db-label">{rotulo}</span>
       <b>
+        {erro && <span className="db-hero__erro" aria-hidden>✕ </span>}
         {ok && <span className="db-hero__ok" aria-hidden>● </span>}
         {valor}
       </b>

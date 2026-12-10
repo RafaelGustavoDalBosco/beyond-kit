@@ -19,6 +19,8 @@
   --mc-erro-fundo: rgba(220, 38, 38, 0.1);
   --mc-ok: #15803d;
   --mc-ok-fundo: rgba(21, 128, 61, 0.12);
+  --mc-atencao: #a16207;
+  --mc-atencao-fundo: rgba(202, 138, 4, 0.14);
   --mc-ouro: #b08a4a;
   /* a cor do produto */
   --mc-acao: var(--acao);
@@ -55,6 +57,8 @@
   --mc-erro-fundo: rgba(248, 113, 113, 0.16);
   --mc-ok: #4ade80;
   --mc-ok-fundo: rgba(74, 222, 128, 0.16);
+  --mc-atencao: #facc15;
+  --mc-atencao-fundo: rgba(250, 204, 21, 0.16);
   --mc-ouro: #c9a55a;
   --mc-acao-foco: color-mix(in srgb, var(--acao) 40%, transparent);
 }

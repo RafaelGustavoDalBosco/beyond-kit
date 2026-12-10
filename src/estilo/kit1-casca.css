@@ -1,0 +1,16 @@
+/* Candidatos do KIT-1 (10/12/2026): casca. */
+
+/* NumeroDaFaixa `erro` e `apagado` (KIT-13): a falha leva o sinal ✕, nunca o ouro; o apagado sai na tinta fraca. */
+.db-hero__erro { color: var(--faixa-destaque); font-size: .7em; vertical-align: middle; }
+.db-hero__kpi.is-apagado b { color: var(--faixa-sobre-2); font-weight: 500; }
+
+/* PassoDePeriodo `larguraDoPeriodo` (KIT-14): o período com largura mínima, centrado, para as setas não andarem. */
+.db-periodo--fixo > button.is-on { min-width: var(--periodo-largura); justify-content: center; }
+
+/* SecaoDoDetalhe `acoes` (KIT-21): as ações à direita do rótulo. */
+.db-detsec__acoes { margin-left: auto; display: flex; align-items: center; gap: var(--esp-2); }
+
+/* Confirmacao com texto rico (KIT-3): os parágrafos no tom do texto da confirmação. */
+.db-confirm__texto { display: flex; flex-direction: column; gap: var(--esp-2); color: var(--tinta-2); }
+.db-confirm__texto p { margin: 0; }
+.db-confirm__texto b, .db-confirm__texto strong { color: var(--tinta); }

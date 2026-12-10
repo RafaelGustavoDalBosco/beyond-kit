@@ -31,6 +31,8 @@ export type CampoProps = Omit<ComponentProps<"div">, "children"> & {
   rotulo: ReactNode;
   /** `true` escreve "opcional" ao lado do rótulo; um texto escreve o texto (um contador "0/280"). */
   opcional?: boolean | string;
+  /** `true` escreve "obrigatório" ao lado do rótulo; um texto escreve o texto. A marca é palavra, não só um asterisco; o `required` continua no controle. */
+  obrigatorio?: boolean | string;
   /** Um link ou botão pequeno à direita do rótulo ("Abrir"); convive com o `opcional`. */
   acao?: ReactNode;
   ajuda?: ReactNode;
@@ -44,7 +46,7 @@ export type CampoProps = Omit<ComponentProps<"div">, "children"> & {
 };
 
 /** O invólucro de um controle: rótulo em cima, frase de apoio embaixo, os dois ligados ao controle filho. */
-export function Campo({ rotulo, opcional, acao, ajuda, erro, sucesso, largo, className, children, ...resto }: CampoProps) {
+export function Campo({ rotulo, opcional, obrigatorio, acao, ajuda, erro, sucesso, largo, className, children, ...resto }: CampoProps) {
   const id = useId();
   const temErro = erro != null && erro !== false && erro !== "";
   const temSucesso = !temErro && sucesso != null && sucesso !== false && sucesso !== "";
@@ -56,6 +58,7 @@ export function Campo({ rotulo, opcional, acao, ajuda, erro, sucesso, largo, cla
     <label id={rotuloId} htmlFor={id} className={temAcao ? "db-fieldlabel" : undefined}>
       {rotulo}
       {opcional ? <em>{opcional === true ? "opcional" : opcional}</em> : null}
+      {obrigatorio ? <em className="db-field__obrigatorio">{obrigatorio === true ? "obrigatório" : obrigatorio}</em> : null}
     </label>
   );
   return (

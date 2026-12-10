@@ -1,0 +1,8 @@
+/* Candidatos do KIT-1 (10/12/2026): acesso. */
+
+/* o rótulo acima do título do CartaoDeAcesso (KIT-10) */
+.mc-rotulo { margin-bottom: 6px; text-align: center; font-size: 13px; font-weight: var(--mc-peso-forte); color: var(--mc-acao-texto); }
+
+/* o aviso de atenção (⚠) do AtencaoDoAcesso (KIT-10): nem falha nem sucesso */
+.mc-aviso-atencao { background: var(--mc-atencao-fundo); }
+.mc-aviso-atencao::before { content: "⚠"; color: var(--mc-atencao); }

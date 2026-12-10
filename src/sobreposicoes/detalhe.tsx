@@ -84,16 +84,19 @@ export type SecaoDoDetalheProps = ComponentProps<"div"> & {
   rotulo: ReactNode;
   /** Quantos itens a seção tem, ao lado do rótulo. */
   contagem?: ReactNode;
+  /** As ações da seção, à direita do rótulo (o "Editar" do bloco; botões `fantasma` ou `link` em tamanho `p`). */
+  acoes?: ReactNode;
 };
 
 /** Um bloco do detalhe com rótulo (e contagem); depois de outro bloco, um fio separa os dois. */
-export function SecaoDoDetalhe({ rotulo, contagem, className, children, ...resto }: SecaoDoDetalheProps) {
+export function SecaoDoDetalhe({ rotulo, contagem, acoes, className, children, ...resto }: SecaoDoDetalheProps) {
   const id = useId();
   return (
     <div role="group" aria-labelledby={id} className={cn("db-detsec", className)} {...resto}>
       <div className="db-detsec__head">
         <span id={id} className="db-label">{rotulo}</span>
         {contagem !== undefined && contagem !== null && <span className="db-count">{contagem}</span>}
+        {acoes && <div className="db-detsec__acoes">{acoes}</div>}
       </div>
       {children}
     </div>

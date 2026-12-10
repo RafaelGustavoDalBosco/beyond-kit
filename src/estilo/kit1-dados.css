@@ -1,0 +1,61 @@
+/* Candidatos do KIT-1 (10/12/2026): dados. */
+
+/* ---------- tabela: coluna que some no celular (KIT-5) ---------- */
+@media (max-width: 719px) {
+  .db-table .db-table__larga { display: none; }
+}
+
+/* ---------- calendário: evento neutro, o que não pede nada (KIT-19) ---------- */
+.db-cal__ev--neutro { background: var(--superficie-2); color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--fio); }
+
+/* ---------- faixa de números com mais números que colunas: o fio entre as linhas (KIT-20) ---------- */
+@media (min-width: 720px) {
+  .db-statgrid:not(.db-statgrid--1, .db-statgrid--2, .db-statgrid--3, .db-statgrid--5) > .db-stat:nth-child(4n + 1) { border-left: 0; }
+  .db-statgrid:not(.db-statgrid--1, .db-statgrid--2, .db-statgrid--3, .db-statgrid--5) > .db-stat:nth-child(n + 5) { border-top: 1px solid var(--fio); }
+  .db-statgrid--2 > .db-stat:nth-child(2n + 1) { border-left: 0; }
+  .db-statgrid--2 > .db-stat:nth-child(n + 3) { border-top: 1px solid var(--fio); }
+  .db-statgrid--3 > .db-stat:nth-child(3n + 1) { border-left: 0; }
+  .db-statgrid--3 > .db-stat:nth-child(n + 4) { border-top: 1px solid var(--fio); }
+  .db-statgrid--5 > .db-stat:nth-child(5n + 1) { border-left: 0; }
+  .db-statgrid--5 > .db-stat:nth-child(n + 6) { border-top: 1px solid var(--fio); }
+}
+
+/* ---------- conta em linhas: rótulo à esquerda, valor à direita, linha de total (KIT-15) ---------- */
+.db-conta { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.db-conta__linha { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-5); min-width: 0; }
+.db-conta__rotulo { min-width: 0; color: var(--tinta-2); }
+.db-conta__apoio { display: block; color: var(--tinta-3); font-weight: 400; }
+.db-conta__valor { flex: none; margin: 0; font-weight: 600; color: var(--tinta); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.db-conta__linha--total { margin-top: var(--esp-1); padding-top: var(--esp-2); border-top: 1px solid var(--fio-forte); }
+.db-conta__linha--total > .db-conta__rotulo { font-weight: 600; color: var(--tinta); }
+.db-conta__linha--total > .db-conta__valor { font-family: var(--fonte-titulo); font-size: 15px; line-height: 20px; }
+.db-conta--divididas { gap: 0; }
+.db-conta--divididas > .db-conta__linha { padding: var(--esp-2) 0; border-bottom: 1px solid var(--fio); }
+.db-conta--divididas > .db-conta__linha:last-child { border-bottom: 0; }
+.db-conta--divididas > .db-conta__linha--total { margin-top: 0; border-top: 0; }
+.db-conta--divididas > .db-conta__linha:has(+ .db-conta__linha--total) { border-bottom-color: var(--fio-forte); }
+
+/* ---------- resumo de números no alto da ficha (KIT-23) ---------- */
+.db-resumo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--esp-4) var(--esp-10); min-width: 0; }
+.db-resumo__principal { flex: none; }
+.db-resumo__grade { flex: 1 1 320px; min-width: 0; display: grid; grid-template-columns: repeat(var(--colunas, 3), minmax(0, 1fr)); gap: var(--esp-4) var(--esp-5); margin: 0; }
+.db-resumo__item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.db-resumo__item dd { margin: 0; }
+.db-resumo__valor { font-weight: 600; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.db-resumo__apoio { color: var(--tinta-3); }
+.db-resumo__item--ok .db-resumo__valor { color: var(--ok); }
+.db-resumo__item--warn .db-resumo__valor { color: var(--atencao); }
+.db-resumo__item--danger .db-resumo__valor { color: var(--erro); }
+.db-resumo__item--acao .db-resumo__valor { color: var(--acao-tinta); }
+.db-resumo__item--apagado .db-resumo__valor { color: var(--tinta-3); }
+@media (max-width: 719px) {
+  .db-resumo__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- novidades: um cartão por versão (KIT-2) ---------- */
+.db-novidades { display: flex; flex-direction: column; gap: var(--esp-4); }
+.db-novidades__versao { font-variant-numeric: tabular-nums; }
+.db-novidades__corpo { display: flex; flex-direction: column; gap: var(--esp-5); }
+.db-novidades__corpo h4 { margin: 0; }
+.db-novidades__itens { display: flex; flex-direction: column; gap: 6px; margin: var(--esp-2) 0 0; padding-left: var(--esp-5); list-style: disc; }
+.db-novidades__itens > li::marker { color: var(--tinta-3); }

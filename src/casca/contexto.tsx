@@ -3,7 +3,7 @@
 // `ContextoDaFaixa`, que entra no `marca` da `BarraDaFaixa` dos apps de menu lateral.
 
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { cn } from "../lib/cn";
 
@@ -60,12 +60,16 @@ export type PassoDePeriodoProps = Omit<ComponentProps<"div">, "children"> & {
   /** Os nomes dos passos para o leitor de tela. */
   nomeDoAnterior?: string;
   nomeDoProximo?: string;
+  /** A largura mínima do período (`"9rem"`, `"12ch"`), centrado nela: as setas não andam quando o período troca de
+   * largura ("Mai 2026" e "Set 2026"). */
+  larguraDoPeriodo?: string;
 };
 
 /** O período passo a passo: anterior, o aberto e o próximo. Leva `aria-label` dizendo o que é ("Competência"). */
-export function PassoDePeriodo({ periodo, marca, aoVoltar, aoAvancar, aoAbrir, nomeDoAnterior = "Período anterior", nomeDoProximo = "Próximo período", className, ...resto }: PassoDePeriodoProps) {
+export function PassoDePeriodo({ periodo, marca, aoVoltar, aoAvancar, aoAbrir, nomeDoAnterior = "Período anterior", nomeDoProximo = "Próximo período", larguraDoPeriodo, className, style, ...resto }: PassoDePeriodoProps) {
+  const fixo = larguraDoPeriodo ? ({ "--periodo-largura": larguraDoPeriodo } as CSSProperties) : undefined;
   return (
-    <div role="group" className={cn("db-seg db-periodo", className)} {...resto}>
+    <div role="group" className={cn("db-seg db-periodo", larguraDoPeriodo && "db-periodo--fixo", className)} style={fixo ? { ...fixo, ...style } : style} {...resto}>
       <button type="button" aria-label={nomeDoAnterior} disabled={!aoVoltar} onClick={aoVoltar}>
         <ChevronLeft aria-hidden />
       </button>

@@ -30,14 +30,26 @@ export function Rodape({ estado, tom = "ok", versao, className, children, ...res
   );
 }
 
+/** Uma coluna de links do `RodapePublico`: o título e os links (o `Link` do roteador ou `<a>`), um por item. */
+export type ColunaDoRodape = { titulo: ReactNode; links: ReactNode[]; rotulo?: string };
+
 export type RodapePublicoProps = ComponentProps<"footer"> & {
   versao?: ReactNode;
+  /** A marca do produto (a `MarcaDoProduto` ou o logo), no alto à esquerda, acima da assinatura. */
+  marca?: ReactNode;
+  /** O resumo do produto, embaixo da `marca`. */
+  resumo?: ReactNode;
+  /** As colunas de links ao lado da marca ("Produto", "Acesso"); o `rotulo` dá nome ao `<nav>`. */
+  colunas?: ColunaDoRodape[];
 };
 
-/** A assinatura com o brasão, só nas páginas públicas (a home, as telas sem login). */
-export function RodapePublico({ versao, className, children, ...resto }: RodapePublicoProps) {
-  return (
-    <footer className={cn("db-foot db-foot--crest", className)} {...resto}>
+/**
+ * A assinatura com o brasão, só nas páginas públicas (a home, as telas sem login). Com `marca`, `resumo` ou `colunas`,
+ * vira o rodapé da home: em cima, a marca e o resumo à esquerda e as colunas de links ao lado; embaixo, a assinatura.
+ */
+export function RodapePublico({ versao, marca, resumo, colunas, className, children, ...resto }: RodapePublicoProps) {
+  const assinatura = (
+    <>
       <Brasao />
       <span>
         Um produto da <b className="text-tinta">Dal Bosco Systems</b>
@@ -47,6 +59,33 @@ export function RodapePublico({ versao, className, children, ...resto }: RodapeP
         Imaginatio est ipsa humana existentia
       </span>
       {children}
+    </>
+  );
+  if (!marca && !resumo && !colunas?.length)
+    return (
+      <footer className={cn("db-foot db-foot--crest", className)} {...resto}>
+        {assinatura}
+      </footer>
+    );
+  return (
+    <footer className={cn("db-pub__rodape", className)} {...resto}>
+      <div className="db-pub__rodape-grade">
+        <div>
+          {marca}
+          {resumo && <p className="db-pub__rodape-resumo">{resumo}</p>}
+        </div>
+        {colunas?.map((coluna, i) => (
+          <nav key={i} className="db-pub__rodape-coluna" aria-label={coluna.rotulo}>
+            <b>{coluna.titulo}</b>
+            <ul>
+              {coluna.links.map((link, j) => (
+                <li key={j}>{link}</li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="db-foot db-foot--crest">{assinatura}</div>
     </footer>
   );
 }

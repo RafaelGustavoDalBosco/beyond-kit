@@ -76,9 +76,10 @@ function Miolo({ aoConfirmar, titulo, texto, tom, icone, rotulo, rotuloDeCancela
           {icone ?? <Icone />}
         </span>
         <AlertDialog.Title className="db-h2">{titulo}</AlertDialog.Title>
+        {/* Texto rico (parágrafos, o valor em negrito) vai numa caixa, para não pôr <p> dentro de <p>. */}
         {texto && (
           <AlertDialog.Description asChild>
-            <p>{texto}</p>
+            {typeof texto === "string" || typeof texto === "number" ? <p>{texto}</p> : <div className="db-confirm__texto">{texto}</div>}
           </AlertDialog.Description>
         )}
         {palavra && (
@@ -139,9 +140,12 @@ export function Confirmacao({ aberto, aoFechar, aoConfirmar, titulo, texto, tom 
 
 export type OpcoesDeConfirmar = {
   titulo: string;
-  texto?: string;
+  /** O texto embaixo do título; aceita texto rico (`<><p>…</p><p>Estornar <b>R$ 120,00</b>?</p></>`). */
+  texto?: ReactNode;
   tom?: TomDaConfirmacao;
   rotulo?: string;
+  /** O rótulo de quem desiste ("Voltar"); o padrão é "Cancelar". */
+  rotuloDeCancelar?: string;
   palavra?: string;
   /** Só o clique de uma pessoa confirma (o `gestoHumano` da `Confirmacao`). */
   gestoHumano?: boolean;
@@ -211,6 +215,7 @@ function PedidoAberto({ pedido }: { pedido: Pedido }) {
       texto={pedido.texto}
       tom={pedido.tom}
       rotulo={pedido.rotulo}
+      rotuloDeCancelar={pedido.rotuloDeCancelar}
       palavra={pedido.palavra}
       gestoHumano={pedido.gestoHumano}
       carregando={carregando}

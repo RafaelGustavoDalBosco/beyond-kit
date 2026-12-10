@@ -85,14 +85,23 @@ export function RecusaDoAcesso({ frase, acao }: { frase: ReactNode; acao?: React
   );
 }
 
-export type CartaoDeAcessoProps = { titulo: ReactNode; frase?: ReactNode; links?: ReactNode; children: ReactNode };
+export type CartaoDeAcessoProps = {
+  titulo: ReactNode;
+  frase?: ReactNode;
+  links?: ReactNode;
+  /** A linha curta acima do título (o assunto: "Pedido de conta"). */
+  rotulo?: ReactNode;
+  children: ReactNode;
+};
 
-/** O conteúdo do cartão: o título, a frase, o conteúdo e os links do pé. É a forma do esqueci e do redefinir, e serve
- * às telas de acesso próprias do produto (cadastro, confirmação, aceite) dentro da `MolduraDoCartao`. */
-export function CartaoDeAcesso({ titulo, frase, links, children }: CartaoDeAcessoProps) {
+/** O conteúdo do cartão: o rótulo, o título, a frase, o conteúdo e os links do pé. É a forma do esqueci e do
+ * redefinir, e serve às telas de acesso próprias do produto (cadastro, confirmação, aceite) dentro da
+ * `MolduraDoCartao`; o formulário próprio usa o `useEnvio` e o `lido`. */
+export function CartaoDeAcesso({ titulo, frase, links, rotulo, children }: CartaoDeAcessoProps) {
   return (
     <div className="flex w-full flex-col gap-[18px]">
       <div>
+        {rotulo && <div className="mc-rotulo">{rotulo}</div>}
         <h1>{titulo}</h1>
         {frase && <p className="mc-apoio">{frase}</p>}
       </div>
@@ -112,6 +121,20 @@ export function SucessoDoAcesso({ frase }: { frase: ReactNode }) {
 }
 
 export type BotaoDeEnviarProps = { enviando: boolean; children: ReactNode };
+
+/** O aviso de atenção (⚠): o que não é falha nem sucesso, como o link de acesso inválido ou vencido e o SSO que
+ * não entrou. A `acao` vai embaixo da frase, como na recusa. */
+export function AtencaoDoAcesso({ frase, acao }: { frase: ReactNode; acao?: ReactNode }) {
+  if (!frase) return null;
+  return (
+    <div role="status" className="mc-aviso mc-aviso-atencao">
+      <span className="min-w-0">
+        {frase}
+        {acao && <span className="mc-aviso-acao">{acao}</span>}
+      </span>
+    </div>
+  );
+}
 
 /** O botão principal do formulário, na largura toda; enviando, o giro entra antes do texto e o clique não dispara. */
 export function BotaoDeEnviar({ enviando, children }: BotaoDeEnviarProps) {

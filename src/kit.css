@@ -23,6 +23,10 @@
 @import "./estilo/v11-formulario.css" layer(components);
 @import "./estilo/v12-ficha.css" layer(components);
 @import "./estilo/v18-contexto-efeito.css" layer(components);
+@import "./estilo/kit1-formulario.css" layer(components);
+@import "./estilo/kit1-acesso.css" layer(components);
+@import "./estilo/kit1-dados.css" layer(components);
+@import "./estilo/kit1-casca.css" layer(components);
 
 /* Abaixo de 720px é o celular: a navegação da faixa vira a barra de baixo. */
 @custom-variant celular (@media (max-width: 719px));
@@ -59,6 +63,7 @@
   --color-faixa-ouro: var(--faixa-ouro);
   --color-faixa-ouro-sobre: var(--faixa-ouro-sobre);
   --color-faixa-destaque: var(--faixa-destaque);
+  --color-sobre-cor: var(--sobre-cor);
   --color-ok: var(--ok);
   --color-ok-suave: var(--ok-suave);
   --color-atencao: var(--atencao);

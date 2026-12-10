@@ -1,4 +1,4 @@
-import { Minus, Plus, X } from "lucide-react";
+import { CircleAlert, Minus, Plus, X } from "lucide-react";
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from "react";
 
@@ -31,6 +31,41 @@ export function Caixa({ apoio, indeterminado = false, className, children, ref, 
         {apoio != null && <small>{apoio}</small>}
       </span>
     </label>
+  );
+}
+
+export type GrupoDeCaixasProps = ComponentProps<"div"> & {
+  /** O nome do grupo, no lugar do rótulo de um `Campo`. */
+  rotulo: ReactNode;
+  /** `true` escreve "opcional" ao lado do rótulo; um texto escreve o texto. */
+  opcional?: boolean | string;
+  ajuda?: ReactNode;
+  /** A frase da falha: toma o lugar da ajuda. */
+  erro?: ReactNode;
+  /** Ocupa a linha toda da `GradeDeFormulario`. */
+  largo?: boolean;
+};
+
+/** Várias `Caixa` sob um rótulo, com o desenho de um `Campo` e sem o fio da `SecaoDeFormulario`. Os filhos são as caixas. */
+export function GrupoDeCaixas({ rotulo, opcional, ajuda, erro, largo, className, children, ...resto }: GrupoDeCaixasProps) {
+  const id = useId();
+  const temErro = erro != null && erro !== false && erro !== "";
+  const apoio = temErro ? erro : ajuda;
+  const apoioId = apoio ? `${id}-apoio` : undefined;
+  return (
+    <div role="group" aria-labelledby={`${id}-rotulo`} aria-describedby={apoioId} className={cn("db-field db-caixas", temErro && "is-error", largo && "is-wide", className)} {...resto}>
+      <span id={`${id}-rotulo`} className="db-fieldlabel">
+        {rotulo}
+        {opcional ? <em>{opcional === true ? "opcional" : opcional}</em> : null}
+      </span>
+      <div className="db-caixas__lista">{children}</div>
+      {apoio ? (
+        <span id={apoioId} className="db-hint" role={temErro ? "alert" : undefined}>
+          {temErro && <CircleAlert aria-hidden />}
+          {apoio}
+        </span>
+      ) : null}
+    </div>
   );
 }
 

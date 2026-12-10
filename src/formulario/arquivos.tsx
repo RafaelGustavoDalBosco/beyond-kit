@@ -4,6 +4,7 @@ import type { ComponentProps, DragEvent, ReactNode } from "react";
 
 import { Botao } from "../acoes/botao";
 import { cn } from "../lib/cn";
+import { useGrupoDoCampo } from "./campo";
 
 /** A mesma regra do `accept` do input, para o que chega arrastado: extensão (".xml"), tipo ("image/*") ou tipo exato. */
 function aceito(arquivo: File, aceita: string | undefined) {
@@ -31,7 +32,7 @@ export type SoltarArquivosProps = Omit<ComponentProps<"div">, "children"> & {
   escolhido?: ReactNode;
 };
 
-/** A área de soltar arquivos, com o botão de escolher para quem não arrasta. */
+/** A área de soltar arquivos, com o botão de escolher para quem não arrasta. Dentro de um `Campo`, o rótulo dele vira o nome da área. */
 export function SoltarArquivos({ aoEscolher, aceita, varios, titulo, ajuda, desativado, escolhido, className, ...resto }: SoltarArquivosProps) {
   const [sobre, setSobre] = useState(false);
   // Os nomes do que veio fora do `aceita`, para o aviso embaixo do botão.
@@ -39,6 +40,9 @@ export function SoltarArquivos({ aoEscolher, aceita, varios, titulo, ajuda, desa
   const entrada = useRef<HTMLInputElement>(null);
   // Entrar num filho dispara sair do pai: só o contador sabe quando o arraste saiu de vez.
   const nivel = useRef(0);
+  // Dentro de um `Campo`: a área vira um grupo com o rótulo e a frase de apoio dele; fora, nada muda.
+  const doCampo = useGrupoDoCampo();
+  const ligacao = doCampo["aria-labelledby"] ? { role: "group", ...doCampo } : {};
 
   function entregar(lista: File[]) {
     const validos = lista.filter((arquivo) => aceito(arquivo, aceita));
@@ -67,7 +71,7 @@ export function SoltarArquivos({ aoEscolher, aceita, varios, titulo, ajuda, desa
   }
 
   return (
-    <div className={cn("db-drop", sobre && "is-over", className)} {...resto} onDragEnter={entrar} onDragOver={(evento) => evento.preventDefault()} onDragLeave={sair} onDrop={soltar}>
+    <div className={cn("db-drop", sobre && "is-over", className)} {...ligacao} {...resto} onDragEnter={entrar} onDragOver={(evento) => evento.preventDefault()} onDragLeave={sair} onDrop={soltar}>
       <span className="db-iconbox db-iconbox--brand">
         {escolhido != null && !sobre ? <FileText aria-hidden /> : <Upload aria-hidden />}
       </span>

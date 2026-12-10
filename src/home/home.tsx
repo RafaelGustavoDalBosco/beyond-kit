@@ -25,8 +25,11 @@ export type MolduraPublicaProps = Omit<ComponentProps<"div">, "title"> & {
   marca?: ReactNode;
   /** A linha em caixa alta em cima do título (o assunto da página). */
   rotulo?: ReactNode;
-  titulo: ReactNode;
+  /** O assunto da página; sem ele (o conteúdo já traz o cabeçalho) o alto fica só com a `marca`. */
+  titulo?: ReactNode;
   frase?: ReactNode;
+  /** A versão do app, ao lado da assinatura no `RodapePublico` ("Um produto da Dal Bosco Systems · v1.2.0"). */
+  versao?: ReactNode;
   /** O que vai no `RodapePublico`, embaixo da assinatura. */
   rodape?: ReactNode;
   /** Coluna mais larga (672px), para a página com mais conteúdo. */
@@ -37,21 +40,24 @@ export type MolduraPublicaProps = Omit<ComponentProps<"div">, "title"> & {
 
 /**
  * A moldura das páginas avulsas sem login (assinar, verificar, link compartilhado): a marca e o assunto no alto, o
- * conteúdo no meio (um `CartaoPublico`) e a assinatura com o brasão no pé.
+ * conteúdo no meio (um `CartaoPublico`) e a assinatura com o brasão e a `versao` no pé. Sem `titulo`, o assunto pode
+ * ir no próprio conteúdo (o `CartaoPublico` com rótulo, título e frase).
  */
-export function MolduraPublica({ marca, rotulo, titulo, frase, rodape, larga, ampla, className, children, ...resto }: MolduraPublicaProps) {
+export function MolduraPublica({ marca, rotulo, titulo, frase, versao, rodape, larga, ampla, className, children, ...resto }: MolduraPublicaProps) {
   return (
     <PaginaPublica className={cn("db-pub__moldura", larga && !ampla && "db-pub__moldura--larga", ampla && "db-pub__moldura--ampla", className)} {...resto}>
       <main>
-        <header>
-          {marca}
-          {rotulo && <div className="db-label">{rotulo}</div>}
-          <h1 className="db-h1">{titulo}</h1>
-          {frase && <p className="db-muted">{frase}</p>}
-        </header>
+        {(marca || rotulo || titulo || frase) && (
+          <header>
+            {marca}
+            {rotulo && <div className="db-label">{rotulo}</div>}
+            {titulo && <h1 className="db-h1">{titulo}</h1>}
+            {frase && <p className="db-muted">{frase}</p>}
+          </header>
+        )}
         {children}
       </main>
-      <RodapePublico>{rodape}</RodapePublico>
+      <RodapePublico versao={versao}>{rodape}</RodapePublico>
     </PaginaPublica>
   );
 }

@@ -110,6 +110,46 @@ export function ValorEmDestaque({ rotulo, valor, tom, apoio, className, children
   );
 }
 
+const TOM_DO_RESUMO = { ok: "db-resumo__item--ok", atencao: "db-resumo__item--warn", erro: "db-resumo__item--danger", acao: "db-resumo__item--acao", apagado: "db-resumo__item--apagado" } as const;
+
+/** Um número do `ResumoDeNumeros`. */
+export type NumeroDoResumo = {
+  rotulo: ReactNode;
+  valor: ReactNode;
+  /** Pinta o valor. Vai sempre junto de texto no rótulo ou no `apoio`: a cor sozinha não diz nada. */
+  tom?: TomDoNumero;
+  /** A linha pequena embaixo do valor. */
+  apoio?: ReactNode;
+};
+
+export type ResumoDeNumerosProps = Omit<ComponentProps<"div">, "children"> & {
+  /** Os números pequenos, na ordem da grade. */
+  itens: NumeroDoResumo[];
+  /** O número que abre o resumo, grande, à esquerda (o `ValorEmDestaque`); a grade fica ao lado e desce quando não cabe. */
+  principal?: NumeroDoResumo;
+  /** Quantos números pequenos por linha na tela larga (3 sem ela). No celular são dois. */
+  colunas?: 2 | 3 | 4;
+};
+
+/** Vários números pequenos no alto de uma ficha (o saldo e o que o compõe), sem cartão: o rótulo em cima do valor, em
+ * grade, com o `principal` em destaque à esquerda. Os números não se somam pela peça: cada um vem pronto do app. */
+export function ResumoDeNumeros({ itens, principal, colunas = 3, className, ...resto }: ResumoDeNumerosProps) {
+  return (
+    <div className={cn("db-resumo", className)} {...resto}>
+      {principal && <ValorEmDestaque rotulo={principal.rotulo} valor={principal.valor} tom={principal.tom} apoio={principal.apoio} className="db-resumo__principal" />}
+      <dl className="db-resumo__grade" style={{ "--colunas": colunas } as CSSProperties}>
+        {itens.map((item, i) => (
+          <div key={i} className={cn("db-resumo__item", item.tom && TOM_DO_RESUMO[item.tom])}>
+            <dt className="db-label">{item.rotulo}</dt>
+            <dd className="db-resumo__valor">{item.valor}</dd>
+            {item.apoio !== undefined && <dd className="db-resumo__apoio db-small">{item.apoio}</dd>}
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 const TOM_DA_TENDENCIA = { bom: "db-trend--up", ruim: "db-trend--down", neutro: "" } as const;
 
 export type TendenciaProps = ComponentProps<"span"> & {
