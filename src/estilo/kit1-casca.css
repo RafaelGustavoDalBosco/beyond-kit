@@ -14,3 +14,20 @@
 .db-confirm__texto { display: flex; flex-direction: column; gap: var(--esp-2); color: var(--tinta-2); }
 .db-confirm__texto p { margin: 0; }
 .db-confirm__texto b, .db-confirm__texto strong { color: var(--tinta); }
+
+/* BarraDoCelular `fixa` (KIT-1.24): presa no pé da tela, com a folga do safe-area; o conteúdo reserva a altura dela (pb-24 no celular). */
+.db-tabbar--fixa { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+
+/* Corpo da faixa (KIT-1.26): a partir de 720px a linha quebra (números e ações descem) em vez de espremer o título;
+   abaixo disso, e na faixa compacta, o corpo já empilha em coluna, onde a base viraria altura. */
+@media (min-width: 720px) {
+  .db-hero:not(.db-hero--compact) .db-hero__body { flex-wrap: wrap; }
+  .db-hero:not(.db-hero--compact) .db-hero__body > div:first-child { flex: 1 1 24rem; }
+}
+/* As abas da faixa rolam de lado, sem quebrar o rótulo. */
+.db-hero .db-tabs { overflow-x: auto; scrollbar-width: none; }
+.db-hero .db-tabs::-webkit-scrollbar { display: none; }
+.db-hero .db-tabs > * { flex: none; white-space: nowrap; }
+
+/* PainelDasAbasSoltas (KIT-1.27): só a marca de tabpanel, sem caixa. */
+.db-painel-solto { display: contents; }

@@ -4,6 +4,7 @@
 // Abas que trocam de rota: `AbasDeRota` + `AbaDeRota` (cada aba é o `Link` do app).
 
 import { Slot, Tabs } from "radix-ui";
+import { useId } from "react";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 
 import { cn } from "../lib/cn";
@@ -70,13 +71,28 @@ export type AbasSoltasProps<T extends string = string> = Omit<ComponentProps<"di
   valor: T;
   aoMudar: (valor: T) => void;
   itens: ItemDasAbasSoltas<T>[];
+  /**
+   * A base dos ids, a mesma do `PainelDasAbasSoltas`: cada aba ganha `id` e a aberta o `aria-controls` do painel,
+   * e o leitor de tela liga a aba ao conteúdo. Sem ela as abas não apontam para painel nenhum.
+   */
+  idDasAbas?: string;
 };
+
+/** O id da aba de um valor (e o do painel dela) sob a base `idDasAbas`. */
+function idDaAba(base: string, valor: string) {
+  return `${base}-aba-${valor}`;
+}
+function idDoPainel(base: string, valor: string) {
+  return `${base}-painel-${valor}`;
+}
 
 /**
  * A lista de abas sem a raiz do `Abas` em volta: vai na faixa (`AbasDaFaixa`) e o app troca o conteúdo
  * do corpo pelo `valor`. As setas, Home e End andam entre as abas, como na `ListaDeAbas`.
  */
-export function AbasSoltas<T extends string = string>({ valor, aoMudar, itens, className, ...resto }: AbasSoltasProps<T>) {
+export function AbasSoltas<T extends string = string>({ valor, aoMudar, itens, idDasAbas, className, ...resto }: AbasSoltasProps<T>) {
+  const automatico = useId();
+  const base = idDasAbas ?? automatico;
   function teclar(e: KeyboardEvent<HTMLDivElement>) {
     // As setas, Home e End andam só entre as abas que abrem.
     const livres = itens.filter((item) => !item.desativada);
@@ -104,6 +120,8 @@ export function AbasSoltas<T extends string = string>({ valor, aoMudar, itens, c
             key={item.valor}
             type="button"
             role="tab"
+            id={idDaAba(base, item.valor)}
+            aria-controls={aberta && idDasAbas ? idDoPainel(idDasAbas, item.valor) : undefined}
             aria-selected={aberta}
             aria-disabled={item.desativada || undefined}
             tabIndex={aberta ? 0 : -1}
@@ -119,6 +137,29 @@ export function AbasSoltas<T extends string = string>({ valor, aoMudar, itens, c
         return item.dica == null ? aba : <Dica key={item.valor} texto={item.dica} lado="baixo">{aba}</Dica>;
       })}
     </div>
+  );
+}
+
+export type PainelDasAbasSoltasProps = ComponentProps<"div"> & {
+  /** A mesma base das `AbasSoltas`. */
+  idDasAbas: string;
+  /** A aba aberta, cujo conteúdo o painel mostra. */
+  valor: string;
+};
+
+/**
+ * O conteúdo das `AbasSoltas`, marcado como `tabpanel` e ligado à aba aberta. Não desenha caixa nenhuma
+ * (`display: contents`): o conteúdo segue no layout do corpo; `className` troca isso quando o painel precisa de caixa.
+ */
+export function PainelDasAbasSoltas({ idDasAbas, valor, className, ...resto }: PainelDasAbasSoltasProps) {
+  return (
+    <div
+      role="tabpanel"
+      id={idDoPainel(idDasAbas, valor)}
+      aria-labelledby={idDaAba(idDasAbas, valor)}
+      className={cn("db-painel-solto", className)}
+      {...resto}
+    />
   );
 }
 

@@ -48,8 +48,10 @@ function lerFichas(valor: string | undefined): string[] {
     .filter(Boolean);
 }
 
+// Só o `%` e o separador `|` se escapam: o resto (`tarefa:BOD-17`) a URL leva como é, e quem codifica o search é o
+// roteador. Codificar tudo aqui somava com a dele (`tenant%253A2`). O `lerFichas` lê também os links antigos.
 function escreverFichas(fichas: string[]): string | undefined {
-  return fichas.length ? fichas.map((f) => encodeURIComponent(f)).join("|") : undefined;
+  return fichas.length ? fichas.map((f) => f.replace(/%/g, "%25").replace(/\|/g, "%7C")).join("|") : undefined;
 }
 
 /** Monta o `usePilha` em cima de um adaptador de URL. O valor de uma ficha é um texto do app (`"tarefa:BOD-17"`). */

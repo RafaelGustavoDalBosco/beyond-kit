@@ -3,9 +3,17 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn";
 
+export type BarraDoCelularProps = ComponentProps<"nav"> & {
+  /**
+   * Presa no pé da tela (`position: fixed`, com a folga do safe-area), por cima da casca: serve à casca em linha
+   * (`MenuLateral`), onde a barra solta viraria item da linha. O conteúdo reserva a altura dela (`celular:pb-24`).
+   */
+  fixa?: boolean;
+};
+
 /** A navegação do celular, no pé da tela: até 5 itens (`ItemDaBarra`, ou `BotaoDaBarra` para o que abre algo), o último costuma ser "Mais". */
-export function BarraDoCelular({ className, "aria-label": rotulo = "Principal", ...resto }: ComponentProps<"nav">) {
-  return <nav className={cn("db-tabbar", className)} aria-label={rotulo} {...resto} />;
+export function BarraDoCelular({ fixa, className, "aria-label": rotulo = "Principal", ...resto }: BarraDoCelularProps) {
+  return <nav className={cn("db-tabbar", fixa && "db-tabbar--fixa", className)} aria-label={rotulo} {...resto} />;
 }
 
 export type ItemDaBarraProps = ComponentProps<"a"> & {
