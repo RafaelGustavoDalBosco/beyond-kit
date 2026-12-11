@@ -1,0 +1,20 @@
+/* O convite para instalar (PWA): preso no canto de baixo à esquerda; os avisos ficam à direita. */
+.db-convite { position: fixed; left: var(--esp-6); bottom: var(--esp-6); z-index: 120; width: min(360px, calc(100vw - 2 * var(--esp-3))); display: flex; flex-direction: column; gap: var(--esp-4); padding: var(--esp-5); border: 1px solid var(--fio); border-radius: var(--raio-g); background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra-g); animation: db-sobe .18s ease-out; }
+.db-convite__topo { display: flex; align-items: flex-start; gap: var(--esp-3); }
+.db-convite__topo b { font-weight: 600; }
+.db-convite__topo p { margin: 2px 0 0; font-size: 13.5px; color: var(--tinta-2); }
+.db-convite__icone { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--raio-m); background: var(--acao-suave); color: var(--acao-tinta); }
+.db-convite__icone svg { width: 18px; height: 18px; }
+.db-convite__passos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.db-convite__passos svg { display: inline; width: 15px; height: 15px; vertical-align: -2px; }
+.db-convite__passos b { font-weight: 600; }
+.db-convite__acoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-2); }
+
+/* No celular ocupa a largura, acima da barra de baixo e do safe-area. */
+@media (max-width: 719px) {
+  .db-convite { left: var(--esp-3); right: var(--esp-3); width: auto; bottom: calc(var(--esp-3) + 72px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-convite { animation: none; }
+}

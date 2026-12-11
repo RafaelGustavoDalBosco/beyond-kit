@@ -11,5 +11,6 @@ export * from "./marca";
 export * from "./tema";
 export * from "./acesso";
 export * from "./home";
+export * from "./pwa";
 
 export * from "./lib/cn";

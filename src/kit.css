@@ -27,6 +27,7 @@
 @import "./estilo/kit1-acesso.css" layer(components);
 @import "./estilo/kit1-dados.css" layer(components);
 @import "./estilo/kit1-casca.css" layer(components);
+@import "./estilo/pwa.css" layer(components);
 
 /* Abaixo de 720px é o celular: a navegação da faixa vira a barra de baixo. */
 @custom-variant celular (@media (max-width: 719px));

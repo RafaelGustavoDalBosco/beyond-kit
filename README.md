@@ -69,6 +69,25 @@ import { Avisos, Confirmacoes, ProvedorDeDicas } from "@dalbosco/kit";
 
 `avisar.erro` aceita também o próprio erro da API (`onError: (e) => avisar.erro(e)`): a frase sai do `textoDoErro`, que lê o `detail` (ou a `message`), dá a frase da queda da rede e, no 5xx, junta o `Código <requestId>`. O erro do app que guarda isso de outro jeito liga a frase dele uma vez: `definirTextoDoErro((e) => (e instanceof ErroDoApp ? e.frase : undefined))`.
 
+## PWA
+
+Todo app é instalável. No `vite.config.ts`, o `pwaDoKit` gera na raiz do build o `manifest.webmanifest`, o `sw.js` e o `offline.html`, e liga o manifest e o `theme-color` no `index.html` (o app não escreve nenhum deles). Os ícones são os do padrão em `public/icones/` (`icone-192.png`, `icone-512.png`, `icone-maskable-512.png`).
+
+```ts
+import { pwaDoKit } from "@dalbosco/kit/vite";
+
+plugins: [react(), tailwindcss(), pwaDoKit({ nome: "Beyond Data", nomeCurto: "Data", inicio: "/", faixa: "#0a1e5e", fundo: "#f4f6fb" })],
+```
+
+Na raiz, `registrarPwa()` antes do `createRoot` e o `ConviteDeInstalar` ao lado dos `Avisos`:
+
+```tsx
+registrarPwa();
+<ConviteDeInstalar nome="Data" />
+```
+
+O SW mostra a página offline quando a navegação falha e entrega o push que o backend manda (`{ titulo, corpo, url }`); o clique abre a `url` na janela do app. Nunca guarda tela nem API.
+
 ## A casca
 
 O cabeçalho é a `Faixa`: a barra (marca, navegação, busca, avisos, tema) e um corpo que muda por tela.
