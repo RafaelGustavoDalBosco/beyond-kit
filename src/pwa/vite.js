@@ -69,6 +69,7 @@ self.addEventListener("notificationclick", (evento) => {
 });
 `;
 
+// Sem script nenhum: a CSP dos apps (script-src 'self') bloqueia o inline. O link vazio abre de novo a mesma tela.
 const paginaOffline = ({ nome, faixa, fundo, icone }) => `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -84,8 +85,8 @@ const paginaOffline = ({ nome, faixa, fundo, icone }) => `<!doctype html>
   img { width: 72px; height: 72px; border-radius: 18px; }
   h1 { margin: 20px 0 8px; font-size: 20px; font-weight: 600; }
   p { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: #55526a; }
-  button { height: 44px; padding: 0 22px; border: 0; border-radius: 12px; background: ${faixa}; color: #fff;
-    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  a { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 12px; background: ${faixa};
+    color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -93,9 +94,8 @@ const paginaOffline = ({ nome, faixa, fundo, icone }) => `<!doctype html>
   <img src="${escapar(icone)}" alt="" />
   <h1>Sem conexão</h1>
   <p>O ${escapar(nome)} precisa de internet. Assim que ela voltar, a tela abre de novo.</p>
-  <button type="button" onclick="location.reload()">Tentar de novo</button>
+  <a href="">Tentar de novo</a>
 </main>
-<script>addEventListener("online", () => location.reload());</script>
 </body>
 </html>
 `;

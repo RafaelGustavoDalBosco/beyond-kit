@@ -1,6 +1,6 @@
 {
   "name": "@dalbosco/kit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Kit de UI da Dal Bosco Systems: tokens, casca e componentes (paleta Índigo do hub e a de cada produto; Sora), fonte TypeScript e CSS, sem build.",
   "type": "module",
   "sideEffects": [

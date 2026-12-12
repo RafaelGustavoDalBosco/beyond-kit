@@ -12,8 +12,9 @@ let instalado = false;
 const ouvintes = new Set<() => void>();
 const avisar = () => ouvintes.forEach((fn) => fn());
 
+// O `?.` é do jsdom dos testes dos apps, que não tem `matchMedia`.
 const aberto = () =>
-  window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  window.matchMedia?.("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
 /** iPhone e iPad não têm o evento de instalar: o convite mostra o "Adicionar à Tela de Início". */
 const ehIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
