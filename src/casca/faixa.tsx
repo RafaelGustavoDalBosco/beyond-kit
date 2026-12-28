@@ -73,7 +73,7 @@ export type MarcaDaFaixaProps = ComponentProps<"a"> & {
   /** O filho único (o `Link` do app, vazio) vira a marca. */
   asChild?: boolean;
   /** A marca do produto no lugar do escudo: o ícone, a sigla ou a `<img>` do produto, no quadrado da cor de ação
-   * (o mesmo da `MarcaDoProduto`). Sem ele, o escudo da Dal Bosco. */
+   * (o mesmo da `MarcaDoProduto`); a `<img>` direta vai sem o fundo, que ela já traz. Sem ele, o escudo da Dal Bosco. */
   emblema?: ReactNode;
 };
 

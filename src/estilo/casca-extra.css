@@ -25,10 +25,14 @@
 
 /* a marca do produto no lugar do escudo (o `emblema` da MarcaDaFaixa): a imagem enche o quadrado, sem a altura do escudo */
 .db-brand .db-brand__emblema img { width: 100%; height: 100%; }
+/* a imagem já traz o fundo dela: sem o quadrado da cor de ação, que apareceria nos cantos transparentes */
+.db-brand .db-brand__emblema:has(> img) { background: none; }
 
 /* a marca que é link dentro do menu lateral não é item: sem a altura, a cor e o fundo dos itens */
 .db-side a.db-brand { height: auto; color: var(--faixa-sobre); font-size: inherit; font-weight: inherit; }
 .db-side a.db-brand:hover { background: none; }
+/* o quadrado do emblema não estica nem encolhe como o texto dos itens */
+.db-side a.db-brand > .db-pub__logo { flex: none; }
 
 /* o alto do menu lateral com o botão de recolher (`aoRecolher`) */
 .db-side { transition: width .2s ease; }
