@@ -12,6 +12,8 @@ export type OpcoesDoPwa = {
   faixa: string;
   /** A cor do fundo do produto: background_color e o fundo da página offline. */
   fundo: string;
+  /** O ícone do push na barra de status do Android: caminho de um PNG de 96 px, silhueta branca em fundo transparente. */
+  badge?: string;
 };
 
 /** Gera `manifest.webmanifest`, `sw.js` e `offline.html` na raiz do build e liga o manifest e o theme-color no index.html. */

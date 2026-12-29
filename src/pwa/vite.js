@@ -104,7 +104,7 @@ const paginaOffline = ({ nome, faixa, fundo, icone }) => `<!doctype html>
  * @param {import("./vite").OpcoesDoPwa} opcoes
  * @returns {import("vite").Plugin}
  */
-export function pwaDoKit({ nome, nomeCurto, descricao, inicio = "/", faixa, fundo }) {
+export function pwaDoKit({ nome, nomeCurto, descricao, inicio = "/", faixa, fundo, badge }) {
   const icone = "/icones/icone-192.png";
   const manifest = {
     id: "/",
@@ -124,9 +124,10 @@ export function pwaDoKit({ nome, nomeCurto, descricao, inicio = "/", faixa, fund
     ],
   };
   const offline = paginaOffline({ nome: nomeCurto, faixa, fundo, icone });
+  const base = badge ? SW.replace("icon: ICONE,", `icon: ICONE,\n      badge: ${JSON.stringify(badge)},`) : SW;
   // O cache muda de nome quando muda a página offline ou o SW: o SW novo apaga o antigo.
-  const versao = createHash("sha256").update(offline + SW).digest("hex").slice(0, 10);
-  const sw = SW.replace("__VERSAO__", versao).replace("__ICONE__", icone).trimStart();
+  const versao = createHash("sha256").update(offline + base).digest("hex").slice(0, 10);
+  const sw = base.replace("__VERSAO__", versao).replace("__ICONE__", icone).trimStart();
 
   const arquivos = {
     "manifest.webmanifest": { conteudo: `${JSON.stringify(manifest, null, 2)}\n`, tipo: "application/manifest+json" },

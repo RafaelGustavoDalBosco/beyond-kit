@@ -86,7 +86,7 @@ registrarPwa();
 <ConviteDeInstalar nome="Data" />
 ```
 
-O SW mostra a página offline quando a navegação falha e entrega o push que o backend manda (`{ titulo, corpo, url }`); o clique abre a `url` na janela do app. Nunca guarda tela nem API.
+O SW mostra a página offline quando a navegação falha e entrega o push que o backend manda (`{ titulo, corpo, url }`); o clique abre a `url` na janela do app. Nunca guarda tela nem API. App que manda push passa também o `badge` ao `pwaDoKit` (`badge: "/icones/icone-badge-96.png"`): o PNG de 96 px, silhueta branca em fundo transparente, que o Android mostra na barra de status.
 
 ## A casca
 
