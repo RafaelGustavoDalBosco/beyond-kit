@@ -1,4 +1,4 @@
-// O PWA de todo app (CLAUDE.md, "PWA"): o plugin gera na raiz do build o manifest, o service worker e a página
+// O PWA de todo app (.claude/rules/icones-e-pwa.md): o plugin gera na raiz do build o manifest, o service worker e a página
 // offline, e liga o manifest e o theme-color no index.html. No `npm run dev` serve os mesmos três arquivos.
 // É JavaScript puro porque o vite.config.ts carrega o plugin pelo Node, que não lê TypeScript dentro de node_modules.
 
